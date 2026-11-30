@@ -1,0 +1,3300 @@
+{
+  "_teacher_profile": "https://wordwall.net/teacher/35799213",
+  "pai_kelas_bab": {
+    "1_1": "https://wordwall.net/resource/118040710",
+    "1_10": "https://wordwall.net/resource/118850817",
+    "1_5": "https://wordwall.net/resource/118850734",
+    "1_9": "https://wordwall.net/resource/118041352",
+    "1_8": "https://wordwall.net/resource/118041290",
+    "1_7": "https://wordwall.net/resource/118041240",
+    "1_6": "https://wordwall.net/resource/118041138",
+    "1_4": "https://wordwall.net/resource/118040985",
+    "1_3": "https://wordwall.net/resource/118040941",
+    "1_2": "https://wordwall.net/resource/118040896",
+    "2_10": "https://wordwall.net/resource/118041650",
+    "2_9": "https://wordwall.net/resource/118041849",
+    "2_8": "https://wordwall.net/resource/118041807",
+    "2_7": "https://wordwall.net/resource/118041763",
+    "2_6": "https://wordwall.net/resource/118041730",
+    "2_5": "https://wordwall.net/resource/118041706",
+    "2_4": "https://wordwall.net/resource/118041610",
+    "2_3": "https://wordwall.net/resource/118041538",
+    "2_2": "https://wordwall.net/resource/118041512",
+    "2_1": "https://wordwall.net/resource/118041469",
+    "3_10": "https://wordwall.net/resource/118042994",
+    "3_9": "https://wordwall.net/resource/118043068",
+    "3_8": "https://wordwall.net/resource/118043024",
+    "3_7": "https://wordwall.net/resource/118042888",
+    "3_6": "https://wordwall.net/resource/118042722",
+    "3_5": "https://wordwall.net/resource/118042676",
+    "3_4": "https://wordwall.net/resource/118042632",
+    "3_3": "https://wordwall.net/resource/118042944",
+    "3_2": "https://wordwall.net/resource/118041970",
+    "3_1": "https://wordwall.net/resource/118041911",
+    "7_2": "https://wordwall.net/resource/118773545",
+    "7_1": "https://wordwall.net/resource/118756257",
+    "7_9": "https://wordwall.net/resource/118774501",
+    "5_2": "https://wordwall.net/resource/118846416",
+    "5_10": "https://wordwall.net/resource/118847286",
+    "5_9": "https://wordwall.net/resource/118847205",
+    "5_8": "https://wordwall.net/resource/118847119",
+    "5_7": "https://wordwall.net/resource/118847016",
+    "5_6": "https://wordwall.net/resource/118846911",
+    "5_5": "https://wordwall.net/resource/118846766",
+    "5_4": "https://wordwall.net/resource/118846646",
+    "5_3": "https://wordwall.net/resource/118846531",
+    "5_1": "https://wordwall.net/resource/118846319",
+    "6_10": "https://wordwall.net/resource/118848531",
+    "6_9": "https://wordwall.net/resource/118848435",
+    "6_8": "https://wordwall.net/resource/118848354",
+    "6_7": "https://wordwall.net/resource/118848268",
+    "6_6": "https://wordwall.net/resource/118848178",
+    "6_5": "https://wordwall.net/resource/118848094",
+    "6_4": "https://wordwall.net/resource/118848023",
+    "6_3": "https://wordwall.net/resource/118847687",
+    "6_2": "https://wordwall.net/resource/118847560",
+    "6_1": "https://wordwall.net/resource/118847417",
+    "7_10": "https://wordwall.net/resource/118774772",
+    "7_8": "https://wordwall.net/resource/118774376",
+    "7_7": "https://wordwall.net/resource/118774284",
+    "7_6": "https://wordwall.net/resource/118774162",
+    "7_5": "https://wordwall.net/resource/118773999",
+    "7_4": "https://wordwall.net/resource/118773837",
+    "7_3": "https://wordwall.net/resource/118773696",
+    "8_5": "https://wordwall.net/resource/119076854",
+    "8_9": "https://wordwall.net/resource/119077068",
+    "8_8": "https://wordwall.net/resource/119077015",
+    "8_7": "https://wordwall.net/resource/119076964",
+    "8_6": "https://wordwall.net/resource/119076913",
+    "8_10": "https://wordwall.net/resource/119077117",
+    "8_4": "https://wordwall.net/resource/119076825",
+    "8_3": "https://wordwall.net/resource/119076759",
+    "8_2": "https://wordwall.net/resource/119076678",
+    "8_1": "https://wordwall.net/resource/119076576",
+    "9_10": "https://wordwall.net/resource/119223391",
+    "9_9": "https://wordwall.net/resource/119223259",
+    "9_8": "https://wordwall.net/resource/119223105",
+    "9_7": "https://wordwall.net/resource/119222718",
+    "9_6": "https://wordwall.net/resource/119222541",
+    "9_5": "https://wordwall.net/resource/119221944",
+    "9_4": "https://wordwall.net/resource/119222177",
+    "9_3": "https://wordwall.net/resource/119221614",
+    "9_2": "https://wordwall.net/resource/119221410",
+    "9_1": "https://wordwall.net/resource/119221183"
+  },
+  "fikih_kelas_bab": {
+    "1_1": "https://wordwall.net/resource/125066107"
+  },
+  "kitab_map": {
+    "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
+    "fathulqarib_1": "https://wordwall.net/resource/124677421"
+  },
+  "by_norm_key": {
+    "syaratwajibdanrukunpuasa": "https://wordwall.net/resource/119500460",
+    "fiqhpuasasyaratwajibdanrukunpuasa": "https://wordwall.net/resource/119500460",
+    "membatalkanpuasa": "https://wordwall.net/resource/119500336",
+    "fiqhpuasamembatalkanpuasa": "https://wordwall.net/resource/119500336",
+    "fathulqarib1basmalahhamdalah": "https://wordwall.net/resource/124677421",
+    "kajiankitabfathulqaribfathulqarib1basmalahhamdalah": "https://wordwall.net/resource/124677421",
+    "paimerdekakelas1sdbab1": "https://wordwall.net/resource/118829177",
+    "paimerdekakelas1sdbab10": "https://wordwall.net/resource/118850963",
+    "bab10nabiadamasmanusiapertama": "https://wordwall.net/resource/118850817",
+    "paimerdekakelas1sdbab10nabiadamasmanusiapertama": "https://wordwall.net/resource/118850817",
+    "bab5nabidanrasulpanutanku": "https://wordwall.net/resource/118850734",
+    "paimerdekakelas1sdbab5nabidanrasulpanutanku": "https://wordwall.net/resource/118850734",
+    "paimerdekakelas1sdbab9": "https://wordwall.net/resource/118829535",
+    "paimerdekakelas1sdbab8": "https://wordwall.net/resource/118829489",
+    "paimerdekakelas1sdbab7": "https://wordwall.net/resource/118829441",
+    "paimerdekakelas1sdbab6": "https://wordwall.net/resource/118829406",
+    "paimerdekakelas1sdbab5": "https://wordwall.net/resource/118829359",
+    "paimerdekakelas1sdbab4": "https://wordwall.net/resource/118829313",
+    "paimerdekakelas1sdbab3": "https://wordwall.net/resource/118829267",
+    "paimerdekakelas1sdbab2": "https://wordwall.net/resource/118829226",
+    "bab9membiasakanhidupbersih": "https://wordwall.net/resource/118041352",
+    "paimerdekakelas1sdbab9membiasakanhidupbersih": "https://wordwall.net/resource/118041352",
+    "bab8akusukaberterimakasihdanbersikapdisiplin": "https://wordwall.net/resource/118041290",
+    "paimerdekakelas1sdbab8akusukaberterimakasihdanbersikapdisiplin": "https://wordwall.net/resource/118041290",
+    "bab7kasihsayangterhadapsesama": "https://wordwall.net/resource/118041240",
+    "paimerdekakelas1sdbab7kasihsayangterhadapsesama": "https://wordwall.net/resource/118041240",
+    "bab6alquranpedomanhidupku": "https://wordwall.net/resource/118041138",
+    "paimerdekakelas1sdbab6alquranpedomanhidupku": "https://wordwall.net/resource/118041138",
+    "bab4mengenalrukunislam": "https://wordwall.net/resource/118040985",
+    "paimerdekakelas1sdbab4mengenalrukunislam": "https://wordwall.net/resource/118040985",
+    "bab3akusukamembacabasmalahdanhamdalah": "https://wordwall.net/resource/118040941",
+    "paimerdekakelas1sdbab3akusukamembacabasmalahdanhamdalah": "https://wordwall.net/resource/118040941",
+    "bab2mengenalrukuniman": "https://wordwall.net/resource/118040896",
+    "paimerdekakelas1sdbab2mengenalrukuniman": "https://wordwall.net/resource/118040896",
+    "bab1akucintaalquran": "https://wordwall.net/resource/118040710",
+    "paimerdekakelas1sdbab1akucintaalquran": "https://wordwall.net/resource/118040710",
+    "paimerdekakelas2sdbab10": "https://wordwall.net/resource/118844104",
+    "paimerdekakelas2sdbab9": "https://wordwall.net/resource/118844013",
+    "paimerdekakelas2sdbab8": "https://wordwall.net/resource/118843938",
+    "paimerdekakelas2sdbab7": "https://wordwall.net/resource/118843846",
+    "paimerdekakelas2sdbab6": "https://wordwall.net/resource/118843760",
+    "paimerdekakelas2sdbab5": "https://wordwall.net/resource/118843662",
+    "paimerdekakelas2sdbab4": "https://wordwall.net/resource/118843567",
+    "paimerdekakelas2sdbab3": "https://wordwall.net/resource/118843470",
+    "paimerdekakelas2sdbab2": "https://wordwall.net/resource/118843364",
+    "paimerdekakelas2sdbab1": "https://wordwall.net/resource/118843287",
+    "bab9ayozikirdandoasetelahsalat": "https://wordwall.net/resource/118041849",
+    "paimerdekakelas2sdbab9ayozikirdandoasetelahsalat": "https://wordwall.net/resource/118041849",
+    "bab8akusenangbisaberakhlakterpuji": "https://wordwall.net/resource/118041807",
+    "paimerdekakelas2sdbab8akusenangbisaberakhlakterpuji": "https://wordwall.net/resource/118041807",
+    "bab7marimengenalmalaikatmalaikatallah": "https://wordwall.net/resource/118041763",
+    "paimerdekakelas2sdbab7marimengenalmalaikatmalaikatallah": "https://wordwall.net/resource/118041763",
+    "bab6senangmembacaalquran": "https://wordwall.net/resource/118041730",
+    "paimerdekakelas2sdbab6senangmembacaalquran": "https://wordwall.net/resource/118041730",
+    "bab5kisahnabinuhas": "https://wordwall.net/resource/118041706",
+    "paimerdekakelas2sdbab5kisahnabinuhas": "https://wordwall.net/resource/118041706",
+    "bab10nabiibrahimas": "https://wordwall.net/resource/118041650",
+    "paimerdekakelas2sdbab10nabiibrahimas": "https://wordwall.net/resource/118041650",
+    "bab4alhamdulillahakubisasalat": "https://wordwall.net/resource/118041610",
+    "paimerdekakelas2sdbab4alhamdulillahakubisasalat": "https://wordwall.net/resource/118041610",
+    "bab3ayoberperilakuterpuji": "https://wordwall.net/resource/118041538",
+    "paimerdekakelas2sdbab3ayoberperilakuterpuji": "https://wordwall.net/resource/118041538",
+    "bab2marimengenalallahswt": "https://wordwall.net/resource/118041512",
+    "paimerdekakelas2sdbab2marimengenalallahswt": "https://wordwall.net/resource/118041512",
+    "bab1ayobelajaralquran": "https://wordwall.net/resource/118041469",
+    "paimerdekakelas2sdbab1ayobelajaralquran": "https://wordwall.net/resource/118041469",
+    "paimerdekakelas3sdbab10": "https://wordwall.net/resource/118845013",
+    "paimerdekakelas3sdbab9": "https://wordwall.net/resource/118844944",
+    "paimerdekakelas3sdbab8": "https://wordwall.net/resource/118844885",
+    "paimerdekakelas3sdbab7": "https://wordwall.net/resource/118844802",
+    "paimerdekakelas3sdbab6": "https://wordwall.net/resource/118844716",
+    "paimerdekakelas3sdbab5": "https://wordwall.net/resource/118844635",
+    "paimerdekakelas3sdbab4": "https://wordwall.net/resource/118844517",
+    "paimerdekakelas3sdbab3": "https://wordwall.net/resource/118844392",
+    "paimerdekakelas3sdbab2": "https://wordwall.net/resource/118844299",
+    "paimerdekakelas3sdbab1": "https://wordwall.net/resource/118844214",
+    "bab9shalatrawatib": "https://wordwall.net/resource/118043068",
+    "paimerdekakelas3sdbab9shalatrawatib": "https://wordwall.net/resource/118043068",
+    "bab8kalimattayyibah": "https://wordwall.net/resource/118043024",
+    "paimerdekakelas3sdbab8kalimattayyibah": "https://wordwall.net/resource/118043024",
+    "bab10nabimuhammadsawrasulku": "https://wordwall.net/resource/118042994",
+    "paimerdekakelas3sdbab10nabimuhammadsawrasulku": "https://wordwall.net/resource/118042994",
+    "bab3berbaktikepadaorangtua": "https://wordwall.net/resource/118042944",
+    "paimerdekakelas3sdbab3berbaktikepadaorangtua": "https://wordwall.net/resource/118042944",
+    "bab7berimankepadakitabkitaballah": "https://wordwall.net/resource/118042888",
+    "paimerdekakelas3sdbab7berimankepadakitabkitaballah": "https://wordwall.net/resource/118042888",
+    "bab6hadisshalatberjamaah": "https://wordwall.net/resource/118042722",
+    "paimerdekakelas3sdbab6hadisshalatberjamaah": "https://wordwall.net/resource/118042722",
+    "bab5sejarahislam": "https://wordwall.net/resource/118042676",
+    "paimerdekakelas3sdbab5sejarahislam": "https://wordwall.net/resource/118042676",
+    "bab4akubanggamampuberpuasa": "https://wordwall.net/resource/118042632",
+    "paimerdekakelas3sdbab4akubanggamampuberpuasa": "https://wordwall.net/resource/118042632",
+    "bab2ayomengenaltuhankita": "https://wordwall.net/resource/118041970",
+    "paimerdekakelas3sdbab2ayomengenaltuhankita": "https://wordwall.net/resource/118041970",
+    "bab1surahalalaq": "https://wordwall.net/resource/118041911",
+    "paimerdekakelas3sdbab1surahalalaq": "https://wordwall.net/resource/118041911",
+    "soalpaikelas7meraihkedamaiandenganbersyukurkepadaallah": "https://wordwall.net/resource/124328400",
+    "paiquadrakelas7soalpaikelas7meraihkedamaiandenganbersyukurkepadaallah": "https://wordwall.net/resource/124328400",
+    "bab2berimankepadaallahdanmeneladaninamadansifatallahmedium": "https://wordwall.net/resource/120045964",
+    "paiquadrakelas7bab2berimankepadaallahdanmeneladaninamadansifatallahmedium": "https://wordwall.net/resource/120045964",
+    "bab2meneladaninamadansifatallahuntukkebaikanhidup": "https://wordwall.net/resource/120045689",
+    "paiquadrakelas7bab2meneladaninamadansifatallahuntukkebaikanhidup": "https://wordwall.net/resource/120045689",
+    "bab1keutamaaniman": "https://wordwall.net/resource/119438044",
+    "paiquadrakelas7bab1keutamaaniman": "https://wordwall.net/resource/119438044",
+    "bab1keutamaanimanmedium": "https://wordwall.net/resource/119438181",
+    "paiquadrakelas7bab1keutamaanimanmedium": "https://wordwall.net/resource/119438181",
+    "bab9shalatberjamaahsimbolpersatuan": "https://wordwall.net/resource/119438500",
+    "paiquadrakelas7bab9shalatberjamaahsimbolpersatuan": "https://wordwall.net/resource/119438500",
+    "bab9shalatberjamaahsimbolpersatuanmedium": "https://wordwall.net/resource/119438607",
+    "paiquadrakelas7bab9shalatberjamaahsimbolpersatuanmedium": "https://wordwall.net/resource/119438607",
+    "memahamishalatdenganbenarmedium": "https://wordwall.net/resource/119440831",
+    "paiquadrakelas7memahamishalatdenganbenarmedium": "https://wordwall.net/resource/119440831",
+    "memahamishalatdenganbenar": "https://wordwall.net/resource/119441119",
+    "paiquadrakelas7memahamishalatdenganbenar": "https://wordwall.net/resource/119441119",
+    "bab1artihaditstentangpengertianiman": "https://wordwall.net/resource/119439348",
+    "paiquadrakelas7bab1artihaditstentangpengertianiman": "https://wordwall.net/resource/119439348",
+    "bab9artihaditskeutamaanshalatberjamaah": "https://wordwall.net/resource/119439273",
+    "paiquadrakelas7bab9artihaditskeutamaanshalatberjamaah": "https://wordwall.net/resource/119439273",
+    "bab9artidoasetelahadzan": "https://wordwall.net/resource/119439078",
+    "paiquadrakelas7bab9artidoasetelahadzan": "https://wordwall.net/resource/119439078",
+    "bab9doasetelahadzan": "https://wordwall.net/resource/119438731",
+    "paiquadrakelas7bab9doasetelahadzan": "https://wordwall.net/resource/119438731",
+    "bab9haditskeutamaanshalatberjamaah": "https://wordwall.net/resource/119438813",
+    "paiquadrakelas7bab9haditskeutamaanshalatberjamaah": "https://wordwall.net/resource/119438813",
+    "bab1haditstentangpengertianiman": "https://wordwall.net/resource/119438702",
+    "paiquadrakelas7bab1haditstentangpengertianiman": "https://wordwall.net/resource/119438702",
+    "mengenalihurufsetelahaliflam": "https://wordwall.net/resource/118327366",
+    "tajwidalqamariyahasysyamsiyahmengenalihurufsetelahaliflam": "https://wordwall.net/resource/118327366",
+    "contohsoalbacaanalqomariyahdanasysyamsiyyah": "https://wordwall.net/resource/118325956",
+    "tajwidalqamariyahasysyamsiyahcontohsoalbacaanalqomariyahdanasysyamsiyyah": "https://wordwall.net/resource/118325956",
+    "hukumghunnahmimdannunbertasydid": "https://wordwall.net/resource/120880903",
+    "tajwidghunnahhukumghunnahmimdannunbertasydid": "https://wordwall.net/resource/120880903",
+    "bidayatulhidayah1muqaddimahbasmalahdanhamdalah": "https://wordwall.net/resource/124676265",
+    "kajiankitabbidayatulhidayahbidayatulhidayah1muqaddimahbasmalahdanhamdalah": "https://wordwall.net/resource/124676265",
+    "paimerdekakelas5sdbab22": "https://wordwall.net/resource/120895980",
+    "paimerdekakelas5sdbab23": "https://wordwall.net/resource/120895251",
+    "paimerdekakelas5sdbab10": "https://wordwall.net/resource/118849670",
+    "paimerdekakelas5sdbab9": "https://wordwall.net/resource/118849573",
+    "paimerdekakelas5sdbab8": "https://wordwall.net/resource/118849465",
+    "paimerdekakelas5sdbab7": "https://wordwall.net/resource/118849386",
+    "paimerdekakelas5sdbab6": "https://wordwall.net/resource/118849299",
+    "paimerdekakelas5sdbab5": "https://wordwall.net/resource/118849203",
+    "paimerdekakelas5sdbab4": "https://wordwall.net/resource/118849115",
+    "paimerdekakelas5sdbab3": "https://wordwall.net/resource/118849032",
+    "paimerdekakelas5sdbab2": "https://wordwall.net/resource/118848946",
+    "paimerdekakelas5sdbab1": "https://wordwall.net/resource/118848640",
+    "bab10keteladanankhulafaurasyidin": "https://wordwall.net/resource/118847286",
+    "paimerdekakelas5sdbab10keteladanankhulafaurasyidin": "https://wordwall.net/resource/118847286",
+    "bab9ibadahhajidanqurban": "https://wordwall.net/resource/118847205",
+    "paimerdekakelas5sdbab9ibadahhajidanqurban": "https://wordwall.net/resource/118847205",
+    "bab8indahnyabertemanukhuwwahislamiyyahwathoniyyahbasyariyyah": "https://wordwall.net/resource/118847119",
+    "paimerdekakelas5sdbab8indahnyabertemanukhuwwahislamiyyahwathoniyyahbasyariyyah": "https://wordwall.net/resource/118847119",
+    "bab7imankepadahariakhirsikapgotongroyongdanmawasdiri": "https://wordwall.net/resource/118847016",
+    "paimerdekakelas5sdbab7imankepadahariakhirsikapgotongroyongdanmawasdiri": "https://wordwall.net/resource/118847016",
+    "bab6hidupdamaidalamkebersamaansurahaliimrnayat64danalbaqarahayat256": "https://wordwall.net/resource/118846911",
+    "paimerdekakelas5sdbab6hidupdamaidalamkebersamaansurahaliimrnayat64danalbaqarahayat256": "https://wordwall.net/resource/118846911",
+    "bab5meneladaniperjuanganrasulullahfathumekkahhajiwada": "https://wordwall.net/resource/118846766",
+    "paimerdekakelas5sdbab5meneladaniperjuanganrasulullahfathumekkahhajiwada": "https://wordwall.net/resource/118846766",
+    "bab4zakatinfaksedekahdanhadiah": "https://wordwall.net/resource/118846646",
+    "paimerdekakelas5sdbab4zakatinfaksedekahdanhadiah": "https://wordwall.net/resource/118846646",
+    "bab3sikapsalingmengargaitugasmanusiasebagaikhalifahdibumi": "https://wordwall.net/resource/118846531",
+    "paimerdekakelas5sdbab3sikapsalingmengargaitugasmanusiasebagaikhalifahdibumi": "https://wordwall.net/resource/118846531",
+    "bab2asmaulhusnaalqawiyyualqayymalmuhyialmumltdanalbaits": "https://wordwall.net/resource/118846416",
+    "paimerdekakelas5sdbab2asmaulhusnaalqawiyyualqayymalmuhyialmumltdanalbaits": "https://wordwall.net/resource/118846416",
+    "bab1qsalmaunhaditstentanganakyatim": "https://wordwall.net/resource/118846319",
+    "paimerdekakelas5sdbab1qsalmaunhaditstentanganakyatim": "https://wordwall.net/resource/118846319",
+    "paimerdekakelas6sdbab10": "https://wordwall.net/resource/118850515",
+    "paimerdekakelas6sdbab9": "https://wordwall.net/resource/118850432",
+    "paimerdekakelas6sdbab8": "https://wordwall.net/resource/118850363",
+    "paimerdekakelas6sdbab7": "https://wordwall.net/resource/118850288",
+    "paimerdekakelas6sdbab6": "https://wordwall.net/resource/118850212",
+    "paimerdekakelas6sdbab5": "https://wordwall.net/resource/118850098",
+    "paimerdekakelas6sdbab4": "https://wordwall.net/resource/118850015",
+    "paimerdekakelas6sdbab3": "https://wordwall.net/resource/118849922",
+    "paimerdekakelas6sdbab2": "https://wordwall.net/resource/118849837",
+    "paimerdekakelas6sdbab1": "https://wordwall.net/resource/118849762",
+    "bab10khalifahutsmandanali": "https://wordwall.net/resource/118848531",
+    "paimerdekakelas6sdbab10khalifahutsmandanali": "https://wordwall.net/resource/118848531",
+    "bab9mengamalkanpuasasunah": "https://wordwall.net/resource/118848435",
+    "paimerdekakelas6sdbab9mengamalkanpuasasunah": "https://wordwall.net/resource/118848435",
+    "bab8pedulilingkungan": "https://wordwall.net/resource/118848354",
+    "paimerdekakelas6sdbab8pedulilingkungan": "https://wordwall.net/resource/118848354",
+    "bab7imankepadaqadhadanqadar": "https://wordwall.net/resource/118848268",
+    "paimerdekakelas6sdbab7imankepadaqadhadanqadar": "https://wordwall.net/resource/118848268",
+    "bab6qsalala": "https://wordwall.net/resource/118848178",
+    "paimerdekakelas6sdbab6qsalala": "https://wordwall.net/resource/118848178",
+    "bab5jasakhulafaurrasyidinuntukdunia": "https://wordwall.net/resource/118848094",
+    "paimerdekakelas6sdbab5jasakhulafaurrasyidinuntukdunia": "https://wordwall.net/resource/118848094",
+    "bab4hukumhalaldanharam": "https://wordwall.net/resource/118848023",
+    "paimerdekakelas6sdbab4hukumhalaldanharam": "https://wordwall.net/resource/118848023",
+    "bab3hidupdamaidengansalingmemaafkan": "https://wordwall.net/resource/118847687",
+    "paimerdekakelas6sdbab3hidupdamaidengansalingmemaafkan": "https://wordwall.net/resource/118847687",
+    "bab2asmaulhusnaalghaffaralafuwalwidasshamad": "https://wordwall.net/resource/118847560",
+    "paimerdekakelas6sdbab2asmaulhusnaalghaffaralafuwalwidasshamad": "https://wordwall.net/resource/118847560",
+    "bab1qsaddhuha": "https://wordwall.net/resource/118847417",
+    "paimerdekakelas6sdbab1qsaddhuha": "https://wordwall.net/resource/118847417",
+    "paimerdekakelas7smpbab13": "https://wordwall.net/resource/120889333",
+    "paimerdekakelas7smpbab12": "https://wordwall.net/resource/120888956",
+    "bab10hotspelajarpancasila": "https://wordwall.net/resource/118829112",
+    "paimerdekakelas7smpbab10hotspelajarpancasila": "https://wordwall.net/resource/118829112",
+    "bab9hotspelajarpancasila": "https://wordwall.net/resource/118828493",
+    "paimerdekakelas7smpbab9hotspelajarpancasila": "https://wordwall.net/resource/118828493",
+    "bab8hotspelajarpancasila": "https://wordwall.net/resource/118828429",
+    "paimerdekakelas7smpbab8hotspelajarpancasila": "https://wordwall.net/resource/118828429",
+    "bab7hotspelajanpancasila": "https://wordwall.net/resource/118828362",
+    "paimerdekakelas7smpbab7hotspelajanpancasila": "https://wordwall.net/resource/118828362",
+    "bab6hotspelajarpancasila": "https://wordwall.net/resource/118828298",
+    "paimerdekakelas7smpbab6hotspelajarpancasila": "https://wordwall.net/resource/118828298",
+    "bab5hotspelajarpancasila": "https://wordwall.net/resource/118828194",
+    "paimerdekakelas7smpbab5hotspelajarpancasila": "https://wordwall.net/resource/118828194",
+    "bab4hotspelajarpancasila": "https://wordwall.net/resource/118828036",
+    "paimerdekakelas7smpbab4hotspelajarpancasila": "https://wordwall.net/resource/118828036",
+    "bab3hotspelajarpancasila": "https://wordwall.net/resource/118827896",
+    "paimerdekakelas7smpbab3hotspelajarpancasila": "https://wordwall.net/resource/118827896",
+    "bab1hotspelajarpancasila": "https://wordwall.net/resource/118827820",
+    "paimerdekakelas7smpbab1hotspelajarpancasila": "https://wordwall.net/resource/118827820",
+    "bab2hotsprofilpelajarpancasila": "https://wordwall.net/resource/118827696",
+    "paimerdekakelas7smpbab2hotsprofilpelajarpancasila": "https://wordwall.net/resource/118827696",
+    "bab10baniumayyahdiandalusia": "https://wordwall.net/resource/118774772",
+    "paimerdekakelas7smpbab10baniumayyahdiandalusia": "https://wordwall.net/resource/118774772",
+    "bab9rukhshah": "https://wordwall.net/resource/118774501",
+    "paimerdekakelas7smpbab9rukhshah": "https://wordwall.net/resource/118774501",
+    "bab8ghibahdantabayun": "https://wordwall.net/resource/118774376",
+    "paimerdekakelas7smpbab8ghibahdantabayun": "https://wordwall.net/resource/118774376",
+    "bab7imankepadamalaikatintrospeksidanmawasdiri": "https://wordwall.net/resource/118774284",
+    "paimerdekakelas7smpbab7imankepadamalaikatintrospeksidanmawasdiri": "https://wordwall.net/resource/118774284",
+    "bab6alamsemestasebagaitandakekuasaanallahswt": "https://wordwall.net/resource/118774162",
+    "paimerdekakelas7smpbab6alamsemestasebagaitandakekuasaanallahswt": "https://wordwall.net/resource/118774162",
+    "bab5sejarahberdirinyabaniumayyahdidamaskus": "https://wordwall.net/resource/118773999",
+    "paimerdekakelas7smpbab5sejarahberdirinyabaniumayyahdidamaskus": "https://wordwall.net/resource/118773999",
+    "bab4sujudsyukursahwidantilawah": "https://wordwall.net/resource/118773837",
+    "paimerdekakelas7smpbab4sujudsyukursahwidantilawah": "https://wordwall.net/resource/118773837",
+    "bab3menghadirkanshalatdanzikirdalamkehidupan": "https://wordwall.net/resource/118773696",
+    "paimerdekakelas7smpbab3menghadirkanshalatdanzikirdalamkehidupan": "https://wordwall.net/resource/118773696",
+    "bab2asmaulhusnaalalmalkhabralsamdanalbar": "https://wordwall.net/resource/118773545",
+    "paimerdekakelas7smpbab2asmaulhusnaalalmalkhabralsamdanalbar": "https://wordwall.net/resource/118773545",
+    "bab1alqurandansunnahsebagaipedomanhidup": "https://wordwall.net/resource/118756257",
+    "paimerdekakelas7smpbab1alqurandansunnahsebagaipedomanhidup": "https://wordwall.net/resource/118756257",
+    "paimerdekakelas8smpbab5": "https://wordwall.net/resource/119100498",
+    "paimerdekakelas8smpbab9": "https://wordwall.net/resource/119098794",
+    "paimerdekakelas8smpbab8": "https://wordwall.net/resource/119098630",
+    "paimerdekakelas8smpbab7": "https://wordwall.net/resource/119098506",
+    "paimerdekakelas8smpbab6": "https://wordwall.net/resource/119098401",
+    "paimerdekakelas8smpbab10": "https://wordwall.net/resource/119098201",
+    "paimerdekakelas8smpbab4": "https://wordwall.net/resource/119098006",
+    "paimerdekakelas8smpbab3": "https://wordwall.net/resource/119097850",
+    "paimerdekakelas8smpbab2": "https://wordwall.net/resource/119077325",
+    "paimerdekakelas8smpbab1": "https://wordwall.net/resource/119077204",
+    "bab10meneladaniinspirasidankontribusiilmuwanmuslimpadamasabaniabbasiyahuntukkemanusiaandanperadaban": "https://wordwall.net/resource/119077117",
+    "paimerdekakelas8smpbab10meneladaniinspirasidankontribusiilmuwanmuslimpadamasabaniabbasiyahuntukkemanusiaandanperadaban": "https://wordwall.net/resource/119077117",
+    "bab9menjadipribadiyangdapatdipercayasertaterhindardariribadalamjualbelidanhutangpiutang": "https://wordwall.net/resource/119077068",
+    "paimerdekakelas8smpbab9menjadipribadiyangdapatdipercayasertaterhindardariribadalamjualbelidanhutangpiutang": "https://wordwall.net/resource/119077068",
+    "bab8menjadigenerasitoleranmembangunharmoniinterndanantarumatberagama": "https://wordwall.net/resource/119077015",
+    "paimerdekakelas8smpbab8menjadigenerasitoleranmembangunharmoniinterndanantarumatberagama": "https://wordwall.net/resource/119077015",
+    "bab7meyakininabidanrasulallahmenjadigenerasidigitalyangberkarakter": "https://wordwall.net/resource/119076964",
+    "paimerdekakelas8smpbab7meyakininabidanrasulallahmenjadigenerasidigitalyangberkarakter": "https://wordwall.net/resource/119076964",
+    "bab6inspirasialquranindahnyaberagamamoderatqsalbaqarahayat143": "https://wordwall.net/resource/119076913",
+    "paimerdekakelas8smpbab6inspirasialquranindahnyaberagamamoderatqsalbaqarahayat143": "https://wordwall.net/resource/119076913",
+    "bab5meneladaniproduktivitasdalamberkaryadansemangatliterasimasakeemasanislameradaulahabbasiyah": "https://wordwall.net/resource/119076854",
+    "paimerdekakelas8smpbab5meneladaniproduktivitasdalamberkaryadansemangatliterasimasakeemasanislameradaulahabbasiyah": "https://wordwall.net/resource/119076854",
+    "bab4ibadahdengandisiplindanpenuhharapsertapeduliterhadapsesamamelaluishalatgerhanaistisqadanjenazah": "https://wordwall.net/resource/119076825",
+    "paimerdekakelas8smpbab4ibadahdengandisiplindanpenuhharapsertapeduliterhadapsesamamelaluishalatgerhanaistisqadanjenazah": "https://wordwall.net/resource/119076825",
+    "bab3menjadipribadiberintegritasdengansifatamanahdanjujur": "https://wordwall.net/resource/119076759",
+    "paimerdekakelas8smpbab3menjadipribadiberintegritasdengansifatamanahdanjujur": "https://wordwall.net/resource/119076759",
+    "bab2meyakinikitabkitaballahmenjadigenerasipecintaalquranyangtoleran": "https://wordwall.net/resource/119076678",
+    "paimerdekakelas8smpbab2meyakinikitabkitaballahmenjadigenerasipecintaalquranyangtoleran": "https://wordwall.net/resource/119076678",
+    "bab1inspirasialquranmelestarikanalammenjagakehidupan": "https://wordwall.net/resource/119076576",
+    "paimerdekakelas8smpbab1inspirasialquranmelestarikanalammenjagakehidupan": "https://wordwall.net/resource/119076576",
+    "paimerdekakelas9smpbab10": "https://wordwall.net/resource/119225508",
+    "paimerdekakelas9smpbab9": "https://wordwall.net/resource/119225388",
+    "paimerdekakelas9smpbab8": "https://wordwall.net/resource/119225272",
+    "paimerdekakelas9smpbab7": "https://wordwall.net/resource/119225170",
+    "paimerdekakelas9smpbab6": "https://wordwall.net/resource/119225038",
+    "paimerdekakelas9smpbab5": "https://wordwall.net/resource/119224881",
+    "paimerdekakelas9smpbab4": "https://wordwall.net/resource/119224752",
+    "paimerdekakelas9smpbab3": "https://wordwall.net/resource/119224581",
+    "paimerdekakelas9smpbab2": "https://wordwall.net/resource/119224471",
+    "paimerdekakelas9smpbab1": "https://wordwall.net/resource/119224147",
+    "bab10mengapresiasiperadabanpadamasasyafawidanindiamughal": "https://wordwall.net/resource/119223391",
+    "paimerdekakelas9smpbab10mengapresiasiperadabanpadamasasyafawidanindiamughal": "https://wordwall.net/resource/119223391",
+    "bab9mengenalimammadzhabibadahsemakinmantab": "https://wordwall.net/resource/119223259",
+    "paimerdekakelas9smpbab9mengenalimammadzhabibadahsemakinmantab": "https://wordwall.net/resource/119223259",
+    "bab8seniislami": "https://wordwall.net/resource/119223105",
+    "paimerdekakelas9smpbab8seniislami": "https://wordwall.net/resource/119223105",
+    "bab7qadhadanqadar": "https://wordwall.net/resource/119222718",
+    "paimerdekakelas9smpbab7qadhadanqadar": "https://wordwall.net/resource/119222718",
+    "bab6menjadikhalifatullahfilardalbaqarah30alqashash77": "https://wordwall.net/resource/119222541",
+    "paimerdekakelas9smpbab6menjadikhalifatullahfilardalbaqarah30alqashash77": "https://wordwall.net/resource/119222541",
+    "bab4aqiqahdanqurban": "https://wordwall.net/resource/119222177",
+    "paimerdekakelas9smpbab4aqiqahdanqurban": "https://wordwall.net/resource/119222177",
+    "bab5mengapresiasiperadabandaulahusmani": "https://wordwall.net/resource/119221944",
+    "paimerdekakelas9smpbab5mengapresiasiperadabandaulahusmani": "https://wordwall.net/resource/119221944",
+    "bab3etikapergaulandankomunikasiislami": "https://wordwall.net/resource/119221614",
+    "paimerdekakelas9smpbab3etikapergaulandankomunikasiislami": "https://wordwall.net/resource/119221614",
+    "bab2meyakinihariakhirdenganmawasdiri": "https://wordwall.net/resource/119221410",
+    "paimerdekakelas9smpbab2meyakinihariakhirdenganmawasdiri": "https://wordwall.net/resource/119221410",
+    "bab1semangatmencariilmualmujadilah11azzumar9": "https://wordwall.net/resource/119221183",
+    "paimerdekakelas9smpbab1semangatmencariilmualmujadilah11azzumar9": "https://wordwall.net/resource/119221183",
+    "iq01051": "https://wordwall.net/resource/117658157",
+    "iqroiqro01iq01051": "https://wordwall.net/resource/117658157",
+    "iq01191": "https://wordwall.net/resource/118311493",
+    "iqroiqro01iq01191": "https://wordwall.net/resource/118311493",
+    "iq01182": "https://wordwall.net/resource/118311202",
+    "iqroiqro01iq01182": "https://wordwall.net/resource/118311202",
+    "iq01181": "https://wordwall.net/resource/118310315",
+    "iqroiqro01iq01181": "https://wordwall.net/resource/118310315",
+    "iq01172": "https://wordwall.net/resource/118309888",
+    "iqroiqro01iq01172": "https://wordwall.net/resource/118309888",
+    "iq01171": "https://wordwall.net/resource/118309741",
+    "iqroiqro01iq01171": "https://wordwall.net/resource/118309741",
+    "iq01162": "https://wordwall.net/resource/117660748",
+    "iqroiqro01iq01162": "https://wordwall.net/resource/117660748",
+    "iq01161": "https://wordwall.net/resource/117660623",
+    "iqroiqro01iq01161": "https://wordwall.net/resource/117660623",
+    "iq01152": "https://wordwall.net/resource/117660515",
+    "iqroiqro01iq01152": "https://wordwall.net/resource/117660515",
+    "iq01151": "https://wordwall.net/resource/117660441",
+    "iqroiqro01iq01151": "https://wordwall.net/resource/117660441",
+    "iq01142": "https://wordwall.net/resource/117660390",
+    "iqroiqro01iq01142": "https://wordwall.net/resource/117660390",
+    "iq01141": "https://wordwall.net/resource/117660294",
+    "iqroiqro01iq01141": "https://wordwall.net/resource/117660294",
+    "iq01132": "https://wordwall.net/resource/117660177",
+    "iqroiqro01iq01132": "https://wordwall.net/resource/117660177",
+    "iq01131": "https://wordwall.net/resource/117660027",
+    "iqroiqro01iq01131": "https://wordwall.net/resource/117660027",
+    "iq01122": "https://wordwall.net/resource/117659952",
+    "iqroiqro01iq01122": "https://wordwall.net/resource/117659952",
+    "iq01121": "https://wordwall.net/resource/117659852",
+    "iqroiqro01iq01121": "https://wordwall.net/resource/117659852",
+    "iq01112": "https://wordwall.net/resource/117659646",
+    "iqroiqro01iq01112": "https://wordwall.net/resource/117659646",
+    "iq01111": "https://wordwall.net/resource/117659523",
+    "iqroiqro01iq01111": "https://wordwall.net/resource/117659523",
+    "iq01102": "https://wordwall.net/resource/117659454",
+    "iqroiqro01iq01102": "https://wordwall.net/resource/117659454",
+    "iq01101": "https://wordwall.net/resource/117659374",
+    "iqroiqro01iq01101": "https://wordwall.net/resource/117659374",
+    "iq01092": "https://wordwall.net/resource/117659236",
+    "iqroiqro01iq01092": "https://wordwall.net/resource/117659236",
+    "iq01091": "https://wordwall.net/resource/117659129",
+    "iqroiqro01iq01091": "https://wordwall.net/resource/117659129",
+    "iq01082": "https://wordwall.net/resource/117659061",
+    "iqroiqro01iq01082": "https://wordwall.net/resource/117659061",
+    "iq01081": "https://wordwall.net/resource/117658999",
+    "iqroiqro01iq01081": "https://wordwall.net/resource/117658999",
+    "iq01072": "https://wordwall.net/resource/117658678",
+    "iqroiqro01iq01072": "https://wordwall.net/resource/117658678",
+    "iq01071": "https://wordwall.net/resource/117658622",
+    "iqroiqro01iq01071": "https://wordwall.net/resource/117658622",
+    "iq01062": "https://wordwall.net/resource/117658500",
+    "iqroiqro01iq01062": "https://wordwall.net/resource/117658500",
+    "iq01061": "https://wordwall.net/resource/117658428",
+    "iqroiqro01iq01061": "https://wordwall.net/resource/117658428",
+    "iq01052": "https://wordwall.net/resource/117658262",
+    "iqroiqro01iq01052": "https://wordwall.net/resource/117658262",
+    "iq022301": "https://wordwall.net/resource/119015538",
+    "iqroiqro02iq022301": "https://wordwall.net/resource/119015538",
+    "iq022302": "https://wordwall.net/resource/119017111",
+    "iqroiqro02iq022302": "https://wordwall.net/resource/119017111",
+    "iq022501": "https://wordwall.net/resource/117130234",
+    "iqroiqro02iq022501": "https://wordwall.net/resource/117130234",
+    "iq022502": "https://wordwall.net/resource/117130420",
+    "iqroiqro02iq022502": "https://wordwall.net/resource/117130420",
+    "iq042901": "https://wordwall.net/resource/117131013",
+    "iqroiqro04iq042901": "https://wordwall.net/resource/117131013",
+    "iq042902": "https://wordwall.net/resource/117131586",
+    "iqroiqro04iq042902": "https://wordwall.net/resource/117131586",
+    "iq0614": "https://wordwall.net/resource/119340997",
+    "iqroiqro06iq0614": "https://wordwall.net/resource/119340997",
+    "iq063001": "https://wordwall.net/resource/117226164",
+    "iqroiqro06iq063001": "https://wordwall.net/resource/117226164",
+    "iq060801": "https://wordwall.net/resource/117132205",
+    "iqroiqro06iq060801": "https://wordwall.net/resource/117132205",
+    "23t1y2013": "https://wordwall.net/resource/117181318",
+    "kelast1y223t1y2013": "https://wordwall.net/resource/117181318",
+    "89t1y2025": "https://wordwall.net/resource/117190955",
+    "kelast1y289t1y2025": "https://wordwall.net/resource/117190955",
+    "89t1y2015": "https://wordwall.net/resource/117190770",
+    "kelast1y289t1y2015": "https://wordwall.net/resource/117190770",
+    "67t1y2025": "https://wordwall.net/resource/117190666",
+    "kelast1y267t1y2025": "https://wordwall.net/resource/117190666",
+    "k1t1y2021": "https://wordwall.net/resource/117107794",
+    "kelast1y2k1t1y2021": "https://wordwall.net/resource/117107794",
+    "k1t1y2022": "https://wordwall.net/resource/117107833",
+    "kelast1y2k1t1y2022": "https://wordwall.net/resource/117107833",
+    "k1t1y2023": "https://wordwall.net/resource/117181454",
+    "kelast1y2k1t1y2023": "https://wordwall.net/resource/117181454",
+    "k1t1y2024": "https://wordwall.net/resource/117181716",
+    "kelast1y2k1t1y2024": "https://wordwall.net/resource/117181716",
+    "67t1y2015": "https://wordwall.net/resource/117189690",
+    "kelast1y267t1y2015": "https://wordwall.net/resource/117189690",
+    "45t1y2025": "https://wordwall.net/resource/117189605",
+    "kelast1y245t1y2025": "https://wordwall.net/resource/117189605",
+    "45t1y2015": "https://wordwall.net/resource/117189527",
+    "kelast1y245t1y2015": "https://wordwall.net/resource/117189527",
+    "23t1y2015": "https://wordwall.net/resource/117188912",
+    "kelast1y223t1y2015": "https://wordwall.net/resource/117188912",
+    "k1t1y2015": "https://wordwall.net/resource/117185152",
+    "kelast1y2k1t1y2015": "https://wordwall.net/resource/117185152",
+    "k1t1y2025": "https://wordwall.net/resource/117185276",
+    "kelast1y2k1t1y2025": "https://wordwall.net/resource/117185276",
+    "23t1y2025": "https://wordwall.net/resource/117189361",
+    "kelast1y223t1y2025": "https://wordwall.net/resource/117189361",
+    "89t1y2024": "https://wordwall.net/resource/117182728",
+    "kelast1y289t1y2024": "https://wordwall.net/resource/117182728",
+    "89t1y2014": "https://wordwall.net/resource/117182708",
+    "kelast1y289t1y2014": "https://wordwall.net/resource/117182708",
+    "67t1y2024": "https://wordwall.net/resource/117182664",
+    "kelast1y267t1y2024": "https://wordwall.net/resource/117182664",
+    "k1t1y2014": "https://wordwall.net/resource/117181671",
+    "kelast1y2k1t1y2014": "https://wordwall.net/resource/117181671",
+    "k1t1y2013": "https://wordwall.net/resource/117181434",
+    "kelast1y2k1t1y2013": "https://wordwall.net/resource/117181434",
+    "k1t1y2012": "https://wordwall.net/resource/117107751",
+    "kelast1y2k1t1y2012": "https://wordwall.net/resource/117107751",
+    "k1t1y2011": "https://wordwall.net/resource/117107714",
+    "kelast1y2k1t1y2011": "https://wordwall.net/resource/117107714",
+    "89t1y2023": "https://wordwall.net/resource/117181597",
+    "kelast1y289t1y2023": "https://wordwall.net/resource/117181597",
+    "89t1y2022": "https://wordwall.net/resource/117108542",
+    "kelast1y289t1y2022": "https://wordwall.net/resource/117108542",
+    "89t1y2021": "https://wordwall.net/resource/117108496",
+    "kelast1y289t1y2021": "https://wordwall.net/resource/117108496",
+    "89t1y2013": "https://wordwall.net/resource/117181584",
+    "kelast1y289t1y2013": "https://wordwall.net/resource/117181584",
+    "89t1y2012": "https://wordwall.net/resource/117108453",
+    "kelast1y289t1y2012": "https://wordwall.net/resource/117108453",
+    "89t1y2011": "https://wordwall.net/resource/117108370",
+    "kelast1y289t1y2011": "https://wordwall.net/resource/117108370",
+    "67t1y2022": "https://wordwall.net/resource/117108329",
+    "kelast1y267t1y2022": "https://wordwall.net/resource/117108329",
+    "67t1y2021": "https://wordwall.net/resource/117108298",
+    "kelast1y267t1y2021": "https://wordwall.net/resource/117108298",
+    "67t1y2023": "https://wordwall.net/resource/117181556",
+    "kelast1y267t1y2023": "https://wordwall.net/resource/117181556",
+    "67t1y2012": "https://wordwall.net/resource/117108254",
+    "kelast1y267t1y2012": "https://wordwall.net/resource/117108254",
+    "67t1y2011": "https://wordwall.net/resource/117108214",
+    "kelast1y267t1y2011": "https://wordwall.net/resource/117108214",
+    "45t1y2023": "https://wordwall.net/resource/117181503",
+    "kelast1y245t1y2023": "https://wordwall.net/resource/117181503",
+    "45t1y2022": "https://wordwall.net/resource/117108130",
+    "kelast1y245t1y2022": "https://wordwall.net/resource/117108130",
+    "45t1y2021": "https://wordwall.net/resource/117108084",
+    "kelast1y245t1y2021": "https://wordwall.net/resource/117108084",
+    "67t1y2014": "https://wordwall.net/resource/117182051",
+    "kelast1y267t1y2014": "https://wordwall.net/resource/117182051",
+    "45t1y2024": "https://wordwall.net/resource/117181987",
+    "kelast1y245t1y2024": "https://wordwall.net/resource/117181987",
+    "45t1y2014": "https://wordwall.net/resource/117181918",
+    "kelast1y245t1y2014": "https://wordwall.net/resource/117181918",
+    "45t1y2013": "https://wordwall.net/resource/117181484",
+    "kelast1y245t1y2013": "https://wordwall.net/resource/117181484",
+    "45t1y2012": "https://wordwall.net/resource/117108021",
+    "kelast1y245t1y2012": "https://wordwall.net/resource/117108021",
+    "45t1y2011": "https://wordwall.net/resource/117107982",
+    "kelast1y245t1y2011": "https://wordwall.net/resource/117107982",
+    "23t1y2024": "https://wordwall.net/resource/117181880",
+    "kelast1y223t1y2024": "https://wordwall.net/resource/117181880",
+    "23t1y2023": "https://wordwall.net/resource/117181464",
+    "kelast1y223t1y2023": "https://wordwall.net/resource/117181464",
+    "23t1y2022": "https://wordwall.net/resource/117107618",
+    "kelast1y223t1y2022": "https://wordwall.net/resource/117107618",
+    "23t1y2021": "https://wordwall.net/resource/117107567",
+    "kelast1y223t1y2021": "https://wordwall.net/resource/117107567",
+    "23t1y2014": "https://wordwall.net/resource/117181768",
+    "kelast1y223t1y2014": "https://wordwall.net/resource/117181768",
+    "23t1y20132": "https://wordwall.net/resource/117181371",
+    "kelast1y223t1y20132": "https://wordwall.net/resource/117181371",
+    "23t1y2012": "https://wordwall.net/resource/117107471",
+    "kelast1y223t1y2012": "https://wordwall.net/resource/117107471",
+    "23t1y2011": "https://wordwall.net/resource/117107353",
+    "kelast1y223t1y2011": "https://wordwall.net/resource/117107353",
+    "67t1y2013": "https://wordwall.net/resource/117181523",
+    "kelast1y267t1y2013": "https://wordwall.net/resource/117181523",
+    "89t2y2022": "https://wordwall.net/resource/117571777",
+    "kelast2y289t2y2022": "https://wordwall.net/resource/117571777",
+    "89t2y2012": "https://wordwall.net/resource/117570950",
+    "kelast2y289t2y2012": "https://wordwall.net/resource/117570950",
+    "67t2y2022": "https://wordwall.net/resource/117571633",
+    "kelast2y267t2y2022": "https://wordwall.net/resource/117571633",
+    "67t2y2012": "https://wordwall.net/resource/117571575",
+    "kelast2y267t2y2012": "https://wordwall.net/resource/117571575",
+    "45t2y2022": "https://wordwall.net/resource/117571512",
+    "kelast2y245t2y2022": "https://wordwall.net/resource/117571512",
+    "45t2y2012": "https://wordwall.net/resource/117571458",
+    "kelast2y245t2y2012": "https://wordwall.net/resource/117571458",
+    "23t2y2022": "https://wordwall.net/resource/117571352",
+    "kelast2y223t2y2022": "https://wordwall.net/resource/117571352",
+    "23t2y2012": "https://wordwall.net/resource/117571285",
+    "kelast2y223t2y2012": "https://wordwall.net/resource/117571285",
+    "k1t2y2022": "https://wordwall.net/resource/117571199",
+    "kelast2y2k1t2y2022": "https://wordwall.net/resource/117571199",
+    "k1t2y2012": "https://wordwall.net/resource/117571156",
+    "kelast2y2k1t2y2012": "https://wordwall.net/resource/117571156",
+    "k1t2y2021": "https://wordwall.net/resource/117571083",
+    "kelast2y2k1t2y2021": "https://wordwall.net/resource/117571083",
+    "k1t2y2011": "https://wordwall.net/resource/117571043",
+    "kelast2y2k1t2y2011": "https://wordwall.net/resource/117571043",
+    "89t2y2021": "https://wordwall.net/resource/117570992",
+    "kelast2y289t2y2021": "https://wordwall.net/resource/117570992",
+    "67t2y2021": "https://wordwall.net/resource/117570897",
+    "kelast2y267t2y2021": "https://wordwall.net/resource/117570897",
+    "67t2y2011": "https://wordwall.net/resource/117570786",
+    "kelast2y267t2y2011": "https://wordwall.net/resource/117570786",
+    "45t2y2021": "https://wordwall.net/resource/117570719",
+    "kelast2y245t2y2021": "https://wordwall.net/resource/117570719",
+    "45t2y2011": "https://wordwall.net/resource/117570665",
+    "kelast2y245t2y2011": "https://wordwall.net/resource/117570665",
+    "23t2y2021": "https://wordwall.net/resource/117570528",
+    "kelast2y223t2y2021": "https://wordwall.net/resource/117570528",
+    "23t2y2011": "https://wordwall.net/resource/117570457",
+    "kelast2y223t2y2011": "https://wordwall.net/resource/117570457",
+    "albq0703": "https://wordwall.net/resource/117424777",
+    "albarqyalbq0703": "https://wordwall.net/resource/117424777",
+    "albq0702": "https://wordwall.net/resource/117424458",
+    "albarqyalbq0702": "https://wordwall.net/resource/117424458",
+    "albq0701": "https://wordwall.net/resource/117424423",
+    "albarqyalbq0701": "https://wordwall.net/resource/117424423",
+    "albq0602": "https://wordwall.net/resource/117423892",
+    "albarqyalbq0602": "https://wordwall.net/resource/117423892",
+    "albq0601": "https://wordwall.net/resource/117423753",
+    "albarqyalbq0601": "https://wordwall.net/resource/117423753",
+    "albq0502": "https://wordwall.net/resource/117423603",
+    "albarqyalbq0502": "https://wordwall.net/resource/117423603",
+    "albq0501": "https://wordwall.net/resource/117423404",
+    "albarqyalbq0501": "https://wordwall.net/resource/117423404",
+    "albq0402": "https://wordwall.net/resource/117423212",
+    "albarqyalbq0402": "https://wordwall.net/resource/117423212",
+    "albq0401": "https://wordwall.net/resource/117423054",
+    "albarqyalbq0401": "https://wordwall.net/resource/117423054",
+    "albq0302": "https://wordwall.net/resource/117422233",
+    "albarqyalbq0302": "https://wordwall.net/resource/117422233",
+    "albq0301": "https://wordwall.net/resource/117422100",
+    "albarqyalbq0301": "https://wordwall.net/resource/117422100",
+    "albq0202": "https://wordwall.net/resource/117422006",
+    "albarqyalbq0202": "https://wordwall.net/resource/117422006",
+    "albq0201": "https://wordwall.net/resource/117421895",
+    "albarqyalbq0201": "https://wordwall.net/resource/117421895",
+    "albq0102": "https://wordwall.net/resource/117134151",
+    "albarqyalbq0102": "https://wordwall.net/resource/117134151",
+    "albq0101": "https://wordwall.net/resource/117133725",
+    "albarqyalbq0101": "https://wordwall.net/resource/117133725",
+    "membacaarab": "https://wordwall.net/resource/117454848",
+    "bacada": "https://wordwall.net/resource/117456000",
+    "membacaindonesiabacada": "https://wordwall.net/resource/117456000",
+    "membacaindonesiaaiueo": "https://wordwall.net/resource/117450702",
+    "gfholiday1": "https://wordwall.net/resource/120029515",
+    "morigfholiday1": "https://wordwall.net/resource/120029515",
+    "gfbodypart2": "https://wordwall.net/resource/119631739",
+    "morigfbodypart2": "https://wordwall.net/resource/119631739",
+    "gffood2": "https://wordwall.net/resource/119631294",
+    "morigffood2": "https://wordwall.net/resource/119631294",
+    "gftravel2": "https://wordwall.net/resource/119629801",
+    "morigftravel2": "https://wordwall.net/resource/119629801",
+    "gftoys2": "https://wordwall.net/resource/118001150",
+    "morigftoys2": "https://wordwall.net/resource/118001150",
+    "gftravel01": "https://wordwall.net/resource/117998870",
+    "morigftravel01": "https://wordwall.net/resource/117998870",
+    "gffood1": "https://wordwall.net/resource/117998759",
+    "morigffood1": "https://wordwall.net/resource/117998759",
+    "gfhome1": "https://wordwall.net/resource/117426013",
+    "morigfhome1": "https://wordwall.net/resource/117426013",
+    "gfparents1": "https://wordwall.net/resource/117425749",
+    "morigfparents1": "https://wordwall.net/resource/117425749",
+    "gfbodypart1": "https://wordwall.net/resource/117425572",
+    "morigfbodypart1": "https://wordwall.net/resource/117425572",
+    "br70102": "https://wordwall.net/resource/117375871",
+    "moribr70102": "https://wordwall.net/resource/117375871",
+    "br70202": "https://wordwall.net/resource/117375747",
+    "moribr70202": "https://wordwall.net/resource/117375747",
+    "moribr702": "https://wordwall.net/resource/117375568",
+    "moribr701": "https://wordwall.net/resource/117375446",
+    "qs1001111": "https://wordwall.net/resource/119306894",
+    "alquranpart2qs1001111": "https://wordwall.net/resource/119306894",
+    "qs102182": "https://wordwall.net/resource/119306646",
+    "alquranpart2qs102182": "https://wordwall.net/resource/119306646",
+    "qs102181": "https://wordwall.net/resource/119306432",
+    "alquranpart2qs102181": "https://wordwall.net/resource/119306432",
+    "qs103132": "https://wordwall.net/resource/119305915",
+    "alquranpart2qs103132": "https://wordwall.net/resource/119305915",
+    "qs103131": "https://wordwall.net/resource/119305751",
+    "alquranpart2qs103131": "https://wordwall.net/resource/119305751",
+    "qs104192": "https://wordwall.net/resource/119305519",
+    "alquranpart2qs104192": "https://wordwall.net/resource/119305519",
+    "qs104191": "https://wordwall.net/resource/119305367",
+    "alquranpart2qs104191": "https://wordwall.net/resource/119305367",
+    "qs105152": "https://wordwall.net/resource/119305228",
+    "alquranpart2qs105152": "https://wordwall.net/resource/119305228",
+    "qs105151": "https://wordwall.net/resource/119305118",
+    "alquranpart2qs105151": "https://wordwall.net/resource/119305118",
+    "qs106142": "https://wordwall.net/resource/119304799",
+    "alquranpart2qs106142": "https://wordwall.net/resource/119304799",
+    "qs106141": "https://wordwall.net/resource/119304672",
+    "alquranpart2qs106141": "https://wordwall.net/resource/119304672",
+    "qs108132": "https://wordwall.net/resource/119304429",
+    "alquranpart2qs108132": "https://wordwall.net/resource/119304429",
+    "qs108131": "https://wordwall.net/resource/119304275",
+    "alquranpart2qs108131": "https://wordwall.net/resource/119304275",
+    "qs109162": "https://wordwall.net/resource/119304031",
+    "alquranpart2qs109162": "https://wordwall.net/resource/119304031",
+    "qs109161": "https://wordwall.net/resource/119303834",
+    "alquranpart2qs109161": "https://wordwall.net/resource/119303834",
+    "qs110132": "https://wordwall.net/resource/119303642",
+    "alquranpart2qs110132": "https://wordwall.net/resource/119303642",
+    "qs110131": "https://wordwall.net/resource/119303451",
+    "alquranpart2qs110131": "https://wordwall.net/resource/119303451",
+    "qs111152": "https://wordwall.net/resource/119303241",
+    "alquranpart2qs111152": "https://wordwall.net/resource/119303241",
+    "qs111151": "https://wordwall.net/resource/119303057",
+    "alquranpart2qs111151": "https://wordwall.net/resource/119303057",
+    "qs112142": "https://wordwall.net/resource/119302705",
+    "alquranpart2qs112142": "https://wordwall.net/resource/119302705",
+    "qs112141": "https://wordwall.net/resource/119302580",
+    "alquranpart2qs112141": "https://wordwall.net/resource/119302580",
+    "qs107176": "https://wordwall.net/resource/119294341",
+    "alquranpart2qs107176": "https://wordwall.net/resource/119294341",
+    "qs113154": "https://wordwall.net/resource/119272731",
+    "alquranpart2qs113154": "https://wordwall.net/resource/119272731",
+    "qs113156": "https://wordwall.net/resource/119272875",
+    "alquranpart2qs113156": "https://wordwall.net/resource/119272875",
+    "qs113152": "https://wordwall.net/resource/119272552",
+    "alquranpart2qs113152": "https://wordwall.net/resource/119272552",
+    "qs113151": "https://wordwall.net/resource/119272438",
+    "alquranpart2qs113151": "https://wordwall.net/resource/119272438",
+    "qs114167": "https://wordwall.net/resource/119272085",
+    "alquranpart2qs114167": "https://wordwall.net/resource/119272085",
+    "qs114166": "https://wordwall.net/resource/119271264",
+    "alquranpart2qs114166": "https://wordwall.net/resource/119271264",
+    "qs114164": "https://wordwall.net/resource/119270944",
+    "alquranpart2qs114164": "https://wordwall.net/resource/119270944",
+    "qs114162": "https://wordwall.net/resource/119270346",
+    "alquranpart2qs114162": "https://wordwall.net/resource/119270346",
+    "qs114161": "https://wordwall.net/resource/119270205",
+    "alquranpart2qs114161": "https://wordwall.net/resource/119270205",
+    "qs113157": "https://wordwall.net/resource/119251973",
+    "alquranpart2qs113157": "https://wordwall.net/resource/119251973",
+    "qs30226": "https://wordwall.net/resource/118044108",
+    "alquranpart2qs30226": "https://wordwall.net/resource/118044108",
+    "qs30225": "https://wordwall.net/resource/118043830",
+    "alquranpart2qs30225": "https://wordwall.net/resource/118043830",
+    "qs30223": "https://wordwall.net/resource/118043701",
+    "alquranpart2qs30223": "https://wordwall.net/resource/118043701",
+    "qs041366": "https://wordwall.net/resource/118043579",
+    "alquranpart2qs041366": "https://wordwall.net/resource/118043579",
+    "qs01176": "https://wordwall.net/resource/118043500",
+    "alquranpart2qs01176": "https://wordwall.net/resource/118043500",
+    "qs01174": "https://wordwall.net/resource/117685981",
+    "alquranpart2qs01174": "https://wordwall.net/resource/117685981",
+    "qs49133": "https://wordwall.net/resource/118033801",
+    "alquranpart2qs49133": "https://wordwall.net/resource/118033801",
+    "qs041363": "https://wordwall.net/resource/117992890",
+    "alquranpart2qs041363": "https://wordwall.net/resource/117992890",
+    "qs1071721": "https://wordwall.net/resource/117705852",
+    "alquranpart2qs1071721": "https://wordwall.net/resource/117705852",
+    "qs1071711": "https://wordwall.net/resource/117705821",
+    "alquranpart2qs1071711": "https://wordwall.net/resource/117705821",
+    "qs991821": "https://wordwall.net/resource/117705782",
+    "alquranpart2qs991821": "https://wordwall.net/resource/117705782",
+    "qs991811": "https://wordwall.net/resource/117705755",
+    "alquranpart2qs991811": "https://wordwall.net/resource/117705755",
+    "qs97152": "https://wordwall.net/resource/117705708",
+    "alquranpart2qs97152": "https://wordwall.net/resource/117705708",
+    "qs97151": "https://wordwall.net/resource/117705688",
+    "alquranpart2qs97151": "https://wordwall.net/resource/117705688",
+    "qs49132": "https://wordwall.net/resource/117705653",
+    "alquranpart2qs49132": "https://wordwall.net/resource/117705653",
+    "qs49131": "https://wordwall.net/resource/117705625",
+    "alquranpart2qs49131": "https://wordwall.net/resource/117705625",
+    "qs30222": "https://wordwall.net/resource/117705578",
+    "alquranpart2qs30222": "https://wordwall.net/resource/117705578",
+    "qs30221": "https://wordwall.net/resource/117705511",
+    "alquranpart2qs30221": "https://wordwall.net/resource/117705511",
+    "qs01172": "https://wordwall.net/resource/117705457",
+    "alquranpart2qs01172": "https://wordwall.net/resource/117705457",
+    "qs01171": "https://wordwall.net/resource/117705349",
+    "alquranpart2qs01171": "https://wordwall.net/resource/117705349",
+    "qs97155": "https://wordwall.net/resource/117693083",
+    "alquranpart2qs97155": "https://wordwall.net/resource/117693083",
+    "qs97153": "https://wordwall.net/resource/117693007",
+    "alquranpart2qs97153": "https://wordwall.net/resource/117693007",
+    "qs99185": "https://wordwall.net/resource/117692933",
+    "alquranpart2qs99185": "https://wordwall.net/resource/117692933",
+    "qs99183": "https://wordwall.net/resource/117692858",
+    "alquranpart2qs99183": "https://wordwall.net/resource/117692858",
+    "qs49135": "https://wordwall.net/resource/117692744",
+    "alquranpart2qs49135": "https://wordwall.net/resource/117692744",
+    "qs112145": "https://wordwall.net/resource/117692366",
+    "alquranpart2qs112145": "https://wordwall.net/resource/117692366",
+    "qs113155": "https://wordwall.net/resource/117692299",
+    "alquranpart2qs113155": "https://wordwall.net/resource/117692299",
+    "qs114165": "https://wordwall.net/resource/117692240",
+    "alquranpart2qs114165": "https://wordwall.net/resource/117692240",
+    "qs041365": "https://wordwall.net/resource/117692113",
+    "alquranpart2qs041365": "https://wordwall.net/resource/117692113",
+    "qs112143": "https://wordwall.net/resource/117692034",
+    "alquranpart2qs112143": "https://wordwall.net/resource/117692034",
+    "qs113153": "https://wordwall.net/resource/117691861",
+    "alquranpart2qs113153": "https://wordwall.net/resource/117691861",
+    "qs114163": "https://wordwall.net/resource/117691744",
+    "alquranpart2qs114163": "https://wordwall.net/resource/117691744",
+    "qs01173": "https://wordwall.net/resource/117684642",
+    "alquranpart2qs01173": "https://wordwall.net/resource/117684642",
+    "qs107173": "https://wordwall.net/resource/117686180",
+    "alquranpart2qs107173": "https://wordwall.net/resource/117686180",
+    "qs107175": "https://wordwall.net/resource/117687282",
+    "alquranpart2qs107175": "https://wordwall.net/resource/117687282",
+    "qs01175": "https://wordwall.net/resource/117684826",
+    "alquranpart2qs01175": "https://wordwall.net/resource/117684826",
+    "qs041361": "https://wordwall.net/resource/117675362",
+    "alquranpart2qs041361": "https://wordwall.net/resource/117675362",
+    "qs041362": "https://wordwall.net/resource/117675408",
+    "alquranpart2qs041362": "https://wordwall.net/resource/117675408",
+    "qs30302": "https://wordwall.net/resource/117376837",
+    "alquranpart2qs30302": "https://wordwall.net/resource/117376837",
+    "qs30301": "https://wordwall.net/resource/117376763",
+    "alquranpart2qs30301": "https://wordwall.net/resource/117376763",
+    "qs107172": "https://wordwall.net/resource/117181015",
+    "alquranpart2qs107172": "https://wordwall.net/resource/117181015",
+    "qs107171": "https://wordwall.net/resource/117180998",
+    "alquranpart2qs107171": "https://wordwall.net/resource/117180998",
+    "qs99182": "https://wordwall.net/resource/117181233",
+    "alquranpart2qs99182": "https://wordwall.net/resource/117181233",
+    "qs99181": "https://wordwall.net/resource/117181221",
+    "alquranpart2qs99181": "https://wordwall.net/resource/117181221",
+    "soaltajwidhukummimsukunidghammimi": "https://wordwall.net/resource/120881067",
+    "idghammimi1activitysoaltajwidhukummimsukunidghammimi": "https://wordwall.net/resource/120881067",
+    "kenalibacaanqolqolahkubraataubukan": "https://wordwall.net/resource/122137249",
+    "qalqalahkubra2activitieskenalibacaanqolqolahkubraataubukan": "https://wordwall.net/resource/122137249",
+    "qalqalahkubro": "https://wordwall.net/resource/122136847",
+    "qalqalahkubra2activitiesqalqalahkubro": "https://wordwall.net/resource/122136847",
+    "kenalibacaanqolqolahsughroataubukan": "https://wordwall.net/resource/122137073",
+    "qalqalahshughra2activitieskenalibacaanqolqolahsughroataubukan": "https://wordwall.net/resource/122137073",
+    "qalqalahsughro": "https://wordwall.net/resource/122136941",
+    "qalqalahshughra2activitiesqalqalahsughro": "https://wordwall.net/resource/122136941",
+    "fikihmikelas1bab1rukunislam": "https://wordwall.net/resource/125066107",
+    "fikihmikelas1fikihmikelas1bab1rukunislam": "https://wordwall.net/resource/125066107"
+  },
+  "items": [
+    {
+      "id": "119500460",
+      "folder": "Fiqh/Puasa",
+      "title": "Syarat Wajib dan Rukun Puasa",
+      "url": "https://wordwall.net/resource/119500460"
+    },
+    {
+      "id": "119500336",
+      "folder": "Fiqh/Puasa",
+      "title": "Membatalkan Puasa",
+      "url": "https://wordwall.net/resource/119500336"
+    },
+    {
+      "id": "124677421",
+      "folder": "Kajian Kitab/Fathul Qarib",
+      "title": "Fathul Qarib 1 : Basmalah Hamdalah",
+      "url": "https://wordwall.net/resource/124677421"
+    },
+    {
+      "id": "118829177",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 1.",
+      "url": "https://wordwall.net/resource/118829177"
+    },
+    {
+      "id": "118850963",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 10.",
+      "url": "https://wordwall.net/resource/118850963"
+    },
+    {
+      "id": "118850817",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 10. Nabi Adam a.s. Manusia Pertama",
+      "url": "https://wordwall.net/resource/118850817"
+    },
+    {
+      "id": "118850734",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 5. Nabi dan Rasul Panutanku",
+      "url": "https://wordwall.net/resource/118850734"
+    },
+    {
+      "id": "118829535",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 9.",
+      "url": "https://wordwall.net/resource/118829535"
+    },
+    {
+      "id": "118829489",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 8.",
+      "url": "https://wordwall.net/resource/118829489"
+    },
+    {
+      "id": "118829441",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 7.",
+      "url": "https://wordwall.net/resource/118829441"
+    },
+    {
+      "id": "118829406",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 6.",
+      "url": "https://wordwall.net/resource/118829406"
+    },
+    {
+      "id": "118829359",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 5.",
+      "url": "https://wordwall.net/resource/118829359"
+    },
+    {
+      "id": "118829313",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 4.",
+      "url": "https://wordwall.net/resource/118829313"
+    },
+    {
+      "id": "118829267",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 3.",
+      "url": "https://wordwall.net/resource/118829267"
+    },
+    {
+      "id": "118829226",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 2.",
+      "url": "https://wordwall.net/resource/118829226"
+    },
+    {
+      "id": "118041352",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 9. Membiasakan Hidup Bersih",
+      "url": "https://wordwall.net/resource/118041352"
+    },
+    {
+      "id": "118041290",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 8. Aku Suka Berterima Kasih dan Bersikap Disiplin",
+      "url": "https://wordwall.net/resource/118041290"
+    },
+    {
+      "id": "118041240",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 7. Kasih Sayang Terhadap Sesama",
+      "url": "https://wordwall.net/resource/118041240"
+    },
+    {
+      "id": "118041138",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 6. Al-Qur'an Pedoman Hidupku",
+      "url": "https://wordwall.net/resource/118041138"
+    },
+    {
+      "id": "118040985",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 4. Mengenal Rukun Islam",
+      "url": "https://wordwall.net/resource/118040985"
+    },
+    {
+      "id": "118040941",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 3. Aku Suka Membaca Basmalah dan Hamdalah",
+      "url": "https://wordwall.net/resource/118040941"
+    },
+    {
+      "id": "118040896",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 2. Mengenal Rukun Iman",
+      "url": "https://wordwall.net/resource/118040896"
+    },
+    {
+      "id": "118040710",
+      "folder": "PAI Merdeka/Kelas 1 SD",
+      "title": "Bab 1. Aku Cinta Al-Qur'an",
+      "url": "https://wordwall.net/resource/118040710"
+    },
+    {
+      "id": "118844104",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 10.",
+      "url": "https://wordwall.net/resource/118844104"
+    },
+    {
+      "id": "118844013",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 9.",
+      "url": "https://wordwall.net/resource/118844013"
+    },
+    {
+      "id": "118843938",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 8.",
+      "url": "https://wordwall.net/resource/118843938"
+    },
+    {
+      "id": "118843846",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 7.",
+      "url": "https://wordwall.net/resource/118843846"
+    },
+    {
+      "id": "118843760",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 6.",
+      "url": "https://wordwall.net/resource/118843760"
+    },
+    {
+      "id": "118843662",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 5.",
+      "url": "https://wordwall.net/resource/118843662"
+    },
+    {
+      "id": "118843567",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 4.",
+      "url": "https://wordwall.net/resource/118843567"
+    },
+    {
+      "id": "118843470",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 3.",
+      "url": "https://wordwall.net/resource/118843470"
+    },
+    {
+      "id": "118843364",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 2.",
+      "url": "https://wordwall.net/resource/118843364"
+    },
+    {
+      "id": "118843287",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 1.",
+      "url": "https://wordwall.net/resource/118843287"
+    },
+    {
+      "id": "118041849",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 9. Ayo Zikir dan Doa Setelah Salat",
+      "url": "https://wordwall.net/resource/118041849"
+    },
+    {
+      "id": "118041807",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 8. Aku Senang Bisa Berakhlak Terpuji",
+      "url": "https://wordwall.net/resource/118041807"
+    },
+    {
+      "id": "118041763",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 7. Mari Mengenal Malaikat-Malaikat Allah",
+      "url": "https://wordwall.net/resource/118041763"
+    },
+    {
+      "id": "118041730",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 6. Senang Membaca Al-Qur'an",
+      "url": "https://wordwall.net/resource/118041730"
+    },
+    {
+      "id": "118041706",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 5. Kisah Nabi Nuh A.S.",
+      "url": "https://wordwall.net/resource/118041706"
+    },
+    {
+      "id": "118041650",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 10. Nabi Ibrahim A.S.",
+      "url": "https://wordwall.net/resource/118041650"
+    },
+    {
+      "id": "118041610",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 4. Alhamdulillah, Aku Bisa Salat",
+      "url": "https://wordwall.net/resource/118041610"
+    },
+    {
+      "id": "118041538",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 3. Ayo Berperilaku Terpuji",
+      "url": "https://wordwall.net/resource/118041538"
+    },
+    {
+      "id": "118041512",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 2. Mari Mengenal Allah SWT",
+      "url": "https://wordwall.net/resource/118041512"
+    },
+    {
+      "id": "118041469",
+      "folder": "PAI Merdeka/Kelas 2 SD",
+      "title": "Bab 1. Ayo Belajar Al-Qur'an",
+      "url": "https://wordwall.net/resource/118041469"
+    },
+    {
+      "id": "118845013",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 10.",
+      "url": "https://wordwall.net/resource/118845013"
+    },
+    {
+      "id": "118844944",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 9.",
+      "url": "https://wordwall.net/resource/118844944"
+    },
+    {
+      "id": "118844885",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 8.",
+      "url": "https://wordwall.net/resource/118844885"
+    },
+    {
+      "id": "118844802",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 7.",
+      "url": "https://wordwall.net/resource/118844802"
+    },
+    {
+      "id": "118844716",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 6.",
+      "url": "https://wordwall.net/resource/118844716"
+    },
+    {
+      "id": "118844635",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 5.",
+      "url": "https://wordwall.net/resource/118844635"
+    },
+    {
+      "id": "118844517",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 4.",
+      "url": "https://wordwall.net/resource/118844517"
+    },
+    {
+      "id": "118844392",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 3.",
+      "url": "https://wordwall.net/resource/118844392"
+    },
+    {
+      "id": "118844299",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 2.",
+      "url": "https://wordwall.net/resource/118844299"
+    },
+    {
+      "id": "118844214",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 1.",
+      "url": "https://wordwall.net/resource/118844214"
+    },
+    {
+      "id": "118043068",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 9. Shalat Rawatib",
+      "url": "https://wordwall.net/resource/118043068"
+    },
+    {
+      "id": "118043024",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 8. Kalimat Tayyibah",
+      "url": "https://wordwall.net/resource/118043024"
+    },
+    {
+      "id": "118042994",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 10. Nabi Muhammad saw. Rasulku",
+      "url": "https://wordwall.net/resource/118042994"
+    },
+    {
+      "id": "118042944",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 3. Berbakti kepada orang tua",
+      "url": "https://wordwall.net/resource/118042944"
+    },
+    {
+      "id": "118042888",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 7. Beriman Kepada Kitab-Kitab Allah",
+      "url": "https://wordwall.net/resource/118042888"
+    },
+    {
+      "id": "118042722",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 6. Hadis Shalat Berjamaah",
+      "url": "https://wordwall.net/resource/118042722"
+    },
+    {
+      "id": "118042676",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 5. Sejarah Islam",
+      "url": "https://wordwall.net/resource/118042676"
+    },
+    {
+      "id": "118042632",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 4. Aku Bangga Mampu Berpuasa",
+      "url": "https://wordwall.net/resource/118042632"
+    },
+    {
+      "id": "118041970",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 2. Ayo Mengenal Tuhan Kita",
+      "url": "https://wordwall.net/resource/118041970"
+    },
+    {
+      "id": "118041911",
+      "folder": "PAI Merdeka/Kelas 3 SD",
+      "title": "Bab 1. Surah Al-'Alaq",
+      "url": "https://wordwall.net/resource/118041911"
+    },
+    {
+      "id": "124328400",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Soal PAI Kelas 7 - Meraih Kedamaian dengan Bersyukur kepada Allah",
+      "url": "https://wordwall.net/resource/124328400"
+    },
+    {
+      "id": "120045964",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Bab 2. Beriman kepada Allah dan Meneladani Nama dan Sifat Allah (Medium)",
+      "url": "https://wordwall.net/resource/120045964"
+    },
+    {
+      "id": "120045689",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Bab 2. Meneladani nama dan sifat Allah untuk kebaikan hidup",
+      "url": "https://wordwall.net/resource/120045689"
+    },
+    {
+      "id": "119438044",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Bab 1. Keutamaan Iman",
+      "url": "https://wordwall.net/resource/119438044"
+    },
+    {
+      "id": "119438181",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Bab 1. Keutamaan Iman (medium)",
+      "url": "https://wordwall.net/resource/119438181"
+    },
+    {
+      "id": "119438500",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Bab 9. Shalat Berjamaah Simbol Persatuan",
+      "url": "https://wordwall.net/resource/119438500"
+    },
+    {
+      "id": "119438607",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Bab 9. Shalat Berjamaah Simbol Persatuan (Medium)",
+      "url": "https://wordwall.net/resource/119438607"
+    },
+    {
+      "id": "119440831",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Memahami Shalat dengan Benar (medium)",
+      "url": "https://wordwall.net/resource/119440831"
+    },
+    {
+      "id": "119441119",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Memahami Shalat dengan Benar ()",
+      "url": "https://wordwall.net/resource/119441119"
+    },
+    {
+      "id": "119439348",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Bab 1. Arti Hadits Tentang Pengertian Iman",
+      "url": "https://wordwall.net/resource/119439348"
+    },
+    {
+      "id": "119439273",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Bab 9. Arti hadits keutamaan shalat berjamaah",
+      "url": "https://wordwall.net/resource/119439273"
+    },
+    {
+      "id": "119439078",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Bab 9. Arti doa setelah adzan",
+      "url": "https://wordwall.net/resource/119439078"
+    },
+    {
+      "id": "119438731",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Bab 9. Doa setelah adzan",
+      "url": "https://wordwall.net/resource/119438731"
+    },
+    {
+      "id": "119438813",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Bab 9. Hadits keutamaan shalat berjamaah",
+      "url": "https://wordwall.net/resource/119438813"
+    },
+    {
+      "id": "119438702",
+      "folder": "PAI Quadra/Kelas 7",
+      "title": "Bab 1. Hadits Tentang Pengertian Iman",
+      "url": "https://wordwall.net/resource/119438702"
+    },
+    {
+      "id": "118327366",
+      "folder": "Tajwid/Al-Qamariyah + Asy-Syamsiyah",
+      "title": "Mengenali Huruf Setelah Alif Lam",
+      "url": "https://wordwall.net/resource/118327366"
+    },
+    {
+      "id": "118325956",
+      "folder": "Tajwid/Al-Qamariyah + Asy-Syamsiyah",
+      "title": "Contoh soal bacaan al-qomariyah dan asy-syamsiyyah",
+      "url": "https://wordwall.net/resource/118325956"
+    },
+    {
+      "id": "120880903",
+      "folder": "Tajwid/Ghunnah",
+      "title": "Hukum Ghunnah (Mim dan Nun Bertasydid)",
+      "url": "https://wordwall.net/resource/120880903"
+    },
+    {
+      "id": "124676265",
+      "folder": "Kajian Kitab/Bidayatul Hidayah",
+      "title": "Bidayatul Hidayah 1: Muqaddimah, Basmalah, dan Hamdalah",
+      "url": "https://wordwall.net/resource/124676265"
+    },
+    {
+      "id": "120895980",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 2.2",
+      "url": "https://wordwall.net/resource/120895980"
+    },
+    {
+      "id": "120895251",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 2.3",
+      "url": "https://wordwall.net/resource/120895251"
+    },
+    {
+      "id": "118849670",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 10.",
+      "url": "https://wordwall.net/resource/118849670"
+    },
+    {
+      "id": "118849573",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 9.",
+      "url": "https://wordwall.net/resource/118849573"
+    },
+    {
+      "id": "118849465",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 8.",
+      "url": "https://wordwall.net/resource/118849465"
+    },
+    {
+      "id": "118849386",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 7.",
+      "url": "https://wordwall.net/resource/118849386"
+    },
+    {
+      "id": "118849299",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 6.",
+      "url": "https://wordwall.net/resource/118849299"
+    },
+    {
+      "id": "118849203",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 5.",
+      "url": "https://wordwall.net/resource/118849203"
+    },
+    {
+      "id": "118849115",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 4.",
+      "url": "https://wordwall.net/resource/118849115"
+    },
+    {
+      "id": "118849032",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 3.",
+      "url": "https://wordwall.net/resource/118849032"
+    },
+    {
+      "id": "118848946",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 2.",
+      "url": "https://wordwall.net/resource/118848946"
+    },
+    {
+      "id": "118848640",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 1.",
+      "url": "https://wordwall.net/resource/118848640"
+    },
+    {
+      "id": "118847286",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 10. Keteladanan Khulafaurasyidin",
+      "url": "https://wordwall.net/resource/118847286"
+    },
+    {
+      "id": "118847205",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 9. Ibadah Haji dan Qurban",
+      "url": "https://wordwall.net/resource/118847205"
+    },
+    {
+      "id": "118847119",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 8. Indahnya Berteman - Ukhuwwah Islamiyyah, Wathoniyyah, Basyariyyah",
+      "url": "https://wordwall.net/resource/118847119"
+    },
+    {
+      "id": "118847016",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 7. Iman Kepada Hari Akhir - Sikap Gotong-royong dan Mawas Diri",
+      "url": "https://wordwall.net/resource/118847016"
+    },
+    {
+      "id": "118846911",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 6. Hidup Damai dalam Kebersamaan - Surah Ali 'Imrän ayat 64 dan al-Baqarah ayat 256",
+      "url": "https://wordwall.net/resource/118846911"
+    },
+    {
+      "id": "118846766",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 5. Meneladani Perjuangan Rasulullah - Fathu Mekkah & Haji Wada",
+      "url": "https://wordwall.net/resource/118846766"
+    },
+    {
+      "id": "118846646",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 4. Zakat, infak, sedekah, dan hadiah",
+      "url": "https://wordwall.net/resource/118846646"
+    },
+    {
+      "id": "118846531",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 3. Sikap Saling Mengargai & Tugas Manusia Sebagai Khalifah di Bumi",
+      "url": "https://wordwall.net/resource/118846531"
+    },
+    {
+      "id": "118846416",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 2. Asmaul Husna al-Qawiyyu, al-Qayyüm, al-Muhyi, al-Mumlt, dan Al-Baits",
+      "url": "https://wordwall.net/resource/118846416"
+    },
+    {
+      "id": "118846319",
+      "folder": "PAI Merdeka/Kelas 5 SD",
+      "title": "Bab 1. QS. Al-Ma'un - Hadits Tentang Anak Yatim",
+      "url": "https://wordwall.net/resource/118846319"
+    },
+    {
+      "id": "118850515",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 10.",
+      "url": "https://wordwall.net/resource/118850515"
+    },
+    {
+      "id": "118850432",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 9.",
+      "url": "https://wordwall.net/resource/118850432"
+    },
+    {
+      "id": "118850363",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 8.",
+      "url": "https://wordwall.net/resource/118850363"
+    },
+    {
+      "id": "118850288",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 7.",
+      "url": "https://wordwall.net/resource/118850288"
+    },
+    {
+      "id": "118850212",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 6.",
+      "url": "https://wordwall.net/resource/118850212"
+    },
+    {
+      "id": "118850098",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 5.",
+      "url": "https://wordwall.net/resource/118850098"
+    },
+    {
+      "id": "118850015",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 4.",
+      "url": "https://wordwall.net/resource/118850015"
+    },
+    {
+      "id": "118849922",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 3.",
+      "url": "https://wordwall.net/resource/118849922"
+    },
+    {
+      "id": "118849837",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 2.",
+      "url": "https://wordwall.net/resource/118849837"
+    },
+    {
+      "id": "118849762",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 1.",
+      "url": "https://wordwall.net/resource/118849762"
+    },
+    {
+      "id": "118848531",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 10. Khalifah Utsman dan Ali",
+      "url": "https://wordwall.net/resource/118848531"
+    },
+    {
+      "id": "118848435",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 9. Mengamalkan Puasa Sunah",
+      "url": "https://wordwall.net/resource/118848435"
+    },
+    {
+      "id": "118848354",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 8. Peduli Lingkungan",
+      "url": "https://wordwall.net/resource/118848354"
+    },
+    {
+      "id": "118848268",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 7. Iman kepada Qadha dan Qadar",
+      "url": "https://wordwall.net/resource/118848268"
+    },
+    {
+      "id": "118848178",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 6. QS. Al-A'la",
+      "url": "https://wordwall.net/resource/118848178"
+    },
+    {
+      "id": "118848094",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 5. Jasa Khulafaur Rasyidin untuk Dunia",
+      "url": "https://wordwall.net/resource/118848094"
+    },
+    {
+      "id": "118848023",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 4. Hukum Halal dan Haram",
+      "url": "https://wordwall.net/resource/118848023"
+    },
+    {
+      "id": "118847687",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 3. Hidup Damai Dengan Saling Memaafkan",
+      "url": "https://wordwall.net/resource/118847687"
+    },
+    {
+      "id": "118847560",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 2. Asmaul Husna (al-Ghaffar, al-Afuw, al-Wāḥid, as-Shamad)",
+      "url": "https://wordwall.net/resource/118847560"
+    },
+    {
+      "id": "118847417",
+      "folder": "PAI Merdeka/Kelas 6 SD",
+      "title": "Bab 1. QS. ad-Dhuha",
+      "url": "https://wordwall.net/resource/118847417"
+    },
+    {
+      "id": "120889333",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 1.3",
+      "url": "https://wordwall.net/resource/120889333"
+    },
+    {
+      "id": "120888956",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 1.2",
+      "url": "https://wordwall.net/resource/120888956"
+    },
+    {
+      "id": "118829112",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 10. H.O.T.S. & Pelajar Pancasila",
+      "url": "https://wordwall.net/resource/118829112"
+    },
+    {
+      "id": "118828493",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 9. H.O.T.S. & Pelajar Pancasila",
+      "url": "https://wordwall.net/resource/118828493"
+    },
+    {
+      "id": "118828429",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 8. H.O.T.S. & Pelajar Pancasila",
+      "url": "https://wordwall.net/resource/118828429"
+    },
+    {
+      "id": "118828362",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 7. H.O.T.S & Pelajan Pancasila",
+      "url": "https://wordwall.net/resource/118828362"
+    },
+    {
+      "id": "118828298",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 6. H.O.T.S & Pelajar Pancasila",
+      "url": "https://wordwall.net/resource/118828298"
+    },
+    {
+      "id": "118828194",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 5. H.O.T.S & Pelajar Pancasila",
+      "url": "https://wordwall.net/resource/118828194"
+    },
+    {
+      "id": "118828036",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 4. H.O.T.S & Pelajar Pancasila",
+      "url": "https://wordwall.net/resource/118828036"
+    },
+    {
+      "id": "118827896",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 3. H.O.T.S & Pelajar Pancasila",
+      "url": "https://wordwall.net/resource/118827896"
+    },
+    {
+      "id": "118827820",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 1. H.O.T.S & Pelajar Pancasila",
+      "url": "https://wordwall.net/resource/118827820"
+    },
+    {
+      "id": "118827696",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 2. H.O.T.S & Profil Pelajar Pancasila",
+      "url": "https://wordwall.net/resource/118827696"
+    },
+    {
+      "id": "118774772",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 10. Bani Umayyah di Andalusia",
+      "url": "https://wordwall.net/resource/118774772"
+    },
+    {
+      "id": "118774501",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 9. Rukhshah",
+      "url": "https://wordwall.net/resource/118774501"
+    },
+    {
+      "id": "118774376",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 8. Ghibah dan Tabayun",
+      "url": "https://wordwall.net/resource/118774376"
+    },
+    {
+      "id": "118774284",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 7. Iman kepada Malaikat, Introspeksi, dan Mawas Diri",
+      "url": "https://wordwall.net/resource/118774284"
+    },
+    {
+      "id": "118774162",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 6. Alam Semesta Sebagai Tanda Kekuasaan Allah SWT",
+      "url": "https://wordwall.net/resource/118774162"
+    },
+    {
+      "id": "118773999",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 5. Sejarah berdirinya Bani Umayyah di Damaskus",
+      "url": "https://wordwall.net/resource/118773999"
+    },
+    {
+      "id": "118773837",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 4. Sujud Syukur, Sahwi, dan Tilawah",
+      "url": "https://wordwall.net/resource/118773837"
+    },
+    {
+      "id": "118773696",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 3. Menghadirkan Shalat dan Zikir Dalam Kehidupan",
+      "url": "https://wordwall.net/resource/118773696"
+    },
+    {
+      "id": "118773545",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 2. Asmaul Husna = al-‘Alīm, al- Khabīr, al-Samī’, dan al-Baṣīr.",
+      "url": "https://wordwall.net/resource/118773545"
+    },
+    {
+      "id": "118756257",
+      "folder": "PAI Merdeka/Kelas 7 SMP",
+      "title": "Bab 1. Al-Qur'an dan Sunnah Sebagai Pedoman Hidup",
+      "url": "https://wordwall.net/resource/118756257"
+    },
+    {
+      "id": "119100498",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 5.",
+      "url": "https://wordwall.net/resource/119100498"
+    },
+    {
+      "id": "119098794",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 9.",
+      "url": "https://wordwall.net/resource/119098794"
+    },
+    {
+      "id": "119098630",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 8.",
+      "url": "https://wordwall.net/resource/119098630"
+    },
+    {
+      "id": "119098506",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 7.",
+      "url": "https://wordwall.net/resource/119098506"
+    },
+    {
+      "id": "119098401",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 6.",
+      "url": "https://wordwall.net/resource/119098401"
+    },
+    {
+      "id": "119098201",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 10.",
+      "url": "https://wordwall.net/resource/119098201"
+    },
+    {
+      "id": "119098006",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 4.",
+      "url": "https://wordwall.net/resource/119098006"
+    },
+    {
+      "id": "119097850",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 3.",
+      "url": "https://wordwall.net/resource/119097850"
+    },
+    {
+      "id": "119077325",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 2.",
+      "url": "https://wordwall.net/resource/119077325"
+    },
+    {
+      "id": "119077204",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 1.",
+      "url": "https://wordwall.net/resource/119077204"
+    },
+    {
+      "id": "119077117",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 10. Meneladani Inspirasi dan Kontribusi Ilmuwan Muslim Pada Masa Bani Abbasiyah Untuk kemanusiaan Dan Peradaban",
+      "url": "https://wordwall.net/resource/119077117"
+    },
+    {
+      "id": "119077068",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 9. Menjadi Pribadi yang Dapat Dipercaya serta Terhindar dari Riba dalam Jual Beli dan Hutang Piutang",
+      "url": "https://wordwall.net/resource/119077068"
+    },
+    {
+      "id": "119077015",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 8. Menjadi Generasi Toleran Membangun Harmoni Intern dan Antar Umat Beragama",
+      "url": "https://wordwall.net/resource/119077015"
+    },
+    {
+      "id": "119076964",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 7. Meyakini Nabi dan Rasul Allah Menjadi Generasi Digital yang Berkarakter",
+      "url": "https://wordwall.net/resource/119076964"
+    },
+    {
+      "id": "119076913",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 6. Inspirasi Al-Qur'an Indahnya Beragama Moderat (Q.S. al-Baqarah ayat 143)",
+      "url": "https://wordwall.net/resource/119076913"
+    },
+    {
+      "id": "119076854",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 5. Meneladani Produktivitas dalam Berkarya dan Semangat Literasi Masa Keemasan Islam Era Daulah Abbasiyah",
+      "url": "https://wordwall.net/resource/119076854"
+    },
+    {
+      "id": "119076825",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 4. Ibadah dengan Disiplin dan Penuh Harap Serta Peduli terhadap Sesama melalui Shalat Gerhana, Istisqa dan Jenazah",
+      "url": "https://wordwall.net/resource/119076825"
+    },
+    {
+      "id": "119076759",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 3. Menjadi Pribadi Berintegritas dengan Sifat Amanah dan Jujur",
+      "url": "https://wordwall.net/resource/119076759"
+    },
+    {
+      "id": "119076678",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 2. Meyakini Kitab-Kitab Allah - Menjadi Generasi Pecinta Al-Qur’an yang Toleran",
+      "url": "https://wordwall.net/resource/119076678"
+    },
+    {
+      "id": "119076576",
+      "folder": "PAI Merdeka/Kelas 8 SMP",
+      "title": "Bab 1. Inspirasi Al-Qur'an: Melestarikan Alam, Menjaga Kehidupan",
+      "url": "https://wordwall.net/resource/119076576"
+    },
+    {
+      "id": "119225508",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 10.",
+      "url": "https://wordwall.net/resource/119225508"
+    },
+    {
+      "id": "119225388",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 9.",
+      "url": "https://wordwall.net/resource/119225388"
+    },
+    {
+      "id": "119225272",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 8.",
+      "url": "https://wordwall.net/resource/119225272"
+    },
+    {
+      "id": "119225170",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 7.",
+      "url": "https://wordwall.net/resource/119225170"
+    },
+    {
+      "id": "119225038",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 6.",
+      "url": "https://wordwall.net/resource/119225038"
+    },
+    {
+      "id": "119224881",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 5.",
+      "url": "https://wordwall.net/resource/119224881"
+    },
+    {
+      "id": "119224752",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 4.",
+      "url": "https://wordwall.net/resource/119224752"
+    },
+    {
+      "id": "119224581",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 3.",
+      "url": "https://wordwall.net/resource/119224581"
+    },
+    {
+      "id": "119224471",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 2.",
+      "url": "https://wordwall.net/resource/119224471"
+    },
+    {
+      "id": "119224147",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 1.",
+      "url": "https://wordwall.net/resource/119224147"
+    },
+    {
+      "id": "119223391",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 10. Mengapresiasi Peradaban pada Masa Syafawi dan India Mughal",
+      "url": "https://wordwall.net/resource/119223391"
+    },
+    {
+      "id": "119223259",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 9. Mengenal Imam Madzhab, Ibadah Semakin Mantab",
+      "url": "https://wordwall.net/resource/119223259"
+    },
+    {
+      "id": "119223105",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 8. Seni Islami",
+      "url": "https://wordwall.net/resource/119223105"
+    },
+    {
+      "id": "119222718",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 7. Qadha dan Qadar",
+      "url": "https://wordwall.net/resource/119222718"
+    },
+    {
+      "id": "119222541",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 6. Menjadi Khalifatullah fil 'Ard (al-Baqarah : 30 & al-Qashash : 77)",
+      "url": "https://wordwall.net/resource/119222541"
+    },
+    {
+      "id": "119222177",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 4. Aqiqah dan Qurban",
+      "url": "https://wordwall.net/resource/119222177"
+    },
+    {
+      "id": "119221944",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 5. Mengapresiasi Peradaban Daulah Usmani",
+      "url": "https://wordwall.net/resource/119221944"
+    },
+    {
+      "id": "119221614",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 3: Etika Pergaulan dan Komunikasi Islami",
+      "url": "https://wordwall.net/resource/119221614"
+    },
+    {
+      "id": "119221410",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 2. Meyakini Hari Akhir dengan Mawas Diri",
+      "url": "https://wordwall.net/resource/119221410"
+    },
+    {
+      "id": "119221183",
+      "folder": "PAI Merdeka/Kelas 9 SMP",
+      "title": "Bab 1. Semangat Mencari Ilmu (al-Mujadilah : 11 & az-Zumar : 9)",
+      "url": "https://wordwall.net/resource/119221183"
+    },
+    {
+      "id": "117658157",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,05,1",
+      "url": "https://wordwall.net/resource/117658157"
+    },
+    {
+      "id": "118322456",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,19,1",
+      "url": "https://wordwall.net/resource/118322456"
+    },
+    {
+      "id": "118311833",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,18,2",
+      "url": "https://wordwall.net/resource/118311833"
+    },
+    {
+      "id": "118311493",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,19,1",
+      "url": "https://wordwall.net/resource/118311493"
+    },
+    {
+      "id": "118311202",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,18,2",
+      "url": "https://wordwall.net/resource/118311202"
+    },
+    {
+      "id": "118310315",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,18,1",
+      "url": "https://wordwall.net/resource/118310315"
+    },
+    {
+      "id": "118309888",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,17,2",
+      "url": "https://wordwall.net/resource/118309888"
+    },
+    {
+      "id": "118309741",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,17,1",
+      "url": "https://wordwall.net/resource/118309741"
+    },
+    {
+      "id": "117660748",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,16,2",
+      "url": "https://wordwall.net/resource/117660748"
+    },
+    {
+      "id": "117660623",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,16,1",
+      "url": "https://wordwall.net/resource/117660623"
+    },
+    {
+      "id": "117660515",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,15,2",
+      "url": "https://wordwall.net/resource/117660515"
+    },
+    {
+      "id": "117660441",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,15,1",
+      "url": "https://wordwall.net/resource/117660441"
+    },
+    {
+      "id": "117660390",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,14,2",
+      "url": "https://wordwall.net/resource/117660390"
+    },
+    {
+      "id": "117660294",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,14,1",
+      "url": "https://wordwall.net/resource/117660294"
+    },
+    {
+      "id": "117660177",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,13,2",
+      "url": "https://wordwall.net/resource/117660177"
+    },
+    {
+      "id": "117660027",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,13,1",
+      "url": "https://wordwall.net/resource/117660027"
+    },
+    {
+      "id": "117659952",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,12,2",
+      "url": "https://wordwall.net/resource/117659952"
+    },
+    {
+      "id": "117659852",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,12,1",
+      "url": "https://wordwall.net/resource/117659852"
+    },
+    {
+      "id": "117659646",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,11,2",
+      "url": "https://wordwall.net/resource/117659646"
+    },
+    {
+      "id": "117659523",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,11,1",
+      "url": "https://wordwall.net/resource/117659523"
+    },
+    {
+      "id": "117659454",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,10,2",
+      "url": "https://wordwall.net/resource/117659454"
+    },
+    {
+      "id": "117659374",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,10,1",
+      "url": "https://wordwall.net/resource/117659374"
+    },
+    {
+      "id": "117659236",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,09,2",
+      "url": "https://wordwall.net/resource/117659236"
+    },
+    {
+      "id": "117659129",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,09,1",
+      "url": "https://wordwall.net/resource/117659129"
+    },
+    {
+      "id": "117659061",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,08,2",
+      "url": "https://wordwall.net/resource/117659061"
+    },
+    {
+      "id": "117658999",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,08,1",
+      "url": "https://wordwall.net/resource/117658999"
+    },
+    {
+      "id": "117658678",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,07,2",
+      "url": "https://wordwall.net/resource/117658678"
+    },
+    {
+      "id": "117658622",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,07,1",
+      "url": "https://wordwall.net/resource/117658622"
+    },
+    {
+      "id": "117658500",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,06,2",
+      "url": "https://wordwall.net/resource/117658500"
+    },
+    {
+      "id": "117658428",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,06,1",
+      "url": "https://wordwall.net/resource/117658428"
+    },
+    {
+      "id": "117658262",
+      "folder": "Iqro/Iqro 01",
+      "title": "IQ,01,05,2",
+      "url": "https://wordwall.net/resource/117658262"
+    },
+    {
+      "id": "119015538",
+      "folder": "Iqro/Iqro 02",
+      "title": "IQ,02,23,01",
+      "url": "https://wordwall.net/resource/119015538"
+    },
+    {
+      "id": "119017111",
+      "folder": "Iqro/Iqro 02",
+      "title": "IQ,02,23,02",
+      "url": "https://wordwall.net/resource/119017111"
+    },
+    {
+      "id": "117130234",
+      "folder": "Iqro/Iqro 02",
+      "title": "IQ,02,25,01",
+      "url": "https://wordwall.net/resource/117130234"
+    },
+    {
+      "id": "117130420",
+      "folder": "Iqro/Iqro 02",
+      "title": "IQ,02,25,02",
+      "url": "https://wordwall.net/resource/117130420"
+    },
+    {
+      "id": "117131013",
+      "folder": "Iqro/Iqro 04",
+      "title": "IQ,04,29,01",
+      "url": "https://wordwall.net/resource/117131013"
+    },
+    {
+      "id": "117131586",
+      "folder": "Iqro/Iqro 04",
+      "title": "IQ,04,29,02",
+      "url": "https://wordwall.net/resource/117131586"
+    },
+    {
+      "id": "119340997",
+      "folder": "Iqro/Iqro 06",
+      "title": "IQ,06,14",
+      "url": "https://wordwall.net/resource/119340997"
+    },
+    {
+      "id": "117226164",
+      "folder": "Iqro/Iqro 06",
+      "title": "IQ,06,30,01",
+      "url": "https://wordwall.net/resource/117226164"
+    },
+    {
+      "id": "117132205",
+      "folder": "Iqro/Iqro 06",
+      "title": "IQ,06,08,01",
+      "url": "https://wordwall.net/resource/117132205"
+    },
+    {
+      "id": "117181318",
+      "folder": "Kelas/T1,Y2",
+      "title": "23,T1,Y2,01,3",
+      "url": "https://wordwall.net/resource/117181318"
+    },
+    {
+      "id": "117190955",
+      "folder": "Kelas/T1,Y2",
+      "title": "89,T1,Y2,02,5",
+      "url": "https://wordwall.net/resource/117190955"
+    },
+    {
+      "id": "117190770",
+      "folder": "Kelas/T1,Y2",
+      "title": "89,T1,Y2,01,5",
+      "url": "https://wordwall.net/resource/117190770"
+    },
+    {
+      "id": "117190666",
+      "folder": "Kelas/T1,Y2",
+      "title": "67,T1,Y2,02,5",
+      "url": "https://wordwall.net/resource/117190666"
+    },
+    {
+      "id": "117107794",
+      "folder": "Kelas/T1,Y2",
+      "title": "K1,T1,Y2,02,1",
+      "url": "https://wordwall.net/resource/117107794"
+    },
+    {
+      "id": "117107833",
+      "folder": "Kelas/T1,Y2",
+      "title": "K1,T1,Y2,02,2",
+      "url": "https://wordwall.net/resource/117107833"
+    },
+    {
+      "id": "117181454",
+      "folder": "Kelas/T1,Y2",
+      "title": "K1,T1,Y2,02,3",
+      "url": "https://wordwall.net/resource/117181454"
+    },
+    {
+      "id": "117181716",
+      "folder": "Kelas/T1,Y2",
+      "title": "K1,T1,Y2,02,4",
+      "url": "https://wordwall.net/resource/117181716"
+    },
+    {
+      "id": "117189690",
+      "folder": "Kelas/T1,Y2",
+      "title": "67,T1,Y2,01,5",
+      "url": "https://wordwall.net/resource/117189690"
+    },
+    {
+      "id": "117189605",
+      "folder": "Kelas/T1,Y2",
+      "title": "45,T1,Y2,02,5",
+      "url": "https://wordwall.net/resource/117189605"
+    },
+    {
+      "id": "117189527",
+      "folder": "Kelas/T1,Y2",
+      "title": "45,T1,Y2,01,5",
+      "url": "https://wordwall.net/resource/117189527"
+    },
+    {
+      "id": "117188912",
+      "folder": "Kelas/T1,Y2",
+      "title": "23,T1,Y2,01,5",
+      "url": "https://wordwall.net/resource/117188912"
+    },
+    {
+      "id": "117185152",
+      "folder": "Kelas/T1,Y2",
+      "title": "K1,T1,Y2,01,5",
+      "url": "https://wordwall.net/resource/117185152"
+    },
+    {
+      "id": "117185276",
+      "folder": "Kelas/T1,Y2",
+      "title": "K1,T1,Y2,02,5",
+      "url": "https://wordwall.net/resource/117185276"
+    },
+    {
+      "id": "117189361",
+      "folder": "Kelas/T1,Y2",
+      "title": "23,T1,Y2,02,5",
+      "url": "https://wordwall.net/resource/117189361"
+    },
+    {
+      "id": "117182728",
+      "folder": "Kelas/T1,Y2",
+      "title": "89,T1,Y2,02,4",
+      "url": "https://wordwall.net/resource/117182728"
+    },
+    {
+      "id": "117182708",
+      "folder": "Kelas/T1,Y2",
+      "title": "89,T1,Y2,01,4",
+      "url": "https://wordwall.net/resource/117182708"
+    },
+    {
+      "id": "117182664",
+      "folder": "Kelas/T1,Y2",
+      "title": "67,T1,Y2,02,4",
+      "url": "https://wordwall.net/resource/117182664"
+    },
+    {
+      "id": "117181671",
+      "folder": "Kelas/T1,Y2",
+      "title": "K1,T1,Y2,01,4",
+      "url": "https://wordwall.net/resource/117181671"
+    },
+    {
+      "id": "117181434",
+      "folder": "Kelas/T1,Y2",
+      "title": "K1,T1,Y2,01,3",
+      "url": "https://wordwall.net/resource/117181434"
+    },
+    {
+      "id": "117107751",
+      "folder": "Kelas/T1,Y2",
+      "title": "K1,T1,Y2,01,2",
+      "url": "https://wordwall.net/resource/117107751"
+    },
+    {
+      "id": "117107714",
+      "folder": "Kelas/T1,Y2",
+      "title": "K1,T1,Y2,01,1",
+      "url": "https://wordwall.net/resource/117107714"
+    },
+    {
+      "id": "117181597",
+      "folder": "Kelas/T1,Y2",
+      "title": "89,T1,Y2,02,3",
+      "url": "https://wordwall.net/resource/117181597"
+    },
+    {
+      "id": "117108542",
+      "folder": "Kelas/T1,Y2",
+      "title": "89,T1,Y2,02,2",
+      "url": "https://wordwall.net/resource/117108542"
+    },
+    {
+      "id": "117108496",
+      "folder": "Kelas/T1,Y2",
+      "title": "89,T1,Y2,02,1",
+      "url": "https://wordwall.net/resource/117108496"
+    },
+    {
+      "id": "117181584",
+      "folder": "Kelas/T1,Y2",
+      "title": "89,T1,Y2,01,3",
+      "url": "https://wordwall.net/resource/117181584"
+    },
+    {
+      "id": "117108453",
+      "folder": "Kelas/T1,Y2",
+      "title": "89,T1,Y2,01,2",
+      "url": "https://wordwall.net/resource/117108453"
+    },
+    {
+      "id": "117108370",
+      "folder": "Kelas/T1,Y2",
+      "title": "89,T1,Y2,01,1",
+      "url": "https://wordwall.net/resource/117108370"
+    },
+    {
+      "id": "117108329",
+      "folder": "Kelas/T1,Y2",
+      "title": "67,T1,Y2,02,2",
+      "url": "https://wordwall.net/resource/117108329"
+    },
+    {
+      "id": "117108298",
+      "folder": "Kelas/T1,Y2",
+      "title": "67,T1,Y2,02,1",
+      "url": "https://wordwall.net/resource/117108298"
+    },
+    {
+      "id": "117181556",
+      "folder": "Kelas/T1,Y2",
+      "title": "67,T1,Y2,02,3",
+      "url": "https://wordwall.net/resource/117181556"
+    },
+    {
+      "id": "117108254",
+      "folder": "Kelas/T1,Y2",
+      "title": "67,T1,Y2,01,2",
+      "url": "https://wordwall.net/resource/117108254"
+    },
+    {
+      "id": "117108214",
+      "folder": "Kelas/T1,Y2",
+      "title": "67,T1,Y2,01,1",
+      "url": "https://wordwall.net/resource/117108214"
+    },
+    {
+      "id": "117181503",
+      "folder": "Kelas/T1,Y2",
+      "title": "45,T1,Y2,02,3",
+      "url": "https://wordwall.net/resource/117181503"
+    },
+    {
+      "id": "117108130",
+      "folder": "Kelas/T1,Y2",
+      "title": "45,T1,Y2,02,2",
+      "url": "https://wordwall.net/resource/117108130"
+    },
+    {
+      "id": "117108084",
+      "folder": "Kelas/T1,Y2",
+      "title": "45,T1,Y2,02,1",
+      "url": "https://wordwall.net/resource/117108084"
+    },
+    {
+      "id": "117182051",
+      "folder": "Kelas/T1,Y2",
+      "title": "67,T1,Y2,01,4",
+      "url": "https://wordwall.net/resource/117182051"
+    },
+    {
+      "id": "117181987",
+      "folder": "Kelas/T1,Y2",
+      "title": "45,T1,Y2,02,4",
+      "url": "https://wordwall.net/resource/117181987"
+    },
+    {
+      "id": "117181918",
+      "folder": "Kelas/T1,Y2",
+      "title": "45,T1,Y2,01,4",
+      "url": "https://wordwall.net/resource/117181918"
+    },
+    {
+      "id": "117181484",
+      "folder": "Kelas/T1,Y2",
+      "title": "45,T1,Y2,01,3",
+      "url": "https://wordwall.net/resource/117181484"
+    },
+    {
+      "id": "117108021",
+      "folder": "Kelas/T1,Y2",
+      "title": "45,T1,Y2,01,2",
+      "url": "https://wordwall.net/resource/117108021"
+    },
+    {
+      "id": "117107982",
+      "folder": "Kelas/T1,Y2",
+      "title": "45,T1,Y2,01,1",
+      "url": "https://wordwall.net/resource/117107982"
+    },
+    {
+      "id": "117181880",
+      "folder": "Kelas/T1,Y2",
+      "title": "23,T1,Y2,02,4",
+      "url": "https://wordwall.net/resource/117181880"
+    },
+    {
+      "id": "117181464",
+      "folder": "Kelas/T1,Y2",
+      "title": "23,T1,Y2,02,3",
+      "url": "https://wordwall.net/resource/117181464"
+    },
+    {
+      "id": "117107618",
+      "folder": "Kelas/T1,Y2",
+      "title": "23,T1,Y2,02,2",
+      "url": "https://wordwall.net/resource/117107618"
+    },
+    {
+      "id": "117107567",
+      "folder": "Kelas/T1,Y2",
+      "title": "23,T1,Y2,02,1",
+      "url": "https://wordwall.net/resource/117107567"
+    },
+    {
+      "id": "117181768",
+      "folder": "Kelas/T1,Y2",
+      "title": "23,T1,Y2,01,4",
+      "url": "https://wordwall.net/resource/117181768"
+    },
+    {
+      "id": "117181371",
+      "folder": "Kelas/T1,Y2",
+      "title": "23,T1,Y2,01,3 (2)",
+      "url": "https://wordwall.net/resource/117181371"
+    },
+    {
+      "id": "117107471",
+      "folder": "Kelas/T1,Y2",
+      "title": "23,T1,Y2,01,2",
+      "url": "https://wordwall.net/resource/117107471"
+    },
+    {
+      "id": "117107353",
+      "folder": "Kelas/T1,Y2",
+      "title": "23,T1,Y2,01,1",
+      "url": "https://wordwall.net/resource/117107353"
+    },
+    {
+      "id": "117181523",
+      "folder": "Kelas/T1,Y2",
+      "title": "67,T1,Y2,01,3",
+      "url": "https://wordwall.net/resource/117181523"
+    },
+    {
+      "id": "117571777",
+      "folder": "Kelas/T2, Y2",
+      "title": "89,T2,Y2,02,2",
+      "url": "https://wordwall.net/resource/117571777"
+    },
+    {
+      "id": "117571711",
+      "folder": "Kelas/T2, Y2",
+      "title": "89,T2,Y2,01,2",
+      "url": "https://wordwall.net/resource/117571711"
+    },
+    {
+      "id": "117571633",
+      "folder": "Kelas/T2, Y2",
+      "title": "67,T2,Y2,02,2",
+      "url": "https://wordwall.net/resource/117571633"
+    },
+    {
+      "id": "117571575",
+      "folder": "Kelas/T2, Y2",
+      "title": "67,T2,Y2,01,2",
+      "url": "https://wordwall.net/resource/117571575"
+    },
+    {
+      "id": "117571512",
+      "folder": "Kelas/T2, Y2",
+      "title": "45,T2,Y2,02,2",
+      "url": "https://wordwall.net/resource/117571512"
+    },
+    {
+      "id": "117571458",
+      "folder": "Kelas/T2, Y2",
+      "title": "45,T2,Y2,01,2",
+      "url": "https://wordwall.net/resource/117571458"
+    },
+    {
+      "id": "117571352",
+      "folder": "Kelas/T2, Y2",
+      "title": "23,T2,Y2,02,2",
+      "url": "https://wordwall.net/resource/117571352"
+    },
+    {
+      "id": "117571285",
+      "folder": "Kelas/T2, Y2",
+      "title": "23,T2,Y2,01,2",
+      "url": "https://wordwall.net/resource/117571285"
+    },
+    {
+      "id": "117571199",
+      "folder": "Kelas/T2, Y2",
+      "title": "K1,T2,Y2,02,2",
+      "url": "https://wordwall.net/resource/117571199"
+    },
+    {
+      "id": "117571156",
+      "folder": "Kelas/T2, Y2",
+      "title": "K1,T2,Y2,01,2",
+      "url": "https://wordwall.net/resource/117571156"
+    },
+    {
+      "id": "117571083",
+      "folder": "Kelas/T2, Y2",
+      "title": "K1,T2,Y2,02,1",
+      "url": "https://wordwall.net/resource/117571083"
+    },
+    {
+      "id": "117571043",
+      "folder": "Kelas/T2, Y2",
+      "title": "K1,T2,Y2,01,1",
+      "url": "https://wordwall.net/resource/117571043"
+    },
+    {
+      "id": "117570992",
+      "folder": "Kelas/T2, Y2",
+      "title": "89,T2,Y2,02,1",
+      "url": "https://wordwall.net/resource/117570992"
+    },
+    {
+      "id": "117570950",
+      "folder": "Kelas/T2, Y2",
+      "title": "89,T2,Y2,01,2",
+      "url": "https://wordwall.net/resource/117570950"
+    },
+    {
+      "id": "117570897",
+      "folder": "Kelas/T2, Y2",
+      "title": "67,T2,Y2,02,1",
+      "url": "https://wordwall.net/resource/117570897"
+    },
+    {
+      "id": "117570786",
+      "folder": "Kelas/T2, Y2",
+      "title": "67,T2,Y2,01,1",
+      "url": "https://wordwall.net/resource/117570786"
+    },
+    {
+      "id": "117570719",
+      "folder": "Kelas/T2, Y2",
+      "title": "45,T2,Y2,02,1",
+      "url": "https://wordwall.net/resource/117570719"
+    },
+    {
+      "id": "117570665",
+      "folder": "Kelas/T2, Y2",
+      "title": "45,T2,Y2,01,1",
+      "url": "https://wordwall.net/resource/117570665"
+    },
+    {
+      "id": "117570528",
+      "folder": "Kelas/T2, Y2",
+      "title": "23,T2,Y2,02,1",
+      "url": "https://wordwall.net/resource/117570528"
+    },
+    {
+      "id": "117570457",
+      "folder": "Kelas/T2, Y2",
+      "title": "23,T2,Y2,01,1",
+      "url": "https://wordwall.net/resource/117570457"
+    },
+    {
+      "id": "117424777",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,07,03",
+      "url": "https://wordwall.net/resource/117424777"
+    },
+    {
+      "id": "117424458",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,07,02",
+      "url": "https://wordwall.net/resource/117424458"
+    },
+    {
+      "id": "117424423",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,07,01",
+      "url": "https://wordwall.net/resource/117424423"
+    },
+    {
+      "id": "117423892",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,06,02",
+      "url": "https://wordwall.net/resource/117423892"
+    },
+    {
+      "id": "117423753",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,06,01",
+      "url": "https://wordwall.net/resource/117423753"
+    },
+    {
+      "id": "117423603",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,05,02",
+      "url": "https://wordwall.net/resource/117423603"
+    },
+    {
+      "id": "117423404",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,05,01",
+      "url": "https://wordwall.net/resource/117423404"
+    },
+    {
+      "id": "117423212",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,04,02",
+      "url": "https://wordwall.net/resource/117423212"
+    },
+    {
+      "id": "117423054",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,04,01",
+      "url": "https://wordwall.net/resource/117423054"
+    },
+    {
+      "id": "117422233",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,03,02",
+      "url": "https://wordwall.net/resource/117422233"
+    },
+    {
+      "id": "117422100",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,03,01",
+      "url": "https://wordwall.net/resource/117422100"
+    },
+    {
+      "id": "117422006",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,02,02",
+      "url": "https://wordwall.net/resource/117422006"
+    },
+    {
+      "id": "117421895",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,02,01",
+      "url": "https://wordwall.net/resource/117421895"
+    },
+    {
+      "id": "117134151",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,01,02",
+      "url": "https://wordwall.net/resource/117134151"
+    },
+    {
+      "id": "117133725",
+      "folder": "Al-Barqy",
+      "title": "ALBQ,01,01",
+      "url": "https://wordwall.net/resource/117133725"
+    },
+    {
+      "id": "117454848",
+      "folder": "Membaca Arab",
+      "title": "اَ, اِ, اُ",
+      "url": "https://wordwall.net/resource/117454848"
+    },
+    {
+      "id": "117456000",
+      "folder": "Membaca Indonesia",
+      "title": "ba, ca, da",
+      "url": "https://wordwall.net/resource/117456000"
+    },
+    {
+      "id": "117450702",
+      "folder": "Membaca Indonesia",
+      "title": "a, i, u, e, o",
+      "url": "https://wordwall.net/resource/117450702"
+    },
+    {
+      "id": "120029515",
+      "folder": "Mori",
+      "title": "GF,Holiday,1",
+      "url": "https://wordwall.net/resource/120029515"
+    },
+    {
+      "id": "119631739",
+      "folder": "Mori",
+      "title": "GF,Body_Part,2",
+      "url": "https://wordwall.net/resource/119631739"
+    },
+    {
+      "id": "119631294",
+      "folder": "Mori",
+      "title": "GF,Food,2",
+      "url": "https://wordwall.net/resource/119631294"
+    },
+    {
+      "id": "119629801",
+      "folder": "Mori",
+      "title": "GF,Travel,2",
+      "url": "https://wordwall.net/resource/119629801"
+    },
+    {
+      "id": "118001150",
+      "folder": "Mori",
+      "title": "GF,Toys,2",
+      "url": "https://wordwall.net/resource/118001150"
+    },
+    {
+      "id": "117998870",
+      "folder": "Mori",
+      "title": "GF,Travel,01",
+      "url": "https://wordwall.net/resource/117998870"
+    },
+    {
+      "id": "117998759",
+      "folder": "Mori",
+      "title": "GF,Food,1",
+      "url": "https://wordwall.net/resource/117998759"
+    },
+    {
+      "id": "117426013",
+      "folder": "Mori",
+      "title": "GF,Home,1",
+      "url": "https://wordwall.net/resource/117426013"
+    },
+    {
+      "id": "117425749",
+      "folder": "Mori",
+      "title": "GF,Parents,1",
+      "url": "https://wordwall.net/resource/117425749"
+    },
+    {
+      "id": "117425572",
+      "folder": "Mori",
+      "title": "GF,Body_Part,1",
+      "url": "https://wordwall.net/resource/117425572"
+    },
+    {
+      "id": "117375871",
+      "folder": "Mori",
+      "title": "BR,7,01(02)",
+      "url": "https://wordwall.net/resource/117375871"
+    },
+    {
+      "id": "117375747",
+      "folder": "Mori",
+      "title": "BR,7,02(02)",
+      "url": "https://wordwall.net/resource/117375747"
+    },
+    {
+      "id": "117375568",
+      "folder": "Mori",
+      "title": "BR,7,02",
+      "url": "https://wordwall.net/resource/117375568"
+    },
+    {
+      "id": "117375446",
+      "folder": "Mori",
+      "title": "BR,7,01",
+      "url": "https://wordwall.net/resource/117375446"
+    },
+    {
+      "id": "119306894",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.100,1-11,1",
+      "url": "https://wordwall.net/resource/119306894"
+    },
+    {
+      "id": "119306646",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.102,1-8,2",
+      "url": "https://wordwall.net/resource/119306646"
+    },
+    {
+      "id": "119306432",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.102,1-8,1",
+      "url": "https://wordwall.net/resource/119306432"
+    },
+    {
+      "id": "119305915",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.103,1-3,2",
+      "url": "https://wordwall.net/resource/119305915"
+    },
+    {
+      "id": "119305751",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.103,1-3,1",
+      "url": "https://wordwall.net/resource/119305751"
+    },
+    {
+      "id": "119305519",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.104,1-9,2",
+      "url": "https://wordwall.net/resource/119305519"
+    },
+    {
+      "id": "119305367",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.104,1-9,1",
+      "url": "https://wordwall.net/resource/119305367"
+    },
+    {
+      "id": "119305228",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.105,1-5,2",
+      "url": "https://wordwall.net/resource/119305228"
+    },
+    {
+      "id": "119305118",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.105,1-5,1",
+      "url": "https://wordwall.net/resource/119305118"
+    },
+    {
+      "id": "119304799",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.106,1-4,2",
+      "url": "https://wordwall.net/resource/119304799"
+    },
+    {
+      "id": "119304672",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.106,1-4,1",
+      "url": "https://wordwall.net/resource/119304672"
+    },
+    {
+      "id": "119304429",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.108,1-3,2",
+      "url": "https://wordwall.net/resource/119304429"
+    },
+    {
+      "id": "119304275",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.108,1-3,1",
+      "url": "https://wordwall.net/resource/119304275"
+    },
+    {
+      "id": "119304031",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.109,1-6,2",
+      "url": "https://wordwall.net/resource/119304031"
+    },
+    {
+      "id": "119303834",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.109,1-6,1",
+      "url": "https://wordwall.net/resource/119303834"
+    },
+    {
+      "id": "119303642",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.110,1-3,2",
+      "url": "https://wordwall.net/resource/119303642"
+    },
+    {
+      "id": "119303451",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.110,1-3,1",
+      "url": "https://wordwall.net/resource/119303451"
+    },
+    {
+      "id": "119303241",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.111,1-5,2",
+      "url": "https://wordwall.net/resource/119303241"
+    },
+    {
+      "id": "119303057",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.111,1-5,1",
+      "url": "https://wordwall.net/resource/119303057"
+    },
+    {
+      "id": "119302705",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.112,1-4,2",
+      "url": "https://wordwall.net/resource/119302705"
+    },
+    {
+      "id": "119302580",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.112,1-4,1",
+      "url": "https://wordwall.net/resource/119302580"
+    },
+    {
+      "id": "119294341",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.107,1-7,6",
+      "url": "https://wordwall.net/resource/119294341"
+    },
+    {
+      "id": "119272731",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.113,1-5,4",
+      "url": "https://wordwall.net/resource/119272731"
+    },
+    {
+      "id": "119272875",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.113,1-5,6",
+      "url": "https://wordwall.net/resource/119272875"
+    },
+    {
+      "id": "119272552",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.113,1-5,2",
+      "url": "https://wordwall.net/resource/119272552"
+    },
+    {
+      "id": "119272438",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.113,1-5,1",
+      "url": "https://wordwall.net/resource/119272438"
+    },
+    {
+      "id": "119272085",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.114,1-6,7",
+      "url": "https://wordwall.net/resource/119272085"
+    },
+    {
+      "id": "119271264",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.114,1-6,6",
+      "url": "https://wordwall.net/resource/119271264"
+    },
+    {
+      "id": "119270944",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.114,1-6,4",
+      "url": "https://wordwall.net/resource/119270944"
+    },
+    {
+      "id": "119270346",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.114,1-6,2",
+      "url": "https://wordwall.net/resource/119270346"
+    },
+    {
+      "id": "119270205",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.114,1-6,1",
+      "url": "https://wordwall.net/resource/119270205"
+    },
+    {
+      "id": "119251973",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.113,1-5,7",
+      "url": "https://wordwall.net/resource/119251973"
+    },
+    {
+      "id": "118044108",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.30,22,6",
+      "url": "https://wordwall.net/resource/118044108"
+    },
+    {
+      "id": "118043830",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.30,22,5",
+      "url": "https://wordwall.net/resource/118043830"
+    },
+    {
+      "id": "118043701",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.30,22,3",
+      "url": "https://wordwall.net/resource/118043701"
+    },
+    {
+      "id": "118043579",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.04,136,6",
+      "url": "https://wordwall.net/resource/118043579"
+    },
+    {
+      "id": "118043500",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.01,1-7,6",
+      "url": "https://wordwall.net/resource/118043500"
+    },
+    {
+      "id": "117685981",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.01,1-7,4",
+      "url": "https://wordwall.net/resource/117685981"
+    },
+    {
+      "id": "118033801",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.49,13,3",
+      "url": "https://wordwall.net/resource/118033801"
+    },
+    {
+      "id": "117992890",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.04,136,3",
+      "url": "https://wordwall.net/resource/117992890"
+    },
+    {
+      "id": "117705852",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.107,1-7,2.1",
+      "url": "https://wordwall.net/resource/117705852"
+    },
+    {
+      "id": "117705821",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.107,1-7,1.1",
+      "url": "https://wordwall.net/resource/117705821"
+    },
+    {
+      "id": "117705782",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.99,1-8,2.1",
+      "url": "https://wordwall.net/resource/117705782"
+    },
+    {
+      "id": "117705755",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.99,1-8,1.1",
+      "url": "https://wordwall.net/resource/117705755"
+    },
+    {
+      "id": "117705708",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.97,1-5,2",
+      "url": "https://wordwall.net/resource/117705708"
+    },
+    {
+      "id": "117705688",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.97,1-5,1",
+      "url": "https://wordwall.net/resource/117705688"
+    },
+    {
+      "id": "117705653",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.49,13,2",
+      "url": "https://wordwall.net/resource/117705653"
+    },
+    {
+      "id": "117705625",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.49,13,1",
+      "url": "https://wordwall.net/resource/117705625"
+    },
+    {
+      "id": "117705578",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.30,22,2",
+      "url": "https://wordwall.net/resource/117705578"
+    },
+    {
+      "id": "117705511",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.30,22,1",
+      "url": "https://wordwall.net/resource/117705511"
+    },
+    {
+      "id": "117705457",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.01,1-7,2",
+      "url": "https://wordwall.net/resource/117705457"
+    },
+    {
+      "id": "117705349",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.01,1-7,1",
+      "url": "https://wordwall.net/resource/117705349"
+    },
+    {
+      "id": "117693083",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.97,1-5,5",
+      "url": "https://wordwall.net/resource/117693083"
+    },
+    {
+      "id": "117693007",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.97,1-5,3",
+      "url": "https://wordwall.net/resource/117693007"
+    },
+    {
+      "id": "117692933",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.99,1-8,5",
+      "url": "https://wordwall.net/resource/117692933"
+    },
+    {
+      "id": "117692858",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.99,1-8,3",
+      "url": "https://wordwall.net/resource/117692858"
+    },
+    {
+      "id": "117692744",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.49,13,5",
+      "url": "https://wordwall.net/resource/117692744"
+    },
+    {
+      "id": "117692366",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.112,1-4,5",
+      "url": "https://wordwall.net/resource/117692366"
+    },
+    {
+      "id": "117692299",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.113,1-5,5",
+      "url": "https://wordwall.net/resource/117692299"
+    },
+    {
+      "id": "117692240",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.114,1-6,5",
+      "url": "https://wordwall.net/resource/117692240"
+    },
+    {
+      "id": "117692113",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.04,136,5",
+      "url": "https://wordwall.net/resource/117692113"
+    },
+    {
+      "id": "117692034",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.112,1-4,3",
+      "url": "https://wordwall.net/resource/117692034"
+    },
+    {
+      "id": "117691861",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.113,1-5,3",
+      "url": "https://wordwall.net/resource/117691861"
+    },
+    {
+      "id": "117691744",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.114,1-6,3",
+      "url": "https://wordwall.net/resource/117691744"
+    },
+    {
+      "id": "117684642",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.01,1-7,3",
+      "url": "https://wordwall.net/resource/117684642"
+    },
+    {
+      "id": "117686180",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.107,1-7,3",
+      "url": "https://wordwall.net/resource/117686180"
+    },
+    {
+      "id": "117687282",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.107,1-7,5",
+      "url": "https://wordwall.net/resource/117687282"
+    },
+    {
+      "id": "117684826",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.01,1-7,5",
+      "url": "https://wordwall.net/resource/117684826"
+    },
+    {
+      "id": "117675362",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.04,136,1",
+      "url": "https://wordwall.net/resource/117675362"
+    },
+    {
+      "id": "117675408",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.04,136,2",
+      "url": "https://wordwall.net/resource/117675408"
+    },
+    {
+      "id": "117376837",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.30,30,2",
+      "url": "https://wordwall.net/resource/117376837"
+    },
+    {
+      "id": "117376763",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.30,30,1",
+      "url": "https://wordwall.net/resource/117376763"
+    },
+    {
+      "id": "117181015",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.107,1-7,2",
+      "url": "https://wordwall.net/resource/117181015"
+    },
+    {
+      "id": "117180998",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.107,1-7,1",
+      "url": "https://wordwall.net/resource/117180998"
+    },
+    {
+      "id": "117181233",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.99,1-8,2",
+      "url": "https://wordwall.net/resource/117181233"
+    },
+    {
+      "id": "117181221",
+      "folder": "Al-Qur'an_part2",
+      "title": "QS.99,1-8,1",
+      "url": "https://wordwall.net/resource/117181221"
+    },
+    {
+      "id": "120881067",
+      "folder": "Idgham Mimi 1 activity ⋮",
+      "title": "Soal Tajwid Hukum Mim Sukun (Idgham Mimi)",
+      "url": "https://wordwall.net/resource/120881067"
+    },
+    {
+      "id": "122137249",
+      "folder": "Qalqalah Kubra 2 activities ⋮",
+      "title": "Kenali Bacaan Qolqolah Kubra atau Bukan",
+      "url": "https://wordwall.net/resource/122137249"
+    },
+    {
+      "id": "122136847",
+      "folder": "Qalqalah Kubra 2 activities ⋮",
+      "title": "Qalqalah Kubro",
+      "url": "https://wordwall.net/resource/122136847"
+    },
+    {
+      "id": "122137073",
+      "folder": "Qalqalah Shughra 2 activities ⋮",
+      "title": "Kenali Bacaan Qolqolah Sughro atau Bukan",
+      "url": "https://wordwall.net/resource/122137073"
+    },
+    {
+      "id": "122136941",
+      "folder": "Qalqalah Shughra 2 activities ⋮",
+      "title": "Qalqalah Sughro",
+      "url": "https://wordwall.net/resource/122136941"
+    },
+    {
+      "id": "125066107",
+      "folder": "Fikih MI Kelas 1",
+      "title": "Fikih MI Kelas 1 Bab 1 - Rukun Islam",
+      "url": "https://wordwall.net/resource/125066107"
+    }
+  ]
+}
