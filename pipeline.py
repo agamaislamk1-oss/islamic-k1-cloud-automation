@@ -1694,9 +1694,9 @@ def _generate_polite_islamic_comment_reply(author_name: str, comment_text: str, 
         prompt = (
             f"Anda adalah admin resmi channel dakwah & edukasi keluarga Muslim 'Islamic K1'.\n"
             f"Penonton bernama '{clean_author}' menulis komentar: \"{comment_text}\"\n"
-            f"Tuliskan balasan komentar singkat (2-3 kalimat) yang sangat sopan, mengapresiasi untuk Hall of Fame Penonton Terbaik Islamic K1, hangat, dan Islami "
+            f"Tuliskan balasan komentar singkat (2-3 kalimat) yang sangat sopan, hangat, dan Islami tanpa menjanjikan hadiah/apresiasi apa pun "
             f"(awali dengan Wa'alaikumussalam Warahmatullahi Wabarakatuh jika mereka memberi salam, atau Alhamdulillah/Jazakumullahu Khairan jika tidak). "
-            f"Di kalimat terakhir, ajak dengan ramah untuk memainkan Game Kuis Interaktif Wordwall (25 Soal) serta melihat Buku Catatan Materi & Aktivitas Perkembangan Mengaji Jilid 1-3 di deskripsi video."
+            f"Di kalimat terakhir, ajak dengan ramah untuk mencoba Game Kuis Interaktif Wordwall (25 Soal) serta melihat Buku Catatan Materi & Aktivitas Perkembangan Mengaji Jilid 1-3 di deskripsi video."
         )
         resp = client.models.generate_content(
             model="gemini-3.5-flash-lite",
@@ -1712,18 +1712,18 @@ def _generate_polite_islamic_comment_reply(author_name: str, comment_text: str, 
     greeting = (
         f"Wa'alaikumussalam Warahmatullahi Wabarakatuh Kak {clean_author}. "
         if starts_with_salam
-        else f"Alhamdulillah, Jazakumullahu Khairan Kak {clean_author} atas komentar terbaiknya di Hall of Fame channel Islamic K1! 🌟 "
+        else f"Alhamdulillah, Jazakumullahu Khairan Kak {clean_author} atas komentar dan kehadirannya di channel Islamic K1. "
     )
     return (
         f"{greeting}Semoga materi pada video ini membawa manfaat dan keberkahan bagi keluarga tercinta. "
-        f"Yuk mainkan juga Gameshow Quiz Wordwall (25 Soal) & cek Buku Catatan Materi & Aktivitas Perkembangan Mengaji (Jilid 1-3) di deskripsi video ya! Barakallahu fiikum 🙏✨"
+        f"Yuk coba juga Gameshow Quiz Wordwall (25 Soal) & cek Buku Catatan Materi & Aktivitas Perkembangan Mengaji (Jilid 1-3) di deskripsi video ya. Barakallahu fiikum 🙏✨"
     )
 
 
 def post_official_promo_comment_if_needed(youtube, video_id: str, video_title: str = "") -> None:
     """
-    Menuliskan Komentar Pertama Resmi (Interaksi Kuis 1 Soal + Tantangan Leaderboard Game Wordwall 25 Soal
-    + Link Buku Catatan Materi & Aktivitas Perkembangan Mengaji Jilid 1-3) di bawah video.
+    Menuliskan Komentar Pertama Resmi (Latihan Kuis Wordwall 25 Soal + Pertanyaan Diskusi
+    + Link Buku Catatan Materi & Aktivitas Perkembangan Mengaji Jilid 1-3, tanpa menjanjikan sesuatu) di bawah video.
     """
     if not youtube or not video_id:
         return
@@ -1747,11 +1747,10 @@ def post_official_promo_comment_if_needed(youtube, video_id: str, video_title: s
         comment_text = (
             "Assalamu'alaikum Warahmatullahi Wabarakatuh 🌟\n"
             f"Terima kasih telah menyimak pembahasan '{clean_vt[:65]}' di channel resmi Islamic K1!\n\n"
-            "🧠 TANTANGAN KUIS & HALL OF FAME PENONTON TERBAIK:\n"
-            "1️⃣ Apa 1 poin ilmu atau hikmah terpenting yang kamu dapatkan dari video ini? Tulis di balasan komentar ya!\n"
-            "2️⃣ Yuk uji pemahamanmu dengan memainkan Gameshow Quiz Interaktif (25 Soal Pilihan Ganda) di Wordwall:\n"
-            f"🎮 Klik Main Kuis Wordwall: {quiz_url}\n"
-            "🏆 Catat namamu di Papan Peringkat (Leaderboard) Wordwall & tulis skor terbaikmu (misal: 25/25) di kolom komentar!\n\n"
+            "🧠 MARI BELAJAR & UJI PEMAHAMAN BERSAMA:\n"
+            "1️⃣ Apa hikmah atau pelajaran yang kamu dapatkan dari video ini? Yuk berbagi di kolom komentar!\n"
+            "2️⃣ Uji pemahamanmu dengan memainkan Gameshow Quiz Interaktif (25 Soal Pilihan Ganda) di Wordwall:\n"
+            f"🎮 Klik Main Kuis Wordwall: {quiz_url}\n\n"
             "📖 MILIKI BUKU CATATAN MATERI & AKTIVITAS PERKEMBANGAN MENGAJI:\n"
             "📗 Jilid 1 : https://id.shp.ee/oQa2tEh\n"
             "📘 Jilid 2 : https://id.shp.ee/Cpwj7ZA\n"
