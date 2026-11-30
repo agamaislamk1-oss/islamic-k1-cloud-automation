@@ -15,12 +15,48 @@ import subprocess
 from typing import Dict, Any, List, Optional
 
 
-def get_islamic_k1_promo_and_donation_block() -> str:
+WORDWALL_TEACHER_PROFILE_URL = "https://wordwall.net/teacher/35799213"
+_WORDWALL_MAP_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wordwall_links_map.json")
+
+
+def get_matching_wordwall_quiz_url(topic_or_title: str) -> str:
     """
-    Blok Resmi Promosi Buku Catatan Materi & Aktivitas Perkembangan Mengaji (Jilid 1, 2, 3)
-    serta Donasi Yayasan Bekal Kebaikan Anak Bangsa yang WAJIB tampil di semua video Islamic K1.
+    Mencari link Gameshow Quiz Wordwall (25 soal) yang spesifik untuk topik/judul video ini
+    dari `wordwall_links_map.json`. Jika kuis spesifiknya sedang/belum digenerate,
+    mengembalikan halaman pusat kuis Wordwall resmi guru Islamic K1 (`https://wordwall.net/teacher/35799213`).
     """
+    if os.path.exists(_WORDWALL_MAP_FILE):
+        try:
+            with open(_WORDWALL_MAP_FILE, "r", encoding="utf-8") as f:
+                wmap = json.load(f)
+            norm_t = re.sub(r"[^a-z0-9]+", "", (topic_or_title or "").lower())
+            if norm_t and norm_t in wmap:
+                return wmap[norm_t]
+            for k, url in wmap.items():
+                if k and len(k) >= 6 and (k in norm_t or norm_t in k):
+                    return url
+        except Exception:
+            pass
+    return WORDWALL_TEACHER_PROFILE_URL
+
+
+def get_islamic_k1_promo_and_donation_block(topic_title: str = "", wordwall_url: str = "") -> str:
+    """
+    Blok Resmi Interaksi Penonton + Kuis Interaktif Wordwall (Gameshow Quiz 25 Soal & Leaderboard)
+    + Promosi Buku Catatan Materi & Aktivitas Perkembangan Mengaji (Jilid 1, 2, 3)
+    + Donasi Yayasan Bekal Kebaikan Anak Bangsa yang WAJIB tampil di semua video Islamic K1.
+    """
+    quiz_url = wordwall_url or get_matching_wordwall_quiz_url(topic_title)
+    clean_t = re.sub(r"\s*#shorts\b.*$", "", (topic_title or "materi video ini"), flags=re.IGNORECASE).strip()
     return (
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+        "🎮 UJI PEMAHAMANMU — MAINKAN GAME KUIS INTERAKTIF (WORDWALL 25 SOAL):\n"
+        f"Sudah menyimak pembahasan {clean_t[:70]} sampai selesai? Yuk uji pemahamanmu lewat Gameshow Quiz (25 Soal Pilihan Ganda) di bawah ini:\n"
+        f"👉 Klik untuk Main Kuis Wordwall: {quiz_url}\n"
+        "🏆 TANTANGAN LEADERBOARD & HALL OF FAME ISLAMIC K1:\n"
+        "1. Mainkan kuisnya sampai selesai dan catat namamu di Papan Peringkat (Leaderboard) Wordwall!\n"
+        "2. Tulis skor hasil kuis kamu (misal: 'Alhamdulillah skorku 25/25!') beserta 1 hikmah yang kamu dapat di kolom komentar YouTube!\n"
+        "3. Komentar dan skor terbaik akan mendapatkan apresiasi spesial dari Tim Islamic K1! 🌟\n"
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
         "📖 MILIKI BUKU CATATAN MATERI & AKTIVITAS PERKEMBANGAN MENGAJI:\n"
         "Islamic Studies - Buku Catatan Materi & Aktivitas Perkembangan Mengaji\n"
@@ -405,9 +441,15 @@ Kembalikan output dalam JSON murni dengan struktur persis:
     opening_and_body = "\n\n".join(paragraphs[:-1])
     closing_paragraph = paragraphs[-1]
 
-    promo_block = get_islamic_k1_promo_and_donation_block()
+    promo_block = get_islamic_k1_promo_and_donation_block(topic_title=data.get("title") or original_filename)
+    clean_topic_q = re.sub(r"\s*#shorts\b.*$", "", str(data.get("title") or original_filename), flags=re.IGNORECASE).strip()
+    call_to_comment_top = (
+        f"💬 PERTANYAAN & TANTANGAN HARI INI: Apa hikmah terbesar yang kamu dapatkan dari pembahasan {clean_topic_q[:65]} ini? "
+        f"Yuk tulis jawabanmu & skor Kuis Wordwall-mu di kolom komentar! 👇"
+    )
 
     full_description = (
+        f"{call_to_comment_top}\n\n"
         f"{opening_and_body}\n\n"
         f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
         f"📌 TIMELINE / CHAPTER PEMBAHASAN:\n"
@@ -546,8 +588,14 @@ Kembalikan HANYA JSON murni.
         hashtags.insert(0, "#Shorts")
     hashtags_str = " ".join([h if str(h).startswith("#") else f"#{h}" for h in hashtags[:8]])
 
-    promo_block = get_islamic_k1_promo_and_donation_block()
+    promo_block = get_islamic_k1_promo_and_donation_block(topic_title=data.get("title") or clean_base)
+    clean_topic_q = re.sub(r"\s*#shorts\b.*$", "", str(data.get("title") or clean_base), flags=re.IGNORECASE).strip()
+    call_to_comment_top = (
+        f"💬 PERTANYAAN & TANTANGAN HARI INI: Apa pelajaran terpenting dari {clean_topic_q[:65]} yang sudah kamu amalkan? "
+        f"Yuk tulis jawabanmu & skor Kuis Wordwall-mu di kolom komentar! 👇"
+    )
     full_description = (
+        f"{call_to_comment_top}\n\n"
         f"{paragraphs[0]}\n\n"
         f"{paragraphs[1]}\n\n"
         f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
