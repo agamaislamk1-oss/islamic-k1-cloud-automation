@@ -264,19 +264,21 @@ def detect_smart_end_trim_timestamp(
         except Exception:
             pass
 
-    # Jika terdeteksi ada ucapan salam penutup ATAU ada jeda hening khas watermark NotebookLM di ujung:
-    # potong tepat setelah salam/ucapan selesai (+0.35s) agar salam TIDAK PERNAH terpotong!
-    # Namun jika video BUKAN dari NotebookLM (tidak ada salam di akhir & tidak ada jeda hening watermark),
-    # otomatis potong 4.0 detik terakhir lalu sambung dengan outro Islamic K1 sesuai instruksi!
-    if has_closing_salam or silence_speech_end > 0.0:
+    # PASTIKAN UCAPAN SALAM PENUTUP TIDAK PERNAH TERPUTUS SEBELUM BUMPER OUTRO:
+    # - Hanya potong bagian ujung apabila BENAR-BENAR terdeteksi layar hening watermark di akhir video
+    #   (silence_speech_end > 0.0 dan durasi hening di ujung >= 1.2 detik).
+    # - Berikan jeda aman +0.85 detik setelah ucapan/salam terakhir selesai agar kata "wabarakatuh"
+    #   terdengar 100% utuh dan tuntas sebelum video bumper outro dimulai!
+    # - Jika tidak ada hening panjang di ujung video (narator masih berbicara sampai akhir),
+    #   JANGAN potong sama sekali (cut_last_seconds = 0.0) agar salam penutup tidak pernah terpotong!
+    if silence_speech_end > 0.0 and (orig_duration - silence_speech_end) >= 1.2:
         detected_speech_end = max(silence_speech_end, whisper_speech_end)
-        if detected_speech_end > (orig_duration - 8.5) and detected_speech_end < orig_duration:
-            trimmed_duration = min(orig_duration - 0.5, detected_speech_end + 0.35)
+        if detected_speech_end > (orig_duration - 9.0) and detected_speech_end < orig_duration:
+            trimmed_duration = min(orig_duration, detected_speech_end + 0.85)
         else:
-            trimmed_duration = max(1.0, orig_duration - 2.0)
+            trimmed_duration = orig_duration
     else:
-        # Video non-NotebookLM: potong 4 detik terakhir dan sambung dengan video outro Islamic K1
-        trimmed_duration = max(1.0, orig_duration - 4.0)
+        trimmed_duration = orig_duration
 
     cut_last_seconds = max(0.0, orig_duration - trimmed_duration)
     return trimmed_duration, cut_last_seconds
@@ -435,16 +437,19 @@ def render_final_video(
     ass_subtitle_path: str = "",
     fonts_dir: str = "",
     output_video_path: str = "",
-    cut_last_seconds: float = 4.0,
+    cut_last_seconds: float = 0.0,
     force_portrait: Optional[bool] = None,
     show_lower_third: bool = True,
+    include_outro: bool = True,
 ) -> float:
     """
     Memproses video secara lengkap dengan FFmpeg:
     1. Otomatis mendeteksi apakah video Landscape (1920x1080) atau Portrait Shorts (1080x1920).
-    2. Memotong ekor akhir sesuai `cut_last_seconds` (Smart Salam Trim / 4s).
+    2. Memotong ekor hening watermark sesuai `cut_last_seconds` (setelah salam penutup selesai 100% utuh).
     3. Menampilkan Pop-Up Lower-Third Banner Buku Mengaji Jilid 1-3 selama 6 detik di pertengahan video (jika show_lower_third=True).
-    4. Menyelipkan Kartu Visual + Suara Narator Promosi Buku Mengaji (Usulan 2) sebelum video SUBSCRIBE ISLAMIC K1.
+    4. Jika `include_outro=True` (video reguler): Menyelipkan Kartu Visual + Suara Narator Promosi Buku Mengaji
+       dan video SUBSCRIBE ISLAMIC K1 tepat SETELAH akhir salam.
+       Jika `include_outro=False` (khusus folder `07_Antrian_Shorts_3_Menit`): TIDAK menyambungkan outro Subscribe.
     5. Menambahkan logo Islamic K1 ukuran kecil di pojok kanan atas sepanjang video.
     """
     original_duration = get_video_duration(input_video_path)
@@ -458,13 +463,35 @@ def render_final_video(
     lt_start = min(35.0, max(4.0, trimmed_duration * 0.35))
     lt_end = min(trimmed_duration - 0.5, lt_start + 6.5) if show_lower_third else -1.0
 
-    bumper_mp4 = _build_product_bumper_mp4(work_dir, fonts_dir, is_portrait=is_vert)
+    bumper_mp4 = _build_product_bumper_mp4(work_dir, fonts_dir, is_portrait=is_vert) if include_outro else None
     target_w, target_h = (1080, 1920) if is_vert else (1920, 1080)
     pad_col = ":color=#051c14" if is_vert else ""
     logo_w = 120 if is_vert else 110
     logo_pos = "W-w-32:36" if is_vert else "W-w-30:25"
 
-    if bumper_mp4 and os.path.exists(bumper_mp4):
+    if not include_outro or not outro_video_path or not os.path.exists(outro_video_path):
+        filter_complex = (
+            f"[0:v]trim=0:{trimmed_duration:.3f},setpts=PTS-STARTPTS,"
+            f"scale={target_w}:{target_h}:force_original_aspect_ratio=decrease,"
+            f"pad={target_w}:{target_h}:(ow-iw)/2:(oh-ih)/2{pad_col},setsar=1,fps=30,format=yuv420p[v0_raw];"
+            f"[v0_raw][2:v]overlay=0:0:enable='between(t,{lt_start:.2f},{lt_end:.2f})',format=yuv420p[main_v];"
+            f"[0:a]atrim=0:{trimmed_duration:.3f},asetpts=PTS-STARTPTS,"
+            f"aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo[joined_a];"
+            f"[1:v]scale={logo_w}:-1[logo_small];"
+            f"[main_v][logo_small]overlay={logo_pos}:format=auto,format=yuv420p[final_v]"
+        )
+        cmd = [
+            "ffmpeg", "-y",
+            "-i", input_video_path,
+            "-i", logo_path,
+            "-i", lt_png,
+            "-filter_complex", filter_complex,
+            "-map", "[final_v]", "-map", "[joined_a]",
+            "-c:v", "libx264", "-preset", "faster", "-crf", "21",
+            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+            output_video_path,
+        ]
+    elif bumper_mp4 and os.path.exists(bumper_mp4):
         filter_complex = (
             f"[0:v]trim=0:{trimmed_duration:.3f},setpts=PTS-STARTPTS,"
             f"scale={target_w}:{target_h}:force_original_aspect_ratio=decrease,"
