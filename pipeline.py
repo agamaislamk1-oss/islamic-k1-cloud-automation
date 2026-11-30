@@ -1553,9 +1553,10 @@ def upgrade_legacy_channel_videos_metadata(
             continue
         desc = v.get("description", "") or ""
         has_book_links = "id.shp.ee/oQa2tEh" in desc and "id.shp.ee/Cpwj7ZA" in desc and "id.shp.ee/xgWDkq5" in desc
+        has_wordwall = "wordwall.net" in desc.lower()
         has_timeline = "00:00" in desc or "0:00" in desc
         has_salam = "assalamu" in desc.lower() and len(desc.strip()) >= 420
-        if not (has_book_links and has_timeline and has_salam):
+        if not (has_book_links and has_wordwall and has_timeline and has_salam):
             candidates.append(v)
 
     if not candidates:
@@ -1693,9 +1694,9 @@ def _generate_polite_islamic_comment_reply(author_name: str, comment_text: str, 
         prompt = (
             f"Anda adalah admin resmi channel dakwah & edukasi keluarga Muslim 'Islamic K1'.\n"
             f"Penonton bernama '{clean_author}' menulis komentar: \"{comment_text}\"\n"
-            f"Tuliskan balasan komentar singkat (2-3 kalimat) yang sangat sopan, mengapresiasi, hangat, dan Islami "
+            f"Tuliskan balasan komentar singkat (2-3 kalimat) yang sangat sopan, mengapresiasi untuk Hall of Fame Penonton Terbaik Islamic K1, hangat, dan Islami "
             f"(awali dengan Wa'alaikumussalam Warahmatullahi Wabarakatuh jika mereka memberi salam, atau Alhamdulillah/Jazakumullahu Khairan jika tidak). "
-            f"Di kalimat terakhir, ajak dengan ramah untuk melihat Buku Catatan Materi & Aktivitas Perkembangan Mengaji Jilid 1-3 di deskripsi video."
+            f"Di kalimat terakhir, ajak dengan ramah untuk memainkan Game Kuis Interaktif Wordwall (25 Soal) serta melihat Buku Catatan Materi & Aktivitas Perkembangan Mengaji Jilid 1-3 di deskripsi video."
         )
         resp = client.models.generate_content(
             model="gemini-3.5-flash-lite",
@@ -1711,22 +1712,24 @@ def _generate_polite_islamic_comment_reply(author_name: str, comment_text: str, 
     greeting = (
         f"Wa'alaikumussalam Warahmatullahi Wabarakatuh Kak {clean_author}. "
         if starts_with_salam
-        else f"Alhamdulillah, Jazakumullahu Khairan Kak {clean_author} atas komentar dan kehadirannya di channel Islamic K1. "
+        else f"Alhamdulillah, Jazakumullahu Khairan Kak {clean_author} atas komentar terbaiknya di Hall of Fame channel Islamic K1! 🌟 "
     )
     return (
         f"{greeting}Semoga materi pada video ini membawa manfaat dan keberkahan bagi keluarga tercinta. "
-        f"Jangan lupa cek juga Buku Catatan Materi & Aktivitas Perkembangan Mengaji (Jilid 1, 2, & 3) di deskripsi video ya. Barakallahu fiikum 🙏✨"
+        f"Yuk mainkan juga Gameshow Quiz Wordwall (25 Soal) & cek Buku Catatan Materi & Aktivitas Perkembangan Mengaji (Jilid 1-3) di deskripsi video ya! Barakallahu fiikum 🙏✨"
     )
 
 
-def post_official_promo_comment_if_needed(youtube, video_id: str) -> None:
+def post_official_promo_comment_if_needed(youtube, video_id: str, video_title: str = "") -> None:
     """
-    Usulan 1: Menuliskan Komentar Pertama Resmi di bawah video (agar penonton HP yang membuka komentar
-    langsung bisa mengklik link Shopee Buku Catatan Materi & Aktivitas Perkembangan Mengaji Jilid 1-3).
+    Menuliskan Komentar Pertama Resmi (Interaksi Kuis 1 Soal + Tantangan Leaderboard Game Wordwall 25 Soal
+    + Link Buku Catatan Materi & Aktivitas Perkembangan Mengaji Jilid 1-3) di bawah video.
     """
     if not youtube or not video_id:
         return
     try:
+        from ai_metadata_generator import get_matching_wordwall_quiz_url
+
         res = (
             youtube.commentThreads()
             .list(part="snippet", videoId=video_id, maxResults=20, textFormat="plainText")
@@ -1736,20 +1739,24 @@ def post_official_promo_comment_if_needed(youtube, video_id: str) -> None:
             top_snip = item.get("snippet", {}).get("topLevelComment", {}).get("snippet", {})
             author_ch = top_snip.get("authorChannelId", {}).get("value", "")
             txt = top_snip.get("textDisplay", "")
-            if author_ch == EXPECTED_CHANNEL_ID and "id.shp.ee/oQa2tEh" in txt:
-                return  # Komentar resmi buku mengaji sudah ada di video ini
+            if author_ch == EXPECTED_CHANNEL_ID and ("wordwall.net" in txt.lower() or "id.shp.ee/oQa2tEh" in txt):
+                return
 
+        quiz_url = get_matching_wordwall_quiz_url(video_title)
+        clean_vt = re.sub(r"\s*#shorts\b.*$", "", (video_title or "materi video ini"), flags=re.IGNORECASE).strip()
         comment_text = (
             "Assalamu'alaikum Warahmatullahi Wabarakatuh 🌟\n"
-            "Terima kasih telah menyimak video edukasi di channel resmi Islamic K1!\n\n"
+            f"Terima kasih telah menyimak pembahasan '{clean_vt[:65]}' di channel resmi Islamic K1!\n\n"
+            "🧠 TANTANGAN KUIS & HALL OF FAME PENONTON TERBAIK:\n"
+            "1️⃣ Apa 1 poin ilmu atau hikmah terpenting yang kamu dapatkan dari video ini? Tulis di balasan komentar ya!\n"
+            "2️⃣ Yuk uji pemahamanmu dengan memainkan Gameshow Quiz Interaktif (25 Soal Pilihan Ganda) di Wordwall:\n"
+            f"🎮 Klik Main Kuis Wordwall: {quiz_url}\n"
+            "🏆 Catat namamu di Papan Peringkat (Leaderboard) Wordwall & tulis skor terbaikmu (misal: 25/25) di kolom komentar!\n\n"
             "📖 MILIKI BUKU CATATAN MATERI & AKTIVITAS PERKEMBANGAN MENGAJI:\n"
-            "Islamic Studies - Buku Catatan Materi & Aktivitas Perkembangan Mengaji\n"
-            "Dampingi buah hati & santri belajar mengaji lebih terarah, rapi, dan bersemangat setiap hari:\n"
             "📗 Jilid 1 : https://id.shp.ee/oQa2tEh\n"
             "📘 Jilid 2 : https://id.shp.ee/Cpwj7ZA\n"
             "📙 Jilid 3 : https://id.shp.ee/xgWDkq5\n\n"
-            "🤝 Dukung Dakwah Yayasan Bekal Kebaikan Anak Bangsa:\n"
-            "👉 https://linktr.ee/bekalkebaikan\n"
+            "🤝 Dukung Dakwah Yayasan Bekal Kebaikan Anak Bangsa: https://linktr.ee/bekalkebaikan\n"
             "Jazakumullahu Khairan. Wassalamu'alaikum Warahmatullahi Wabarakatuh 🙏✨"
         )
         youtube.commentThreads().insert(
@@ -2125,6 +2132,44 @@ def process_image_and_audio_queue(
     return processed_pairs, history_file_id, False
 
 
+def compute_next_shorts_3min_prime_time_utc(history_data: Optional[Dict[str, Any]] = None) -> str:
+    """
+    Jadwal Tayang Khusus untuk Folder `07_Antrian_Shorts_3_Menit` (DIBEDAKAN dari jadwal video biasa 05.00/12.00/19.00 WIB):
+    Menggunakan 3 Jam Emas (Peak Scroll Time) YouTube Shorts Indonesia di luar jam video reguler:
+    - PAGI  : 06:30 WIB (23:30 UTC hari sebelumnya — jam aktif berangkat sekolah/aktivitas pagi)
+    - SORE  : 15:30 WIB (08:30 UTC — jam pulang sekolah & istirahat sore ba'da Ashar)
+    - MALAM : 20:30 WIB (13:30 UTC — jam puncak santai malam keluarga & pelajar ba'da Isya)
+    """
+    now_wib = datetime.now(TZ_WIB)
+    shorts_slots_hm = [(6, 30), (15, 30), (20, 30)]
+    occupied_wib = set()
+    if history_data is not None:
+        for _, info in history_data.get("uploaded_files", {}).items():
+            if not info.get("youtube_video_id"):
+                continue
+            sc_iso = info.get("scheduled_publish_at")
+            if sc_iso:
+                try:
+                    dt_w = datetime.fromisoformat(sc_iso.replace("Z", "+00:00")).astimezone(TZ_WIB)
+                    if dt_w > now_wib:
+                        occupied_wib.add(dt_w.strftime("%Y-%m-%d %H:%M"))
+                except Exception:
+                    pass
+
+    start_day = now_wib.replace(hour=0, minute=0, second=0, microsecond=0)
+    for d_offset in range(0, 400):
+        day_dt = start_day + timedelta(days=d_offset)
+        for hr, mn in shorts_slots_hm:
+            cand_wib = day_dt.replace(hour=hr, minute=mn, second=0, microsecond=0)
+            if cand_wib <= now_wib + timedelta(minutes=30):
+                continue
+            if cand_wib.strftime("%Y-%m-%d %H:%M") not in occupied_wib:
+                return cand_wib.astimezone(TZ_UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    fallback_wib = (now_wib + timedelta(days=1)).replace(hour=20, minute=30, second=0, microsecond=0)
+    return fallback_wib.astimezone(TZ_UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def process_shorts_3min_queue(
     gemini_api_key: str,
     root_id: str,
@@ -2137,10 +2182,10 @@ def process_shorts_3min_queue(
 ) -> Tuple[int, Optional[str], bool]:
     """
     Memproses antrian Video Short 3 Menit di folder `07_Antrian_Shorts_3_Menit` (di dalam `IslamicK1_Automation`):
-    - Menambahkan Logo Islamic K1 di pojok kanan atas & menjaga rasio vertikal/Shorts (maksimal 3 menit / 180 detik)
-    - Judul sesuai nama file yang diupload (+ #Shorts)
-    - Deskripsi lengkap + Promosi Buku Mengaji Jilid 1-3 + Terjemahan 10 Bahasa + Subtitle CC + Playlist
-    - Jadwal tayang otomatis di 05:00, 12:00, 19:00 WIB (kecuali Seri Kitab / Seri Muawiyah dibiarkan manual).
+    - Menambahkan Logo Islamic K1 di pojok kanan atas TANPA menyambungkan outro Subscribe (`include_outro=False`)
+    - Judul dibuat oleh AI yang memikat rasa ingin tahu agar viewer menonton sampai habis (+ #Shorts)
+    - Deskripsi lengkap + Link Kuis Interaktif Wordwall + Promosi Buku Mengaji Jilid 1-3 + Terjemahan 10 Bahasa + Subtitle CC + Playlist
+    - Jadwal tayang khusus Shorts di jam puncak 06:30, 15:30, dan 20:30 WIB (dibedakan dari jadwal video biasa 05:00/12:00/19:00 WIB).
     """
     youtube, drive = get_google_services()
     query = (
@@ -2196,30 +2241,30 @@ def process_shorts_3min_queue(
                 )
 
                 final_video_path = os.path.join(work_dir, "final_shorts_3min_islamick1.mp4")
+                # Sesuai instruksi: untuk folder 07_Antrian_Shorts_3_Menit TIDAK PERLU menyambungkan outro Subscribe!
                 final_duration = render_final_video(
                     input_video_path=raw_video_path,
-                    outro_video_path=outro_path,
+                    outro_video_path="",
                     logo_path=logo_path,
                     output_video_path=final_video_path,
                     cut_last_seconds=smart_cut_seconds,
                     force_portrait=True,
+                    include_outro=False,
                 )
 
-                uniform_title = format_uniform_youtube_title(ai_data["title"], candidate["name"], is_shorts=True)
+                # Sesuai instruksi: gunakan judul dari AI yang memikat rasa ingin tahu agar viewer menonton sampai habis!
+                ai_hook_title = str(ai_data.get("title") or "").strip()
+                if not ai_hook_title or len(ai_hook_title) < 8:
+                    clean_stem = os.path.splitext(candidate["name"])[0].replace("_", " ").strip()
+                    ai_hook_title = f"Jangan Lewatkan! Rahasia & Hikmah {clean_stem} — Tonton Sampai Habis!"
+                ai_hook_title = re.sub(r"\s*#shorts\b.*$", "", ai_hook_title, flags=re.IGNORECASE).strip()
+                if len(ai_hook_title) > 88:
+                    ai_hook_title = ai_hook_title[:88].rsplit(" ", 1)[0].rstrip(" ,-:(")
+                uniform_title = f"{ai_hook_title} #Shorts"
                 ai_data["title"] = uniform_title
 
-                is_kitab_or_muawiyah = (
-                    determine_kitab_schedule_weekday(candidate["name"], uniform_title) is not None
-                    or parse_muawiyah_episode(candidate["name"], uniform_title) is not None
-                )
-                if is_kitab_or_muawiyah:
-                    publish_at_iso = None
-                else:
-                    publish_at_iso = compute_next_prime_time_utc(
-                        recommended_slot=ai_data.get("recommended_publish_slot", "MALAM"),
-                        last_scheduled_iso=history_data.get("last_scheduled_iso"),
-                        history_data=history_data,
-                    )
+                # Sesuai instruksi: jadwal tayang Shorts 3 Menit dibedakan dari jadwal video biasa (06:30, 15:30, 20:30 WIB)
+                publish_at_iso = compute_next_shorts_3min_prime_time_utc(history_data=history_data)
 
                 md5_ref = (candidate.get("md5Checksum") or candidate["id"])[:10]
                 full_description = f"{ai_data['full_description']}\n\n[Ref:S3M_{md5_ref}]\n#Shorts #IslamicK1"
@@ -2268,7 +2313,7 @@ def process_shorts_3min_queue(
 
                 uploaded_video_id = response_yt["id"]
                 print(f"[YOUTUBE SHORTS 3 MENIT] Berhasil diunggah! Link: https://youtu.be/{uploaded_video_id}")
-                post_official_promo_comment_if_needed(youtube, uploaded_video_id)
+                post_official_promo_comment_if_needed(youtube, uploaded_video_id, video_title=uniform_title)
 
                 try:
                     add_video_to_matching_playlists(
@@ -2301,11 +2346,10 @@ def process_shorts_3min_queue(
                     "scheduled_publish_at": publish_at_iso,
                     "processed_at": datetime.now(TZ_UTC).isoformat(),
                     "upgraded_v3_cover_title_playlist": True,
+                    "is_shorts_3min": True,
                 }
                 existing_yt_videos.append({"video_id": uploaded_video_id, "title": uniform_title, "description": full_description})
                 history_data["cached_youtube_videos"] = existing_yt_videos
-                if publish_at_iso:
-                    history_data["last_scheduled_iso"] = publish_at_iso
                 history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
 
                 move_drive_file(drive, candidate["id"], shorts_3min_queue_id, done_id)
