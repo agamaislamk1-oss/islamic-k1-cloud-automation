@@ -774,14 +774,16 @@ def parse_textbook_metadata(filename: str) -> Dict[str, Any]:
             bab_num = int(m_generic.group(3))
 
     # Deteksi jenjang Madrasah / Sekolah pada nama file sebelum kata "Bab"
+    # Sesuai instruksi pengguna: JANGAN ubah MI menjadi Madrasah Ibtidaiyah, MTs menjadi Madrasah Tsanawiyah, atau MA menjadi Madrasah Aliyah.
+    # Biarkan sesuai singkatan yang tertulis pada nama file yang diupload (MI / MTs / MA).
     header_part = re.split(r"\bbab\s*\d{1,2}\b", base, maxsplit=1, flags=re.IGNORECASE)[0]
     jenjang_full = ""
-    if re.search(r"\b(?:MI|Madrasah\s+Ibtidaiyah)\b", header_part, flags=re.IGNORECASE):
-        jenjang_full = "Madrasah Ibtidaiyah"
-    elif re.search(r"\b(?:MTs|Madrasah\s+Tsanawiyah)\b", header_part, flags=re.IGNORECASE):
-        jenjang_full = "Madrasah Tsanawiyah"
-    elif re.search(r"\b(?:MA|Madrasah\s+Aliyah)\b", header_part, flags=re.IGNORECASE):
-        jenjang_full = "Madrasah Aliyah"
+    if re.search(r"\bMI\b", header_part, flags=re.IGNORECASE):
+        jenjang_full = "MI"
+    elif re.search(r"\bMTs\b", header_part, flags=re.IGNORECASE):
+        jenjang_full = "MTs"
+    elif re.search(r"\bMA\b", header_part, flags=re.IGNORECASE):
+        jenjang_full = "MA"
 
     # Ekstrak topik yang tertulis setelah "Bab <N>" pada nama file
     has_filename_topic = False
@@ -856,61 +858,26 @@ def has_uniform_textbook_suffix(title: str) -> bool:
 
 def format_uniform_youtube_title(raw_title: str, filename: str, is_shorts: bool = False) -> str:
     """
-    Memastikan Judul YouTube mematuhi aturan penamaan resmi channel Islamic K1:
-    1. Jika video Kajian Kitab -> `Bagian Ke (N) - Kitab (X), Bab (Y) - Fashal (Z)`
-    2. Jika video Materi Pelajaran (PAI/PAIBP, PAI K13, Al-Quran Hadis, Akidah Akhlak, Fikih, SKI, Bahasa Indonesia, IPAS, Matematika, dll.)
-       -> Menggunakan judul topik yang diberikan pada nama file ketika diupload:
-          * Contoh 1: `Al-Quran Hadis 12 MA Bab 7. Jujur dan Adil Itu Hebat`
-            -> `Jujur dan Adil Itu Hebat I Al-Quran Hadis 12 Madrasah Aliyah I Bab 7`
-          * Contoh 2: `PAI K13 1 Bab 2. Aku Cinta Al-Qur'an`
-            -> `Aku Cinta Al-Qur'an I PAI K13 Kelas 1 I Bab 2`
+    Sesuai instruksi terbaru pengguna (30 November 2026):
+    - Biarkan judul video sesuai dengan nama file yang diupload (tanpa mengubah MI/MTs/MA menjadi Madrasah Ibtidaiyah/Tsanawiyah/Aliyah).
+    - Hanya membersihkan ekstensi file (.mp4/.m4a/.mov/.png) dan angka duplikat unduhan seperti (1)/(2).
     """
-    # 1. Cek apakah video Kajian Kitab
-    kitab_title = format_kitab_youtube_title(raw_title, filename, is_shorts=is_shorts)
-    if kitab_title:
-        return kitab_title
+    base = os.path.splitext(filename)[0].strip()
+    base = re.sub(r"\s*\(\d+\)\s*$", "", base).strip()
+    base_clean = _clean_special_underscore_tokens(base)
+    if not base_clean:
+        base_clean = (raw_title or "Video Edukasi Islamic K1").strip()
 
-    # 2. Cek apakah merupakan Materi Pelajaran dari filename (atau dari raw_title jika filename tidak lengkap)
-    meta = parse_textbook_metadata(filename)
-    if not meta["uniform_suffix"]:
-        meta = parse_textbook_metadata(raw_title)
-    suffix = meta["uniform_suffix"]
-    if not suffix:
-        return raw_title[:100]
+    has_shorts_tag = is_shorts or ("#shorts" in (raw_title or "").lower())
+    if has_shorts_tag and "#shorts" not in base_clean.lower():
+        max_len = 91
+        if len(base_clean) > max_len:
+            base_clean = base_clean[:max_len].rsplit(" ", 1)[0].rstrip(" ,-:(")
+        return f"{base_clean} #Shorts"
 
-    has_shorts_tag = is_shorts or ("#shorts" in raw_title.lower())
-
-    # Sesuai instruksi Poin 7: Gunakan langsung judul topik dari nama file yang diberikan pengguna saat diupload!
-    if meta.get("has_filename_topic") and meta.get("clean_topic"):
-        cleaned = meta["clean_topic"].strip()
-    else:
-        cleaned = re.sub(r"\s*#shorts\b.*$", "", raw_title.strip(), flags=re.IGNORECASE).strip()
-        cleaned = re.sub(
-            r"\s*[\|I]\s*(?:PAI|PAIBP|Fikih|Fiqih|Akidah\s*Akhlak|Al[-\s]*Qur'?an\s*Hadit?s?t?|SKI|Bahasa\s*Arab|Bahasa\s*Indonesia|IPAS?|Matematika|Islamic\s*K1|Materi\s*PAI|Kajian\s*&\s*Mater).*$",
-            "",
-            cleaned,
-            flags=re.IGNORECASE,
-        ).strip()
-        cleaned = re.sub(
-            r"^(?:PAI\s*K13|PAI|PAIBP|Fikih|Fiqih|Akidah\s*Akhlak|Al[-\s]*Qur'?an\s*Hadit?s?t?|SKI)\s*(?:Kelas\s*)?\d+\s*(?:SD|MI|SMP|MTs|SMA|MA)?\s*Bab\s*\d+\s*[:\-\.]\s*",
-            "",
-            cleaned,
-            flags=re.IGNORECASE,
-        ).strip()
-        if not cleaned or len(cleaned) < 4:
-            cleaned = meta["clean_topic"].strip()
-
-    full_suffix = f"{suffix} #Shorts" if has_shorts_tag else suffix
-    max_topic_len = 100 - len(full_suffix) - 1
-    if len(cleaned) > max_topic_len:
-        # Jika topik memiliki penjelasan tambahan dalam kurung (...), ringkas bagian kurungnya terlebih dahulu
-        no_paren = re.sub(r"\s*\([^)]*\)\s*", " ", cleaned).strip()
-        if len(no_paren) >= 8 and len(no_paren) <= max_topic_len:
-            cleaned = no_paren
-        else:
-            cleaned = cleaned[:max_topic_len].rsplit(" ", 1)[0].rstrip(":,-|(")
-
-    return f"{cleaned} {full_suffix}"
+    if len(base_clean) > 100:
+        base_clean = base_clean[:100].rsplit(" ", 1)[0].rstrip(" ,-:(")
+    return base_clean
 
 
 def _download_pdf_cover_from_drive(drive, pdf_file_id: str, dest_path: str) -> bool:
