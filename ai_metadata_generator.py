@@ -22,19 +22,61 @@ _WORDWALL_MAP_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "w
 def get_matching_wordwall_quiz_url(topic_or_title: str) -> str:
     """
     Mencari link Gameshow Quiz Wordwall (25 soal) yang spesifik untuk topik/judul video ini
-    dari `wordwall_links_map.json`. Jika kuis spesifiknya sedang/belum digenerate,
-    mengembalikan halaman pusat kuis Wordwall resmi guru Islamic K1 (`https://wordwall.net/teacher/35799213`).
+    dari `wordwall_links_map.json` (mendukung pencocokan PAI Kelas 1-9 per Bab, Fikih, Kajian Kitab,
+    Surat Al-Qur'an, Iqro, Al-Barqy, Tajwid, dan Kata Kunci Topik).
+    Jika belum ada kuis spesifiknya, mengembalikan halaman pusat kuis Wordwall resmi guru Islamic K1
+    (`https://wordwall.net/teacher/35799213`).
     """
     if os.path.exists(_WORDWALL_MAP_FILE):
         try:
             with open(_WORDWALL_MAP_FILE, "r", encoding="utf-8") as f:
                 wmap = json.load(f)
-            norm_t = re.sub(r"[^a-z0-9]+", "", (topic_or_title or "").lower())
-            if norm_t and norm_t in wmap:
-                return wmap[norm_t]
-            for k, url in wmap.items():
-                if k and len(k) >= 6 and (k in norm_t or norm_t in k):
-                    return url
+            raw = (topic_or_title or "").strip()
+            low = raw.lower()
+
+            # 1. Cek pencocokan Fikih Kelas X Bab Y
+            m_fikih = re.search(r"\bfi(?:k|q)ih\b.*?\b(?:kelas\s*|mi\s*|mts\s*|ma\s*)?(\d{1,2})\b.*?\bbab\s*(\d{1,2})\b", low)
+            if m_fikih:
+                fk_key = f"{int(m_fikih.group(1))}_{int(m_fikih.group(2))}"
+                if fk_key in wmap.get("fikih_kelas_bab", {}):
+                    return wmap["fikih_kelas_bab"][fk_key]
+
+            # 2. Cek pencocokan PAI / PAIBP Kelas X Bab Y
+            m_pai = re.search(r"\b(?:pai|paibp)\b.*?\b(?:kelas\s*|k13\s*)?(\d{1,2})\b.*?\bbab\s*(\d{1,2})\b", low)
+            if m_pai:
+                pk_key = f"{int(m_pai.group(1))}_{int(m_pai.group(2))}"
+                if pk_key in wmap.get("pai_kelas_bab", {}):
+                    return wmap["pai_kelas_bab"][pk_key]
+
+            # 3. Cek pencocokan Kajian Kitab (Bidayatul Hidayah / Fathul Qarib)
+            m_bag = re.search(r"\bbagian\s*(?:ke[-\s]*)?(\d{1,2})\b", low)
+            if m_bag:
+                b_num = int(m_bag.group(1))
+                if "bidayatul hidayah" in low and f"bidayatulhidayah_{b_num}" in wmap.get("kitab_map", {}):
+                    return wmap["kitab_map"][f"bidayatulhidayah_{b_num}"]
+                if ("fathul qarib" in low or "fathul qorib" in low) and f"fathulqarib_{b_num}" in wmap.get("kitab_map", {}):
+                    return wmap["kitab_map"][f"fathulqarib_{b_num}"]
+
+            # 4. Cek pencocokan berdasarkan kata kunci judul (Surat, Tajwid, Iqro, Al-Barqy, Topik Bab)
+            norm_t = re.sub(r"[^a-z0-9]+", "", low)
+            by_norm = wmap.get("by_norm_key", {})
+            if norm_t and norm_t in by_norm:
+                return by_norm[norm_t]
+
+            best_url = None
+            best_score = 0
+            words_q = [w for w in re.findall(r"[a-z0-9]{3,}", low) if w not in ("bab", "kelas", "islamic", "bagian", "kitab", "materi", "dan", "yang", "dalam", "untuk")]
+            if words_q:
+                for it in wmap.get("items", []):
+                    it_low = f"{it.get('folder', '')} {it.get('title', '')}".lower()
+                    if "bab " in it_low and len(it.get("title", "")) <= 8:
+                        continue
+                    score = sum(2 if w in it.get("title", "").lower() else 1 for w in words_q if w in it_low)
+                    if score > best_score and score >= 3:
+                        best_score = score
+                        best_url = it.get("url")
+            if best_url:
+                return best_url
         except Exception:
             pass
     return WORDWALL_TEACHER_PROFILE_URL
