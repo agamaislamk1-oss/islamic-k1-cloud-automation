@@ -97,6 +97,7 @@ DRIVE_DONE_FOLDER = "02_Sudah_Diupload_YouTube"
 DRIVE_FORM_QUEUE_FOLDER = "03_Antrian_Google_Form_MotionGrafis"
 DRIVE_IMAGE_SHORTS_FOLDER = "05_Antrian_Gambar_Shorts"
 DRIVE_IMAGE_AUDIO_FOLDER = "06_Antrian_Gambar_Dan_Audio"
+DRIVE_SHORTS_3MIN_FOLDER = "07_Antrian_Shorts_3_Menit"
 FORM_SHEET_NAME = "Form_Motion_Grafis_IslamicK1"
 HISTORY_FILENAME = "upload_history_islamick1.json"
 
@@ -600,13 +601,9 @@ def compute_next_prime_time_utc(
                 except Exception:
                     pass
 
-        # Cari tanggal terakhir dari video non-kitab yang sudah terjadwal, namun mulai dari slot kosong pertama jika ada celah
+        # Mulai pengecekan langsung dari hari ini (now_wib) agar apabila di satu hari belum ada video
+        # pada jam 05:00, 12:00, atau 19:00 WIB, slot kosong tersebut langsung terisi lebih dulu!
         start_day = now_wib.replace(hour=0, minute=0, second=0, microsecond=0)
-        if occupied_wib_slots:
-            latest_str = max(occupied_wib_slots)
-            latest_dt = datetime.strptime(latest_str, "%Y-%m-%d %H:%M").replace(tzinfo=TZ_WIB)
-            # Mulai pengecekan dari tanggal video non-kitab terakhir agar berurutan rapi (05:00 -> 12:00 -> 19:00)
-            start_day = max(start_day, latest_dt.replace(hour=0, minute=0, second=0, microsecond=0))
 
         for d_offset in range(0, 400):
             day_dt = start_day + timedelta(days=d_offset)
@@ -648,22 +645,10 @@ def compute_next_prime_time_utc(
 
 def compute_muawiyah_ramadhan_publish_time_utc(filename: str, raw_title: str = "") -> Optional[str]:
     """
-    Jadwal Khusus Bulan Ramadhan 1448 H (2027) untuk Seri 'Muawiyah Ibn Abi Sufyan':
-    - Ditayangkan berurutan dari awal Ramadhan (1 Ramadhan 1448 H = Senin, 8 Februari 2027)
-      sampai akhir Ramadhan (30 Ramadhan 1448 H = Selasa, 9 Maret 2027),
-      SETIAP HARI pukul 05.30 WIB (22:30:00Z UTC hari sebelumnya).
-    - Episode / Bagian ke-N otomatis dipetakan ke Hari ke-N Ramadhan pukul 05.30 WIB:
-      * Episode 1  -> 1 Ramadhan 1448 H (8 Februari 2027 pukul 05.30 WIB = 2027-02-07T22:30:00Z)
-      * Episode 2  -> 2 Ramadhan 1448 H (9 Februari 2027 pukul 05.30 WIB = 2027-02-08T22:30:00Z)
-      * ...
-      * Episode 30 -> 30 Ramadhan 1448 H (9 Maret 2027 pukul 05.30 WIB = 2027-03-08T22:30:00Z)
+    [DINONAKTIFKAN SESUAI INSTRUKSI PENGGUNA 30 NOV 2026]
+    Penentuan jadwal tayang otomatis untuk Seri Muawiyah dinonaktifkan agar pengguna dapat menentukan sendiri secara manual.
     """
-    ep_num = parse_muawiyah_episode(filename, raw_title)
-    if ep_num is None:
-        return None
-    ramadhan_day_1_wib = datetime(2027, 2, 8, 5, 30, 0, tzinfo=TZ_WIB)
-    target_wib = ramadhan_day_1_wib + timedelta(days=max(0, ep_num - 1))
-    return target_wib.astimezone(TZ_UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return None
 
 
 def compute_kitab_weekly_publish_time_utc(
@@ -673,48 +658,10 @@ def compute_kitab_weekly_publish_time_utc(
     is_shorts: bool = False,
 ) -> Optional[str]:
     """
-    Menghitung jadwal tayang khusus untuk:
-    1. Seri Muawiyah Ibn Abi Sufyan -> Setiap hari selama Bulan Ramadhan pukul 05.30 WIB berurutan (1 s/d 30 Ramadhan)
-    2. Seri Kajian Kitab (Setiap pekan pukul 18.30 WIB = 11:30 UTC) mulai Senin, 23 November 2026 pukul 18.30 WIB:
-       - Senin  (weekday=0) jam 18.30 WIB : Kitab Bidayatul Hidayah / Tasawuf / Akhlak / Adab
-       - Selasa (weekday=1) jam 18.30 WIB : Kitab Fathul Qarib / Ahkamith Thaharah / Fikih
-       - Rabu   (weekday=2) jam 18.30 WIB : Kitab Tafsir al-Munir / Al-Qur'an
-       - Kamis  (weekday=3) jam 18.30 WIB : Kitab Mawlid al-Barzanji / Sirah / Sejarah
-       - Jum'at (weekday=4) jam 18.30 WIB : Kitab Jauharatut Tauhid / Tauhid / Aqidah
+    [DINONAKTIFKAN SESUAI INSTRUKSI PENGGUNA 30 NOV 2026]
+    Penentuan jadwal tayang otomatis untuk Seri Kitab & Seri Muawiyah dinonaktifkan agar pengguna menentukan sendiri secara manual.
     """
-    muawiyah_iso = compute_muawiyah_ramadhan_publish_time_utc(filename, raw_title)
-    if muawiyah_iso:
-        return muawiyah_iso
-
-    sched_info = determine_kitab_schedule_weekday(filename, raw_title)
-    if not sched_info:
-        return None
-
-    target_weekday, slot_key, bagian_num = sched_info
-    now_wib = datetime.now(TZ_WIB)
-
-    # Titik awal "Minggu Depan": Senin, 23 November 2026 pukul 18:30 WIB (atau hari yang sesuai setelah now_wib)
-    base_monday_wib = datetime(2026, 11, 23, 18, 30, 0, tzinfo=TZ_WIB)
-    first_slot_wib = base_monday_wib + timedelta(days=target_weekday)
-    while first_slot_wib <= now_wib + timedelta(hours=1):
-        first_slot_wib += timedelta(days=7)
-
-    map_key = f"{slot_key}_SHORTS" if is_shorts else slot_key
-    kitab_sched_map = history_data.setdefault("kitab_weekly_schedule_map", {})
-    last_slot_iso = kitab_sched_map.get(map_key)
-
-    if not last_slot_iso:
-        candidate_wib = first_slot_wib
-    else:
-        last_dt_wib = datetime.fromisoformat(last_slot_iso.replace("Z", "+00:00")).astimezone(TZ_WIB)
-        candidate_wib = last_dt_wib + timedelta(days=7)
-        while candidate_wib <= now_wib + timedelta(hours=1):
-            candidate_wib += timedelta(days=7)
-        candidate_wib = candidate_wib.replace(hour=18, minute=30, second=0, microsecond=0)
-
-    iso_utc = candidate_wib.astimezone(TZ_UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-    kitab_sched_map[map_key] = iso_utc
-    return iso_utc
+    return None
 
 
 def prepare_assets(drive, assets_folder_id: str, work_dir: str) -> Tuple[str, str, str]:
@@ -2061,14 +2008,12 @@ def process_image_and_audio_queue(
                     uniform_title = f"{uniform_title[:88]} #Shorts"
                 ai_data["title"] = uniform_title
 
-                kitab_pub_iso = compute_kitab_weekly_publish_time_utc(
-                    filename=aud_f["name"],
-                    raw_title=uniform_title,
-                    history_data=history_data,
-                    is_shorts=is_vert_short,
+                is_kitab_or_muawiyah = (
+                    determine_kitab_schedule_weekday(aud_f["name"], uniform_title) is not None
+                    or parse_muawiyah_episode(aud_f["name"], uniform_title) is not None
                 )
-                if kitab_pub_iso:
-                    publish_at_iso = kitab_pub_iso
+                if is_kitab_or_muawiyah:
+                    publish_at_iso = None
                 else:
                     publish_at_iso = compute_next_prime_time_utc(
                         recommended_slot=ai_data.get("recommended_publish_slot", "MALAM"),
@@ -2084,6 +2029,16 @@ def process_image_and_audio_queue(
                 if is_vert_short and "Shorts" not in tags_list:
                     tags_list.extend(["Shorts", "YouTubeShorts"])
 
+                status_dict: Dict[str, Any] = {
+                    "privacyStatus": "private",
+                    "selfDeclaredMadeForKids": False,
+                    "containsSyntheticMedia": True,
+                    "embeddable": True,
+                    "publicStatsViewable": True,
+                }
+                if publish_at_iso:
+                    status_dict["publishAt"] = publish_at_iso
+
                 video_body = {
                     "snippet": {
                         "title": uniform_title[:100],
@@ -2093,14 +2048,7 @@ def process_image_and_audio_queue(
                         "defaultLanguage": "id",
                         "defaultAudioLanguage": "id",
                     },
-                    "status": {
-                        "privacyStatus": "private",
-                        "publishAt": publish_at_iso,
-                        "selfDeclaredMadeForKids": False,
-                        "containsSyntheticMedia": True,
-                        "embeddable": True,
-                        "publicStatsViewable": True,
-                    },
+                    "status": status_dict,
                     "localizations": locs,
                 }
 
@@ -2177,6 +2125,204 @@ def process_image_and_audio_queue(
     return processed_pairs, history_file_id, False
 
 
+def process_shorts_3min_queue(
+    gemini_api_key: str,
+    root_id: str,
+    assets_id: str,
+    shorts_3min_queue_id: str,
+    done_id: str,
+    history_data: Dict[str, Any],
+    history_file_id: Optional[str],
+    existing_yt_videos: List[Dict[str, str]],
+) -> Tuple[int, Optional[str], bool]:
+    """
+    Memproses antrian Video Short 3 Menit di folder `07_Antrian_Shorts_3_Menit` (di dalam `IslamicK1_Automation`):
+    - Menambahkan Logo Islamic K1 di pojok kanan atas & menjaga rasio vertikal/Shorts (maksimal 3 menit / 180 detik)
+    - Judul sesuai nama file yang diupload (+ #Shorts)
+    - Deskripsi lengkap + Promosi Buku Mengaji Jilid 1-3 + Terjemahan 10 Bahasa + Subtitle CC + Playlist
+    - Jadwal tayang otomatis di 05:00, 12:00, 19:00 WIB (kecuali Seri Kitab / Seri Muawiyah dibiarkan manual).
+    """
+    youtube, drive = get_google_services()
+    query = (
+        f"'{shorts_3min_queue_id}' in parents and trashed = false and "
+        f"(mimeType contains 'video/' or name contains '.mp4' or name contains '.mov' or name contains '.mkv')"
+    )
+    res = (
+        drive.files()
+        .list(
+            q=query,
+            fields="files(id, name, md5Checksum, size, createdTime)",
+            orderBy="createdTime asc",
+            pageSize=50,
+        )
+        .execute(num_retries=5)
+    )
+    queue_files = res.get("files", [])
+    if not queue_files:
+        return 0, history_file_id, False
+
+    print(f"[SHORTS 3 MENIT] Ditemukan {len(queue_files)} video di '{DRIVE_SHORTS_3MIN_FOLDER}'.")
+    processed_s3 = 0
+
+    for candidate in queue_files:
+        duplicate, reason = is_already_uploaded(candidate, history_data, existing_yt_videos, youtube=youtube)
+        if duplicate:
+            print(f"[SKIP SHORTS 3 MENIT] '{candidate['name']}' sudah pernah diupload ({reason}).")
+            move_drive_file(drive, candidate["id"], shorts_3min_queue_id, done_id)
+            continue
+
+        print("=================================================================")
+        print(f"[PROSES SHORTS 3 MENIT #{processed_s3 + 1}] {candidate['name']} (ID: {candidate['id']})")
+        print("=================================================================")
+
+        try:
+            with tempfile.TemporaryDirectory(prefix="islamick1_s3m_", ignore_cleanup_errors=True) as work_dir:
+                logo_path, outro_path, font_path = prepare_assets(drive, assets_id, work_dir)
+                raw_video_path = os.path.join(work_dir, "input_shorts_3min.mp4")
+                download_drive_file(drive, candidate["id"], raw_video_path)
+
+                orig_duration = get_video_duration(raw_video_path)
+                ai_data = analyze_video_with_gemini(
+                    video_path=raw_video_path,
+                    trimmed_duration=orig_duration,
+                    original_filename=candidate["name"],
+                    gemini_api_key=gemini_api_key,
+                )
+
+                trimmed_duration, smart_cut_seconds = detect_smart_end_trim_timestamp(
+                    video_path=raw_video_path,
+                    orig_duration=orig_duration,
+                    transcript_segments=ai_data.get("transcript_segments"),
+                )
+
+                final_video_path = os.path.join(work_dir, "final_shorts_3min_islamick1.mp4")
+                final_duration = render_final_video(
+                    input_video_path=raw_video_path,
+                    outro_video_path=outro_path,
+                    logo_path=logo_path,
+                    output_video_path=final_video_path,
+                    cut_last_seconds=smart_cut_seconds,
+                    force_portrait=True,
+                )
+
+                uniform_title = format_uniform_youtube_title(ai_data["title"], candidate["name"], is_shorts=True)
+                ai_data["title"] = uniform_title
+
+                is_kitab_or_muawiyah = (
+                    determine_kitab_schedule_weekday(candidate["name"], uniform_title) is not None
+                    or parse_muawiyah_episode(candidate["name"], uniform_title) is not None
+                )
+                if is_kitab_or_muawiyah:
+                    publish_at_iso = None
+                else:
+                    publish_at_iso = compute_next_prime_time_utc(
+                        recommended_slot=ai_data.get("recommended_publish_slot", "MALAM"),
+                        last_scheduled_iso=history_data.get("last_scheduled_iso"),
+                        history_data=history_data,
+                    )
+
+                md5_ref = (candidate.get("md5Checksum") or candidate["id"])[:10]
+                full_description = f"{ai_data['full_description']}\n\n[Ref:S3M_{md5_ref}]\n#Shorts #IslamicK1"
+
+                localizations_map = ai_data.get("localizations", {})
+                localizations_map["id"] = {
+                    "title": uniform_title[:100],
+                    "description": full_description[:4900],
+                }
+                tags_list = ai_data.get("tags", ["IslamicK1", "Keluarga Muslim", "Kajian Islam"])[:13]
+                if "Shorts" not in tags_list:
+                    tags_list.extend(["Shorts", "YouTubeShorts"])
+
+                status_dict: Dict[str, Any] = {
+                    "privacyStatus": "private",
+                    "selfDeclaredMadeForKids": False,
+                    "containsSyntheticMedia": True,
+                    "embeddable": True,
+                    "publicStatsViewable": True,
+                }
+                if publish_at_iso:
+                    status_dict["publishAt"] = publish_at_iso
+
+                video_body = {
+                    "snippet": {
+                        "title": uniform_title[:100],
+                        "description": full_description[:4900],
+                        "tags": tags_list[:15],
+                        "categoryId": "27",
+                        "defaultLanguage": "id",
+                        "defaultAudioLanguage": "id",
+                    },
+                    "status": status_dict,
+                    "localizations": localizations_map,
+                }
+
+                youtube, drive = get_google_services()
+                print(f"[YOUTUBE SHORTS 3 MENIT] Mengunggah: '{uniform_title}' (Jadwal: {publish_at_iso or 'Manual Draft'})...")
+                media_video = MediaFileUpload(final_video_path, mimetype="video/mp4", chunksize=10 * 1024 * 1024, resumable=True)
+                insert_req = youtube.videos().insert(part="snippet,status,localizations", body=video_body, media_body=media_video)
+                response_yt = None
+                while response_yt is None:
+                    _, response_yt = insert_req.next_chunk(num_retries=5)
+                del insert_req
+                del media_video
+
+                uploaded_video_id = response_yt["id"]
+                print(f"[YOUTUBE SHORTS 3 MENIT] Berhasil diunggah! Link: https://youtu.be/{uploaded_video_id}")
+                post_official_promo_comment_if_needed(youtube, uploaded_video_id)
+
+                try:
+                    add_video_to_matching_playlists(
+                        youtube=youtube,
+                        video_id=uploaded_video_id,
+                        original_filename=candidate["name"],
+                        ai_playlist_name=ai_data.get("playlist_name", "Kajian Keluarga Muslim"),
+                    )
+                except Exception:
+                    pass
+
+                try:
+                    segments_cc = ai_data.get("transcript_segments", [])
+                    if segments_cc:
+                        srt_id_path = os.path.join(work_dir, "captions_id.srt")
+                        create_srt_subtitle(segments_cc, srt_id_path, trimmed_duration)
+                        youtube.captions().insert(
+                            part="snippet",
+                            body={"snippet": {"videoId": uploaded_video_id, "language": "id", "name": "Bahasa Indonesia", "isDraft": False}},
+                            media_body=MediaFileUpload(srt_id_path, mimetype="application/x-subrip"),
+                        ).execute(num_retries=2)
+                except Exception:
+                    pass
+
+                history_data.setdefault("uploaded_files", {})[candidate["id"]] = {
+                    "original_name": candidate["name"],
+                    "md5Checksum": candidate.get("md5Checksum", ""),
+                    "youtube_video_id": uploaded_video_id,
+                    "youtube_title": uniform_title,
+                    "scheduled_publish_at": publish_at_iso,
+                    "processed_at": datetime.now(TZ_UTC).isoformat(),
+                    "upgraded_v3_cover_title_playlist": True,
+                }
+                existing_yt_videos.append({"video_id": uploaded_video_id, "title": uniform_title, "description": full_description})
+                history_data["cached_youtube_videos"] = existing_yt_videos
+                if publish_at_iso:
+                    history_data["last_scheduled_iso"] = publish_at_iso
+                history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
+
+                move_drive_file(drive, candidate["id"], shorts_3min_queue_id, done_id)
+                processed_s3 += 1
+                time.sleep(15)
+        except (HttpError, BrokenPipeError, ConnectionError, TimeoutError) as net_err:
+            err_str = str(net_err)
+            if "quotaExceeded" in err_str or "uploadLimitExceeded" in err_str or isinstance(net_err, BrokenPipeError):
+                return processed_s3, history_file_id, True
+            break
+        except Exception as e:
+            print(f"[PERINGATAN] Gagal memproses Shorts 3 Menit '{candidate['name']}': {e}")
+            continue
+
+    return processed_s3, history_file_id, False
+
+
 def run_queue_pipeline():
     """
     Memproses antrian video di Google Drive SATU PER SATU secara berurutan tanpa henti
@@ -2189,7 +2335,7 @@ def run_queue_pipeline():
 
     youtube, drive = get_google_services()
 
-    # 1. Pastikan struktur folder di Google Drive 2 TB siap (termasuk 05_Antrian_Gambar_Shorts & 06_Antrian_Gambar_Dan_Audio)
+    # 1. Pastikan struktur folder di Google Drive 2 TB siap (termasuk 05_Antrian_Gambar_Shorts, 06_Antrian_Gambar_Dan_Audio, & 07_Antrian_Shorts_3_Menit)
     root_id = ensure_drive_folder(drive, DRIVE_ROOT_FOLDER)
     assets_id = ensure_drive_folder(drive, DRIVE_ASSETS_FOLDER, root_id)
     queue_id = ensure_drive_folder(drive, DRIVE_QUEUE_FOLDER, root_id)
@@ -2197,6 +2343,7 @@ def run_queue_pipeline():
     form_queue_id = ensure_drive_folder(drive, DRIVE_FORM_QUEUE_FOLDER, root_id)
     image_shorts_id = ensure_drive_folder(drive, DRIVE_IMAGE_SHORTS_FOLDER, root_id)
     image_audio_id = ensure_drive_folder(drive, DRIVE_IMAGE_AUDIO_FOLDER, root_id)
+    shorts_3min_id = ensure_drive_folder(drive, DRIVE_SHORTS_3MIN_FOLDER, root_id)
 
     # 2. Ambil riwayat upload & daftar video eksisting di channel Islamic K1
     history_data, history_file_id = load_upload_history(drive, root_id)
@@ -2243,11 +2390,26 @@ def run_queue_pipeline():
         print(f"[SELESAI SESI] Kuota harian YouTube tercapai. Total Gambar Shorts diproses: {img_processed}")
         return
 
+    # 2C. PRIORITAS #0C: Proses antrian Video Short 3 Menit di `07_Antrian_Shorts_3_Menit`
+    s3m_processed, history_file_id, s3m_quota_hit = process_shorts_3min_queue(
+        gemini_api_key=gemini_api_key,
+        root_id=root_id,
+        assets_id=assets_id,
+        shorts_3min_queue_id=shorts_3min_id,
+        done_id=done_id,
+        history_data=history_data,
+        history_file_id=history_file_id,
+        existing_yt_videos=existing_yt_videos,
+    )
+    if s3m_quota_hit:
+        print(f"[SELESAI SESI] Kuota harian YouTube tercapai. Total Shorts 3 Menit diproses: {s3m_processed}")
+        return
+
     # 3. NONAKTIFKAN PEMBUATAN VIDEO DARI GOOGLE FORM (Sesuai Instruksi Tegas Pengguna: Hentikan pembuatan/upload video dari Google Form)
     form_processed = 0
     print("[GOOGLE FORM] Pembuatan & upload video dari Google Form telah DIHENTIKAN PERMANEN sesuai instruksi pengguna.")
 
-    processed_count = img_aud_processed + img_processed + form_processed
+    processed_count = img_aud_processed + img_processed + s3m_processed + form_processed
 
     # 4. PRIORITAS UTAMA #2: Proses antrian video baru di 01_Antrian_NotebookLM satu per satu
     while True:
@@ -2342,14 +2504,12 @@ def run_queue_pipeline():
                     uniform_title = f"{uniform_title[:88]} #Shorts"
                 ai_data["title"] = uniform_title
 
-                kitab_pub_iso = compute_kitab_weekly_publish_time_utc(
-                    filename=target_file["name"],
-                    raw_title=uniform_title,
-                    history_data=history_data,
-                    is_shorts=is_vert_nlm,
+                is_kitab_or_muawiyah = (
+                    determine_kitab_schedule_weekday(target_file["name"], uniform_title) is not None
+                    or parse_muawiyah_episode(target_file["name"], uniform_title) is not None
                 )
-                if kitab_pub_iso:
-                    publish_at_iso = kitab_pub_iso
+                if is_kitab_or_muawiyah:
+                    publish_at_iso = None
                 else:
                     publish_at_iso = compute_next_prime_time_utc(
                         recommended_slot=ai_data.get("recommended_publish_slot", "MALAM"),
@@ -2371,6 +2531,16 @@ def run_queue_pipeline():
                 if is_vert_nlm and "Shorts" not in tags_list:
                     tags_list.extend(["Shorts", "YouTubeShorts"])
 
+                status_dict_nlm: Dict[str, Any] = {
+                    "privacyStatus": "private",
+                    "selfDeclaredMadeForKids": False,
+                    "containsSyntheticMedia": True,
+                    "embeddable": True,
+                    "publicStatsViewable": True,
+                }
+                if publish_at_iso:
+                    status_dict_nlm["publishAt"] = publish_at_iso
+
                 video_body = {
                     "snippet": {
                         "title": uniform_title[:100],
@@ -2380,14 +2550,7 @@ def run_queue_pipeline():
                         "defaultLanguage": "id",
                         "defaultAudioLanguage": "id",
                     },
-                    "status": {
-                        "privacyStatus": "private",
-                        "publishAt": publish_at_iso,
-                        "selfDeclaredMadeForKids": False,
-                        "containsSyntheticMedia": True,
-                        "embeddable": True,
-                        "publicStatsViewable": True,
-                    },
+                    "status": status_dict_nlm,
                     "localizations": localizations_map,
                 }
 
@@ -2497,15 +2660,15 @@ def run_queue_pipeline():
             print(f"[PERINGATAN] Gagal memproses file '{target_file['name']}': {file_err}")
             break
 
-    # 5A. Sinkronisasi Jadwal Khusus (Ramadhan 05.30 WIB untuk Seri Muawiyah Ibn Abi Sufyan,
-    #     Mingguan 18.30 WIB untuk Seri Kajian Kitab, dan Slot Rapat 05:00/12:00/19:00 WIB untuk Non-Kitab)
+    # 5A. Sesuai Instruksi Pengguna (30 Nov 2026):
+    #     - Penentuan jadwal tayang otomatis untuk Seri Kitab & Seri Muawiyah DINONAKTIFKAN / DIHAPUS (biarkan pengguna mengatur manual).
+    #     - Untuk video bertema pelajaran lainnya (di luar Seri Kitab dan Seri Muawiyah): apabila di suatu hari belum ada video
+    #       pada jam 05:00, 12:00, atau 19:00 WIB, otomatis tarik video pelajaran yang jadwalnya paling jauh di belakang
+    #       untuk mengisi slot kosong 05:00, 12:00, 19:00 WIB tersebut!
     uploaded_map = history_data.get("uploaded_files", {})
-    schedule_updates = []
-    base_monday_kitab_wib = datetime(2026, 11, 23, 18, 30, 0, tzinfo=TZ_WIB)
-
-    # Kelompokkan Kitab per weekday dan urutkan berdasarkan Bagian Ke-N agar teratur tiap minggu pukul 18.30 WIB
-    kitab_by_weekday: Dict[Tuple[int, bool], List[Tuple[int, str, Dict[str, Any]]]] = {}
-    non_kitab_pushed = []
+    now_w = datetime.now(TZ_WIB)
+    occupied_regular_slots = set()
+    movable_lesson_videos: List[Tuple[datetime, str, Dict[str, Any]]] = []
 
     for fid, info in uploaded_map.items():
         vid_id = info.get("youtube_video_id")
@@ -2513,81 +2676,53 @@ def run_queue_pipeline():
             continue
         orig_n = info.get("original_name", "")
         cur_t = info.get("youtube_title", "")
+        # Jangan pernah sentuh jadwal Seri Kitab maupun Seri Muawiyah!
+        if determine_kitab_schedule_weekday(orig_n, cur_t) is not None or parse_muawiyah_episode(orig_n, cur_t) is not None:
+            continue
         cur_sched = info.get("scheduled_publish_at", "")
-
-        # 1) Cek apakah Seri Muawiyah Ibn Abi Sufyan (Ramadhan pukul 05.30 WIB berurutan Episode 1..30)
-        muawiyah_iso = compute_muawiyah_ramadhan_publish_time_utc(orig_n, cur_t)
-        if muawiyah_iso:
-            if cur_sched != muawiyah_iso:
-                schedule_updates.append((fid, info, muawiyah_iso, f"RAMADHAN 05.30 WIB (Ep {parse_muawiyah_episode(orig_n, cur_t)})"))
+        if not cur_sched:
             continue
+        try:
+            dt_w = datetime.fromisoformat(cur_sched.replace("Z", "+00:00")).astimezone(TZ_WIB)
+            if dt_w > now_w + timedelta(hours=1):
+                slot_k = dt_w.strftime("%Y-%m-%d %H:%M")
+                occupied_regular_slots.add(slot_k)
+                movable_lesson_videos.append((dt_w, fid, info))
+        except Exception:
+            pass
 
-        # 2) Cek apakah Seri Kajian Kitab (Senin-Sabtu pukul 18.30 WIB)
-        k_sched = determine_kitab_schedule_weekday(orig_n, cur_t)
-        if k_sched is not None:
-            w_idx, s_key, b_num = k_sched
-            is_sh = "#shorts" in cur_t.lower() or orig_n.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))
-            kitab_by_weekday.setdefault((w_idx, is_sh), []).append((b_num if b_num is not None else 999, fid, info))
-            continue
+    # Urutkan video pelajaran dari yang jadwalnya paling jauh di masa depan (agar ditarik mengisi slot hari yang kosong)
+    movable_lesson_videos.sort(key=lambda x: x[0], reverse=True)
+    empty_regular_slots: List[datetime] = []
+    start_scan_day = now_w.replace(hour=0, minute=0, second=0, microsecond=0)
+    max_scan_dt = movable_lesson_videos[0][0] if movable_lesson_videos else start_scan_day
 
-        # 3) Cek apakah video Non-Kitab yang sempat terdorong ke April/Mei 2027 oleh jadwal kitab
-        if cur_sched and cur_sched >= "2027-04-01T00:00:00Z":
-            non_kitab_pushed.append((fid, info))
-
-    for (w_idx, is_sh), k_list in kitab_by_weekday.items():
-        k_list.sort(key=lambda x: x[0])
-        first_day_wib = base_monday_kitab_wib + timedelta(days=w_idx)
-        for seq_idx, (b_num, fid, info) in enumerate(k_list):
-            # Gunakan urutan sekuensial (0, 1, 2...) berdasarkan Bagian yang sudah diurutkan agar tidak ada minggu yang bolong
-            target_dt_wib = first_day_wib + timedelta(days=7 * seq_idx)
-            target_iso = target_dt_wib.astimezone(TZ_UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-            if info.get("scheduled_publish_at") != target_iso:
-                schedule_updates.append((fid, info, target_iso, f"KITAB HARI KE-{w_idx + 1} 18.30 WIB (Bagian {b_num})"))
-
-    # Tarik video Non-Kitab yang sempat terdorong ke April/Mei 2027 kembali ke slot 05:00/12:00/19:00 WIB setelah 21 Maret 2027
-    if non_kitab_pushed:
-        temp_assigned_wib = set()
-        now_w = datetime.now(TZ_WIB)
-        for _, inf_o in uploaded_map.items():
-            if not inf_o.get("youtube_video_id"):
+    for d_off in range(0, 180):
+        day_cur = start_scan_day + timedelta(days=d_off)
+        if day_cur > max_scan_dt:
+            break
+        for hr in (5, 12, 19):
+            cand_w = day_cur.replace(hour=hr, minute=0, second=0, microsecond=0)
+            if cand_w <= now_w + timedelta(hours=1):
                 continue
-            on_o = inf_o.get("original_name", "")
-            yt_o = inf_o.get("youtube_title", "")
-            if determine_kitab_schedule_weekday(on_o, yt_o) is not None or parse_muawiyah_episode(on_o, yt_o) is not None:
-                continue
-            sc_o = inf_o.get("scheduled_publish_at", "")
-            if sc_o and sc_o < "2027-04-01T00:00:00Z":
-                try:
-                    dt_o = datetime.fromisoformat(sc_o.replace("Z", "+00:00")).astimezone(TZ_WIB)
-                    if dt_o > now_w:
-                        temp_assigned_wib.add(dt_o.strftime("%Y-%m-%d %H:%M"))
-                except Exception:
-                    pass
-        base_march_day = datetime(2027, 3, 21, 0, 0, 0, tzinfo=TZ_WIB)
-        if temp_assigned_wib:
-            latest_m = max(temp_assigned_wib)
-            base_march_day = datetime.strptime(latest_m, "%Y-%m-%d %H:%M").replace(
-                hour=0, minute=0, second=0, microsecond=0, tzinfo=TZ_WIB
-            )
-        for fid, info in non_kitab_pushed:
-            found_slot_iso = None
-            for d_off in range(0, 120):
-                d_cur = base_march_day + timedelta(days=d_off)
-                for hr in (5, 12, 19):
-                    c_wib = d_cur.replace(hour=hr, minute=0, second=0, microsecond=0)
-                    s_key = c_wib.strftime("%Y-%m-%d %H:%M")
-                    if s_key not in temp_assigned_wib and c_wib > now_w:
-                        temp_assigned_wib.add(s_key)
-                        found_slot_iso = c_wib.astimezone(TZ_UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-                        break
-                if found_slot_iso:
-                    break
-            if found_slot_iso and info.get("scheduled_publish_at") != found_slot_iso:
-                schedule_updates.append((fid, info, found_slot_iso, "RAPATKAN SLOT NON-KITAB"))
+            if cand_w.strftime("%Y-%m-%d %H:%M") not in occupied_regular_slots:
+                empty_regular_slots.append(cand_w)
+
+    schedule_updates = []
+    for empty_dt in empty_regular_slots:
+        if not movable_lesson_videos:
+            break
+        far_dt, far_fid, far_info = movable_lesson_videos[0]
+        # Hanya tarik maju jika video pelajaran tersebut terjadwal lebih jauh dari slot kosong ini
+        if far_dt <= empty_dt:
+            break
+        movable_lesson_videos.pop(0)
+        new_iso = empty_dt.astimezone(TZ_UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        schedule_updates.append((far_fid, far_info, new_iso, f"ISI SLOT KOSONG {empty_dt.strftime('%Y-%m-%d %H:%M WIB')}"))
 
     if schedule_updates:
-        print(f"[JADWAL KHUSUS] Menyinkronkan jadwal tayang YouTube untuk {len(schedule_updates)} video (Muawiyah Ramadhan 05.30 WIB / Kitab 18.30 WIB / Non-Kitab)...")
-        for fid, info, new_iso, lbl in schedule_updates[:65]:
+        print(f"[ISI SLOT 05:00/12:00/19:00 WIB] Menarik {len(schedule_updates)} video pelajaran untuk mengisi jadwal jam tayang yang kosong...")
+        for fid, info, new_iso, lbl in schedule_updates[:35]:
             vid_id = info["youtube_video_id"]
             try:
                 youtube, drive = get_google_services()
@@ -2607,122 +2742,18 @@ def run_queue_pipeline():
                 ).execute(num_retries=2)
                 info["scheduled_publish_at"] = new_iso
                 history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
-                print(f"  [JADWAL OK] [{lbl}] {info.get('original_name')} ({vid_id}) -> {new_iso}")
+                print(f"  [JADWAL PELAJARAN OK] [{lbl}] {info.get('original_name')} ({vid_id}) -> {new_iso}")
             except HttpError as he:
                 if "quotaExceeded" in str(he):
-                    print("[INFO KUOTA] Kuota harian YouTube tercapai saat sinkronisasi jadwal, akan dilanjutkan otomatis setelah reset kuota.")
+                    print("[INFO KUOTA] Kuota harian YouTube tercapai saat merapatkan jadwal, akan dilanjutkan otomatis setelah reset kuota.")
                     break
                 print(f"  [LEWATI JADWAL] {vid_id}: {str(he)[:80]}")
             except Exception as e:
                 print(f"  [LEWATI JADWAL] {vid_id}: {str(e)[:80]}")
 
-    # 5B. Perbarui otomatis Judul Seragam (Materi Pelajaran `I <Mapel> <Kelas> I Bab <N>` & Kajian Kitab `Bagian Ke (N) - Kitab (X), Bab (Y) - Fashal (Z)`)
-    #     serta Playlist untuk video yang sudah diupload tanpa membuat/mengubah thumbnail!
-    needs_v3_upgrade = []
-    seen_upgrade_vid_ids = set()
-
-    for fid, info in uploaded_map.items():
-        vid_id = info.get("youtube_video_id")
-        if not vid_id:
-            continue
-        seen_upgrade_vid_ids.add(vid_id)
-        orig_name = info.get("original_name", "Materi PAI")
-        old_yt_title = info.get("youtube_title", orig_name)
-        is_sh = "#shorts" in old_yt_title.lower() or orig_name.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))
-        expected_title = format_uniform_youtube_title(old_yt_title, orig_name, is_shorts=is_sh)
-        if not info.get("upgraded_v3_cover_title_playlist") or old_yt_title != expected_title:
-            needs_v3_upgrade.append((fid, info, expected_title))
-
-    # Cek juga riwayat Google Form (misal Syarah Kitab Riyadhus Shalihin atau Materi Pelajaran dari Form)
-    for fk, finfo in history_data.get("processed_form_requests", {}).items():
-        vid_id = finfo.get("youtube_video_id")
-        if not vid_id or vid_id in seen_upgrade_vid_ids:
-            continue
-        seen_upgrade_vid_ids.add(vid_id)
-        f_title = finfo.get("form_title", "")
-        old_yt_title = finfo.get("youtube_title", f_title)
-        expected_title = format_uniform_youtube_title(old_yt_title, f_title, is_shorts=False)
-        if old_yt_title != expected_title:
-            finfo["original_name"] = f_title
-            needs_v3_upgrade.append((fk, finfo, expected_title))
-
-    # Utamakan video terbaru terlebih dahulu (seperti Al-Qur'an Hadis 12, Kajian Kitab, & Al-Qur'an Hadis 1-5)
-    needs_v3_upgrade.reverse()
-
-    if needs_v3_upgrade:
-        batch_v3 = needs_v3_upgrade[:85]
-        print(
-            f"[UPGRADE JUDUL & PLAYLIST] Memperbarui Judul Seragam (Mapel / Kajian Kitab) untuk {len(batch_v3)} dari {len(needs_v3_upgrade)} video yang belum sesuai..."
-        )
-        # Ambil snippet secara batch (maks 50 ID sekaligus = hanya 1 unit kuota API!)
-        snippet_map: Dict[str, Dict[str, Any]] = {}
-        try:
-            youtube, drive = get_google_services()
-            all_b_ids = [inf["youtube_video_id"] for _, inf, _ in batch_v3 if inf.get("youtube_video_id")]
-            for i_chunk in range(0, len(all_b_ids), 45):
-                chunk_ids = all_b_ids[i_chunk : i_chunk + 45]
-                v_res = youtube.videos().list(part="snippet", id=",".join(chunk_ids)).execute(num_retries=3)
-                for v_it in v_res.get("items", []):
-                    snippet_map[v_it["id"]] = v_it["snippet"]
-        except Exception as b_err:
-            print(f"[INFO BATCH LIST] {b_err}")
-
-        for fid, info, uniform_title in batch_v3:
-            try:
-                youtube, drive = get_google_services()
-                vid_id = info["youtube_video_id"]
-                orig_name = info.get("original_name", "Materi PAI")
-                old_yt_title = info.get("youtube_title", orig_name)
-                was_already_in_pl = bool(info.get("upgraded_v3_cover_title_playlist"))
-
-                snippet = snippet_map.get(vid_id)
-                if not snippet:
-                    vid_res = youtube.videos().list(part="snippet", id=vid_id).execute(num_retries=3)
-                    vid_items = vid_res.get("items", [])
-                    if vid_items:
-                        snippet = vid_items[0]["snippet"]
-
-                if snippet:
-                    live_yt_title = snippet.get("title", "")
-                    # Jika video Kajian Kitab sudah diubah manual oleh pengguna di YouTube Studio dan sesuai aturan, JANGAN diubah lagi!
-                    if determine_kitab_schedule_weekday(orig_name, live_yt_title) is not None and is_already_valid_kitab_title(live_yt_title):
-                        info["youtube_title"] = live_yt_title
-                        for cv in existing_yt_videos:
-                            if cv.get("video_id") == vid_id:
-                                cv["title"] = live_yt_title
-                        print(f"[SKIP JUDUL KITAB SUDAH SESUAI DI YOUTUBE] '{live_yt_title}' ({vid_id})")
-                    else:
-                        if live_yt_title != uniform_title:
-                            snippet["title"] = uniform_title
-                            youtube.videos().update(
-                                part="snippet",
-                                body={"id": vid_id, "snippet": snippet},
-                            ).execute(num_retries=3)
-                            print(f"[JUDUL SERAGAM DIPERBARUI] '{live_yt_title}' -> '{uniform_title}'")
-                        info["youtube_title"] = uniform_title
-                        for cv in existing_yt_videos:
-                            if cv.get("video_id") == vid_id:
-                                cv["title"] = uniform_title
-
-                if not was_already_in_pl:
-                    add_video_to_matching_playlists(
-                        youtube=youtube,
-                        video_id=vid_id,
-                        original_filename=orig_name,
-                        ai_playlist_name="Kajian Keluarga Muslim",
-                    )
-
-                info["upgraded_v3_cover_title_playlist"] = True
-                history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
-                print(f"[UPGRADE BERHASIL] {orig_name} ({vid_id}) -> {uniform_title}")
-            except HttpError as he:
-                if "quotaExceeded" in str(he):
-                    print("[INFO KUOTA] Kuota harian YouTube tercapai saat update judul, akan otomatis dilanjutkan saat reset kuota berikutnya.")
-                    break
-                print(f"[PERINGATAN] Gagal memperbarui judul/playlist untuk {fid}: {he}")
-            except Exception as e:
-                print(f"[PERINGATAN] Gagal memperbarui judul/playlist untuk {fid}: {e}")
-                break
+    # 5B. Sesuai Instruksi Pengguna (30 Nov 2026):
+    #     Perubahan judul otomatis (termasuk MI/MTs/MA menjadi Madrasah ...) pada video yang sudah diupload DINONAKTIFKAN
+    #     agar judul tetap seperti nama yang diupload dan yang sudah terlanjur diubah dibiarkan untuk diatur manual oleh pengguna.
 
     # 6. Perbarui bertahap seluruh video di channel Islamic K1 yang belum memiliki deskripsi lengkap / link Buku Mengaji Jilid 1-3
     try:
