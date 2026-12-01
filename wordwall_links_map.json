@@ -83,7 +83,16 @@
     "9_1": "https://wordwall.net/resource/119221183"
   },
   "fikih_kelas_bab": {
-    "1_1": "https://wordwall.net/resource/125066107"
+    "1_1": "https://wordwall.net/resource/125066107",
+    "1_2": "https://wordwall.net/resource/125152465",
+    "1_3": "https://wordwall.net/resource/125152518",
+    "1_4": "https://wordwall.net/resource/125152584",
+    "1_5": "https://wordwall.net/resource/125152662",
+    "1_6": "https://wordwall.net/resource/125152697",
+    "2_1": "https://wordwall.net/resource/125152747",
+    "2_2": "https://wordwall.net/resource/125152788",
+    "2_3": "https://wordwall.net/resource/125152827",
+    "2_4": "https://wordwall.net/resource/125152870"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -827,7 +836,16 @@
     "qalqalahsughro": "https://wordwall.net/resource/122136941",
     "qalqalahshughra2activitiesqalqalahsughro": "https://wordwall.net/resource/122136941",
     "fikihmikelas1bab1rukunislam": "https://wordwall.net/resource/125066107",
-    "fikihmikelas1fikihmikelas1bab1rukunislam": "https://wordwall.net/resource/125066107"
+    "fikihmikelas1fikihmikelas1bab1rukunislam": "https://wordwall.net/resource/125066107",
+    "fikihmikelas1bab2mengenalsyahadatain": "https://wordwall.net/resource/125152465",
+    "fikihmikelas1bab3bersucidarinajisdanhadas": "https://wordwall.net/resource/125152518",
+    "fikihmikelas1bab4tatacarawuduyangbenar": "https://wordwall.net/resource/125152584",
+    "fikihmikelas1bab5tayamumbersucitanpaair": "https://wordwall.net/resource/125152662",
+    "fikihmikelas1bab6beristinjadanthaharah": "https://wordwall.net/resource/125152697",
+    "fikihmikelas2bab1mengenalazandanikamah": "https://wordwall.net/resource/125152747",
+    "fikihmikelas2bab2salatfardu": "https://wordwall.net/resource/125152788",
+    "fikihmikelas2bab3salatberjemaah": "https://wordwall.net/resource/125152827",
+    "fikihmikelas2bab4zikirdandoasetelahsalat": "https://wordwall.net/resource/125152870"
   },
   "items": [
     {
@@ -3295,6 +3313,69 @@
       "folder": "Fikih MI Kelas 1",
       "title": "Fikih MI Kelas 1 Bab 1 - Rukun Islam",
       "url": "https://wordwall.net/resource/125066107"
+    },
+    {
+      "id": "125152465",
+      "folder": "Fikih Kelas 1 MI",
+      "folder_id": "9441626",
+      "title": "Fikih MI Kelas 1 Bab 2 - Mengenal Syahadatain",
+      "url": "https://wordwall.net/resource/125152465"
+    },
+    {
+      "id": "125152518",
+      "folder": "Fikih Kelas 1 MI",
+      "folder_id": "9441626",
+      "title": "Fikih MI Kelas 1 Bab 3 - Bersuci dari Najis dan Hadas",
+      "url": "https://wordwall.net/resource/125152518"
+    },
+    {
+      "id": "125152584",
+      "folder": "Fikih Kelas 1 MI",
+      "folder_id": "9441626",
+      "title": "Fikih MI Kelas 1 Bab 4 - Tata Cara Wudu yang Benar",
+      "url": "https://wordwall.net/resource/125152584"
+    },
+    {
+      "id": "125152662",
+      "folder": "Fikih Kelas 1 MI",
+      "folder_id": "9441626",
+      "title": "Fikih MI Kelas 1 Bab 5 - Tayamum Bersuci Tanpa Air",
+      "url": "https://wordwall.net/resource/125152662"
+    },
+    {
+      "id": "125152697",
+      "folder": "Fikih Kelas 1 MI",
+      "folder_id": "9441626",
+      "title": "Fikih MI Kelas 1 Bab 6 - Beristinja dan Thaharah",
+      "url": "https://wordwall.net/resource/125152697"
+    },
+    {
+      "id": "125152747",
+      "folder": "Fikih Kelas 2 MI",
+      "folder_id": "9441627",
+      "title": "Fikih MI Kelas 2 Bab 1 - Mengenal Azan dan Ikamah",
+      "url": "https://wordwall.net/resource/125152747"
+    },
+    {
+      "id": "125152788",
+      "folder": "Fikih Kelas 2 MI",
+      "folder_id": "9441627",
+      "title": "Fikih MI Kelas 2 Bab 2 - Salat Fardu",
+      "url": "https://wordwall.net/resource/125152788"
+    },
+    {
+      "id": "125152827",
+      "folder": "Fikih Kelas 2 MI",
+      "folder_id": "9441627",
+      "title": "Fikih MI Kelas 2 Bab 3 - Salat Berjemaah",
+      "url": "https://wordwall.net/resource/125152827"
+    },
+    {
+      "id": "125152870",
+      "folder": "Fikih Kelas 2 MI",
+      "folder_id": "9441627",
+      "title": "Fikih MI Kelas 2 Bab 4 - Zikir dan Doa Setelah Salat",
+      "url": "https://wordwall.net/resource/125152870"
     }
   ],
   "folder_ids": {
