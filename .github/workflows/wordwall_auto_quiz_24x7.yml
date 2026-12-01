@@ -1,0 +1,67 @@
+name: IslamicK1 Auto Wordwall 25-Soal Quiz Creator (24/7 Cloud - 0 Credit)
+
+on:
+  # Berjalan otomatis setiap 2 jam sekali (12 kuis/run = ~144 kuis/hari, aman dari rate-limit)
+  schedule:
+    - cron: "30 */2 * * *"
+  # Bisa dipicu 1-klik kapan saja (Run workflow)
+  workflow_dispatch:
+    inputs:
+      max_quizzes:
+        description: "Jumlah maksimal kuis yang dibuat pada run ini (default 12)"
+        required: false
+        default: "12"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: islamick1-wordwall-quiz-creator
+  cancel-in-progress: false
+
+jobs:
+  create-wordwall-quizzes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Playwright & Chromium
+        run: |
+          pip install --upgrade pip
+          pip install playwright
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Buat Batch Kuis AI 25 Soal di Wordwall (Public & Terfolder)
+        env:
+          WORDWALL_STORAGE_STATE_JSON: ${{ secrets.WORDWALL_STORAGE_STATE_JSON }}
+          WORDWALL_MAX_QUIZZES_PER_RUN: ${{ github.event.inputs.max_quizzes || '12' }}
+          WORDWALL_DELAY_SECONDS: "6"
+          WORDWALL_HEADLESS: "true"
+        run: |
+          python wordwall_batch_worker.py
+
+      - name: Simpan Link Kuis Baru ke wordwall_links_map.json (Auto Commit)
+        if: always()
+        run: |
+          git config user.name "IslamicK1 Cloud Bot"
+          git config user.email "agamaislamk1@gmail.com"
+          if ! git diff --quiet wordwall_links_map.json; then
+            git add wordwall_links_map.json
+            git commit -m "Auto-update wordwall_links_map.json with newly created 25-question AI quizzes"
+            git push origin HEAD:main
+          else
+            echo "Tidak ada perubahan baru pada wordwall_links_map.json."
+          fi
