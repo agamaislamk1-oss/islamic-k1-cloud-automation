@@ -1,10 +1,7 @@
-name: IslamicK1 Auto Wordwall 25-Soal Quiz Creator (24/7 Cloud - 0 Credit)
+name: IslamicK1 Auto Wordwall 25-Soal Quiz Creator (Paused - Blocked by Cloudflare)
 
 on:
-  # Berjalan otomatis setiap 2 jam sekali (12 kuis/run = ~144 kuis/hari, aman dari rate-limit)
-  schedule:
-    - cron: "30 */2 * * *"
-  # Bisa dipicu 1-klik kapan saja (Run workflow)
+  # Dinonaktifkan sementara karena Wordwall memblokir browser headless otomatis via Cloudflare
   workflow_dispatch:
     inputs:
       max_quizzes:
