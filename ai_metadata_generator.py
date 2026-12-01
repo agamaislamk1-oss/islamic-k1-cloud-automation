@@ -34,12 +34,22 @@ def get_matching_wordwall_quiz_url(topic_or_title: str) -> str:
             raw = (topic_or_title or "").strip()
             low = raw.lower()
 
-            # 1. Cek pencocokan Fikih Kelas X Bab Y
-            m_fikih = re.search(r"\bfi(?:k|q)ih\b.*?\b(?:kelas\s*|mi\s*|mts\s*|ma\s*)?(\d{1,2})\b.*?\bbab\s*(\d{1,2})\b", low)
-            if m_fikih:
-                fk_key = f"{int(m_fikih.group(1))}_{int(m_fikih.group(2))}"
-                if fk_key in wmap.get("fikih_kelas_bab", {}):
-                    return wmap["fikih_kelas_bab"][fk_key]
+            # 1. Cek pencocokan Mata Pelajaran Madrasah & PAI K13 per (Kelas, Bab)
+            subj_checks = [
+                ("fikih_kelas_bab", r"\bfi(?:k|q)ih\b"),
+                ("akidah_kelas_bab", r"\bakidah\s+akhlak\b"),
+                ("quran_hadis_kelas_bab", r"\bal[- ]?qur.?an\s+hadis\b"),
+                ("ski_kelas_bab", r"\b(?:ski|sejarah\s+kebudayaan\s+islam)\b"),
+                ("pai_k13_kelas_bab", r"\bpai\s*k13\b"),
+            ]
+            for map_key, s_rx in subj_checks:
+                if re.search(s_rx, low):
+                    m_k = re.search(r"(?:kelas\s*|fi[kq]ih\s*|akhlak\s*|hadis\s*|ski\s*|k13\s*|mi\s*|mts\s*|ma\s*)(\d{1,2})\b", low)
+                    m_b = re.search(r"\bbab\s*(\d{1,2})\b", low)
+                    if m_k and m_b:
+                        kb_key = f"{int(m_k.group(1))}_{int(m_b.group(1))}"
+                        if kb_key in wmap.get(map_key, {}):
+                            return wmap[map_key][kb_key]
 
             # 2. Cek pencocokan PAI / PAIBP Kelas X Bab Y
             m_pai = re.search(r"\b(?:pai|paibp)\b.*?\b(?:kelas\s*|k13\s*)?(\d{1,2})\b.*?\bbab\s*(\d{1,2})\b", low)
