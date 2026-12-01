@@ -92,7 +92,17 @@
     "2_1": "https://wordwall.net/resource/125152747",
     "2_2": "https://wordwall.net/resource/125152788",
     "2_3": "https://wordwall.net/resource/125152827",
-    "2_4": "https://wordwall.net/resource/125152870"
+    "2_4": "https://wordwall.net/resource/125152870",
+    "3_1": "https://wordwall.net/resource/125176188",
+    "3_2": "https://wordwall.net/resource/125176318",
+    "3_3": "https://wordwall.net/resource/125176578",
+    "3_4": "https://wordwall.net/resource/125176730",
+    "3_5": "https://wordwall.net/resource/125176945",
+    "4_1": "https://wordwall.net/resource/125177111",
+    "4_2": "https://wordwall.net/resource/125177342",
+    "4_3": "https://wordwall.net/resource/125177433",
+    "4_4": "https://wordwall.net/resource/125177541",
+    "4_5": "https://wordwall.net/resource/125177702"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -845,7 +855,17 @@
     "fikihmikelas2bab1mengenalazandanikamah": "https://wordwall.net/resource/125152747",
     "fikihmikelas2bab2salatfardu": "https://wordwall.net/resource/125152788",
     "fikihmikelas2bab3salatberjemaah": "https://wordwall.net/resource/125152827",
-    "fikihmikelas2bab4zikirdandoasetelahsalat": "https://wordwall.net/resource/125152870"
+    "fikihmikelas2bab4zikirdandoasetelahsalat": "https://wordwall.net/resource/125152870",
+    "fikihmikelas3bab1salatsunahrawatib": "https://wordwall.net/resource/125176188",
+    "fikihmikelas3bab2salatsaatsakitrukhsah": "https://wordwall.net/resource/125176318",
+    "fikihmikelas3bab3salatsaatbepergianmusafir": "https://wordwall.net/resource/125176578",
+    "fikihmikelas3bab4salatjamakdanqasar": "https://wordwall.net/resource/125176730",
+    "fikihmikelas3bab5kemudahansalatsaatsakitdanbepergian": "https://wordwall.net/resource/125176945",
+    "fikihmikelas4bab1ketentuankhitan": "https://wordwall.net/resource/125177111",
+    "fikihmikelas4bab2tandatandabalig": "https://wordwall.net/resource/125177342",
+    "fikihmikelas4bab3mandiwajibdanhadasbesar": "https://wordwall.net/resource/125177433",
+    "fikihmikelas4bab4salatjumat": "https://wordwall.net/resource/125177541",
+    "fikihmikelas4bab5salatidulfitridaniduladha": "https://wordwall.net/resource/125177702"
   },
   "items": [
     {
@@ -3376,6 +3396,76 @@
       "folder_id": "9441627",
       "title": "Fikih MI Kelas 2 Bab 4 - Zikir dan Doa Setelah Salat",
       "url": "https://wordwall.net/resource/125152870"
+    },
+    {
+      "id": "125176188",
+      "folder": "Fikih Kelas 3 MI",
+      "folder_id": "9441628",
+      "title": "Fikih MI Kelas 3 Bab 1 - Salat Sunah Rawatib",
+      "url": "https://wordwall.net/resource/125176188"
+    },
+    {
+      "id": "125176318",
+      "folder": "Fikih Kelas 3 MI",
+      "folder_id": "9441628",
+      "title": "Fikih MI Kelas 3 Bab 2 - Salat Saat Sakit (Rukhsah)",
+      "url": "https://wordwall.net/resource/125176318"
+    },
+    {
+      "id": "125176578",
+      "folder": "Fikih Kelas 3 MI",
+      "folder_id": "9441628",
+      "title": "Fikih MI Kelas 3 Bab 3 - Salat Saat Bepergian (Musafir)",
+      "url": "https://wordwall.net/resource/125176578"
+    },
+    {
+      "id": "125176730",
+      "folder": "Fikih Kelas 3 MI",
+      "folder_id": "9441628",
+      "title": "Fikih MI Kelas 3 Bab 4 - Salat Jamak dan Qasar",
+      "url": "https://wordwall.net/resource/125176730"
+    },
+    {
+      "id": "125176945",
+      "folder": "Fikih Kelas 3 MI",
+      "folder_id": "9441628",
+      "title": "Fikih MI Kelas 3 Bab 5 - Kemudahan Salat Saat Sakit dan Bepergian",
+      "url": "https://wordwall.net/resource/125176945"
+    },
+    {
+      "id": "125177111",
+      "folder": "Fikih Kelas 4 MI",
+      "folder_id": "9441629",
+      "title": "Fikih MI Kelas 4 Bab 1 - Ketentuan Khitan",
+      "url": "https://wordwall.net/resource/125177111"
+    },
+    {
+      "id": "125177342",
+      "folder": "Fikih Kelas 4 MI",
+      "folder_id": "9441629",
+      "title": "Fikih MI Kelas 4 Bab 2 - Tanda-Tanda Balig",
+      "url": "https://wordwall.net/resource/125177342"
+    },
+    {
+      "id": "125177433",
+      "folder": "Fikih Kelas 4 MI",
+      "folder_id": "9441629",
+      "title": "Fikih MI Kelas 4 Bab 3 - Mandi Wajib dan Hadas Besar",
+      "url": "https://wordwall.net/resource/125177433"
+    },
+    {
+      "id": "125177541",
+      "folder": "Fikih Kelas 4 MI",
+      "folder_id": "9441629",
+      "title": "Fikih MI Kelas 4 Bab 4 - Salat Jumat",
+      "url": "https://wordwall.net/resource/125177541"
+    },
+    {
+      "id": "125177702",
+      "folder": "Fikih Kelas 4 MI",
+      "folder_id": "9441629",
+      "title": "Fikih MI Kelas 4 Bab 5 - Salat Idul Fitri dan Idul Adha",
+      "url": "https://wordwall.net/resource/125177702"
     }
   ],
   "folder_ids": {
