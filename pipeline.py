@@ -2794,9 +2794,101 @@ def run_queue_pipeline():
             except Exception as e:
                 print(f"  [LEWATI JADWAL] {vid_id}: {str(e)[:80]}")
 
-    # 5B. Sesuai Instruksi Pengguna (30 Nov 2026):
-    #     Perubahan judul otomatis (termasuk MI/MTs/MA menjadi Madrasah ...) pada video yang sudah diupload DINONAKTIFKAN
-    #     agar judul tetap seperti nama yang diupload dan yang sudah terlanjur diubah dibiarkan untuk diatur manual oleh pengguna.
+    # 5B. Sesuai Instruksi Pengguna (Opsi 2 — 1 Desember 2026):
+    #     Mengembalikan khusus judul video yang MASIH bertuliskan "Madrasah Ibtidaiyah / Madrasah Tsanawiyah / Madrasah Aliyah"
+    #     langsung di YouTube Studio menjadi "MI / MTs / MA" (contoh: `Rukun Islam, Sebagai Panduan Hidup dari Allah untuk Hamba-Nya I Fikih 1 MI I Bab 1`).
+    #     PENTING: Sistem selalu membaca judul aktif LIVE dari YouTube Studio terlebih dahulu — video yang SUDAH diubah kembali
+    #     secara manual oleh pengguna TIDAK akan disentuh/diubah lagi!
+    reverted_madrasah_ids = set(history_data.get("reverted_madrasah_video_ids", []))
+    madrasah_candidates: List[Tuple[str, Optional[Dict[str, Any]]]] = []
+    seen_m_ids = set()
+
+    for fid, info in uploaded_map.items():
+        vid_id = info.get("youtube_video_id")
+        if not vid_id or vid_id in reverted_madrasah_ids or vid_id in seen_m_ids:
+            continue
+        yt_t = info.get("youtube_title", "")
+        if re.search(r"Madrasah\s+(?:Ibtidaiyah|Tsanawiyah|Aliyah)", yt_t, flags=re.IGNORECASE):
+            seen_m_ids.add(vid_id)
+            madrasah_candidates.append((vid_id, info))
+
+    for cv in existing_yt_videos:
+        vid_id = cv.get("video_id")
+        if not vid_id or vid_id in reverted_madrasah_ids or vid_id in seen_m_ids:
+            continue
+        yt_t = cv.get("title", "")
+        if re.search(r"Madrasah\s+(?:Ibtidaiyah|Tsanawiyah|Aliyah)", yt_t, flags=re.IGNORECASE):
+            seen_m_ids.add(vid_id)
+            madrasah_candidates.append((vid_id, None))
+
+    if madrasah_candidates:
+        batch_m = madrasah_candidates[:85]
+        print(
+            f"[KEMBALIKAN MI/MTs/MA (OPSI 2)] Memeriksa judul aktif YouTube untuk {len(batch_m)} dari {len(madrasah_candidates)} video..."
+        )
+        snippet_map_m: Dict[str, Dict[str, Any]] = {}
+        try:
+            youtube, drive = get_google_services()
+            m_ids = [vid_id for vid_id, _ in batch_m]
+            for i_ch in range(0, len(m_ids), 45):
+                ch_ids = m_ids[i_ch : i_ch + 45]
+                v_res = youtube.videos().list(part="snippet", id=",".join(ch_ids)).execute(num_retries=2)
+                for v_it in v_res.get("items", []):
+                    snippet_map_m[v_it["id"]] = v_it["snippet"]
+        except HttpError as list_he:
+            if "quotaExceeded" in str(list_he):
+                print("[INFO KUOTA] Kuota harian YouTube tercapai saat memeriksa daftar judul MI/MTs/MA, akan lanjut setelah reset 15.00 WIB.")
+                snippet_map_m = {}
+        except Exception as list_err:
+            print(f"[INFO LIST MI/MTs/MA] {str(list_err)[:90]}")
+
+        reverted_this_run = 0
+        skipped_manual = 0
+        for vid_id, info_ref in batch_m:
+            snip = snippet_map_m.get(vid_id)
+            if not snip:
+                continue
+            live_title = snip.get("title", "")
+            # Jika judul LIVE di YouTube sudah tidak mengandung "Madrasah Ibtidaiyah/Tsanawiyah/Aliyah"
+            # artinya pengguna SUDAH mengubahnya secara manual -> JANGAN diubah lagi!
+            if not re.search(r"Madrasah\s+(?:Ibtidaiyah|Tsanawiyah|Aliyah)", live_title, flags=re.IGNORECASE):
+                reverted_madrasah_ids.add(vid_id)
+                skipped_manual += 1
+                if info_ref is not None:
+                    info_ref["youtube_title"] = live_title
+                for cv in existing_yt_videos:
+                    if cv.get("video_id") == vid_id:
+                        cv["title"] = live_title
+                continue
+
+            new_short_title = re.sub(r"Madrasah\s+Ibtidaiyah", "MI", live_title, flags=re.IGNORECASE)
+            new_short_title = re.sub(r"Madrasah\s+Tsanawiyah", "MTs", new_short_title, flags=re.IGNORECASE)
+            new_short_title = re.sub(r"Madrasah\s+Aliyah", "MA", new_short_title, flags=re.IGNORECASE)
+
+            try:
+                youtube, drive = get_google_services()
+                snip["title"] = new_short_title[:100]
+                youtube.videos().update(part="snippet", body={"id": vid_id, "snippet": snip}).execute(num_retries=2)
+                reverted_madrasah_ids.add(vid_id)
+                reverted_this_run += 1
+                if info_ref is not None:
+                    info_ref["youtube_title"] = new_short_title[:100]
+                for cv in existing_yt_videos:
+                    if cv.get("video_id") == vid_id:
+                        cv["title"] = new_short_title[:100]
+                print(f"  [REVERT MI/MTs/MA #{reverted_this_run:02d}] {vid_id}: '{live_title}' -> '{new_short_title[:100]}'")
+            except HttpError as he:
+                if "quotaExceeded" in str(he):
+                    print("[INFO KUOTA] Kuota harian YouTube tercapai saat mengembalikan judul MI/MTs/MA, sisa akan otomatis lanjut setelah reset 15.00 WIB.")
+                    break
+                print(f"  [LEWATI REVERT] {vid_id}: {str(he)[:80]}")
+            except Exception as e:
+                print(f"  [LEWATI REVERT] {vid_id}: {str(e)[:80]}")
+
+        if reverted_this_run > 0 or skipped_manual > 0:
+            history_data["reverted_madrasah_video_ids"] = list(reverted_madrasah_ids)
+            history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
+            print(f"[REVERT SELESAI SESI] Dikembalikan ke MI/MTs/MA: {reverted_this_run} | Dilewati (sudah diubah manual pengguna): {skipped_manual}")
 
     # 6. Perbarui bertahap seluruh video di channel Islamic K1 yang belum memiliki deskripsi lengkap / link Buku Mengaji Jilid 1-3
     try:
