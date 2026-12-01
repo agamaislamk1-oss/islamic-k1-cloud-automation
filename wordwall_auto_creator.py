@@ -12,7 +12,6 @@ import re
 import json
 import tempfile
 from typing import Optional, Dict, Any, Tuple
-from book_cover_helper import parse_textbook_metadata
 
 WORDWALL_TEACHER_URL = "https://wordwall.net/teacher/35799213"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -52,7 +51,11 @@ def determine_wordwall_target_folder_id(filename_or_title: str, wmap: Dict[str, 
     tanpa mengubah struktur folder yang sudah ada.
     """
     folder_ids = wmap.get("folder_ids", {})
-    meta = parse_textbook_metadata(filename_or_title)
+    try:
+        from book_cover_helper import parse_textbook_metadata
+        meta = parse_textbook_metadata(filename_or_title)
+    except Exception:
+        meta = {}
     subj = meta.get("subject_code") or ""
     kls = meta.get("kelas")
     bab = meta.get("bab")
