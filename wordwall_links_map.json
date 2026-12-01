@@ -102,7 +102,19 @@
     "4_2": "https://wordwall.net/resource/125177342",
     "4_3": "https://wordwall.net/resource/125177433",
     "4_4": "https://wordwall.net/resource/125177541",
-    "4_5": "https://wordwall.net/resource/125177702"
+    "4_5": "https://wordwall.net/resource/125177702",
+    "5_1": "https://wordwall.net/resource/125178820",
+    "5_2": "https://wordwall.net/resource/125178960",
+    "5_3": "https://wordwall.net/resource/125179056",
+    "5_4": "https://wordwall.net/resource/125179321",
+    "5_5": "https://wordwall.net/resource/125179753",
+    "5_6": "https://wordwall.net/resource/125180144",
+    "6_1": "https://wordwall.net/resource/125180294",
+    "6_2": "https://wordwall.net/resource/125180474",
+    "6_3": "https://wordwall.net/resource/125180636",
+    "6_4": "https://wordwall.net/resource/125180837",
+    "6_5": "https://wordwall.net/resource/125181031",
+    "6_6": "https://wordwall.net/resource/125181169"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -865,7 +877,19 @@
     "fikihmikelas4bab2tandatandabalig": "https://wordwall.net/resource/125177342",
     "fikihmikelas4bab3mandiwajibdanhadasbesar": "https://wordwall.net/resource/125177433",
     "fikihmikelas4bab4salatjumat": "https://wordwall.net/resource/125177541",
-    "fikihmikelas4bab5salatidulfitridaniduladha": "https://wordwall.net/resource/125177702"
+    "fikihmikelas4bab5salatidulfitridaniduladha": "https://wordwall.net/resource/125177702",
+    "fikihmikelas5bab1zakatfitrah": "https://wordwall.net/resource/125178820",
+    "fikihmikelas5bab2infakwajibdansunah": "https://wordwall.net/resource/125178960",
+    "fikihmikelas5bab3sedekah": "https://wordwall.net/resource/125179056",
+    "fikihmikelas5bab4kurban": "https://wordwall.net/resource/125179321",
+    "fikihmikelas5bab5ibadahhaji": "https://wordwall.net/resource/125179753",
+    "fikihmikelas5bab6hajidanumrah": "https://wordwall.net/resource/125180144",
+    "fikihmikelas6bab1makananhalaldanharam": "https://wordwall.net/resource/125180294",
+    "fikihmikelas6bab2minumanhalaldanharam": "https://wordwall.net/resource/125180474",
+    "fikihmikelas6bab3jualbeli": "https://wordwall.net/resource/125180636",
+    "fikihmikelas6bab4pinjammeminjamariyah": "https://wordwall.net/resource/125180837",
+    "fikihmikelas6bab5hukumgasab": "https://wordwall.net/resource/125181031",
+    "fikihmikelas6bab6barangtemuanluqathah": "https://wordwall.net/resource/125181169"
   },
   "items": [
     {
@@ -3466,6 +3490,90 @@
       "folder_id": "9441629",
       "title": "Fikih MI Kelas 4 Bab 5 - Salat Idul Fitri dan Idul Adha",
       "url": "https://wordwall.net/resource/125177702"
+    },
+    {
+      "id": "125178820",
+      "folder": "Fikih Kelas 5 MI",
+      "folder_id": "9441630",
+      "title": "Fikih MI Kelas 5 Bab 1 - Zakat Fitrah",
+      "url": "https://wordwall.net/resource/125178820"
+    },
+    {
+      "id": "125178960",
+      "folder": "Fikih Kelas 5 MI",
+      "folder_id": "9441630",
+      "title": "Fikih MI Kelas 5 Bab 2 - Infak Wajib dan Sunah",
+      "url": "https://wordwall.net/resource/125178960"
+    },
+    {
+      "id": "125179056",
+      "folder": "Fikih Kelas 5 MI",
+      "folder_id": "9441630",
+      "title": "Fikih MI Kelas 5 Bab 3 - Sedekah",
+      "url": "https://wordwall.net/resource/125179056"
+    },
+    {
+      "id": "125179321",
+      "folder": "Fikih Kelas 5 MI",
+      "folder_id": "9441630",
+      "title": "Fikih MI Kelas 5 Bab 4 - Kurban",
+      "url": "https://wordwall.net/resource/125179321"
+    },
+    {
+      "id": "125179753",
+      "folder": "Fikih Kelas 5 MI",
+      "folder_id": "9441630",
+      "title": "Fikih MI Kelas 5 Bab 5 - Ibadah Haji",
+      "url": "https://wordwall.net/resource/125179753"
+    },
+    {
+      "id": "125180144",
+      "folder": "Fikih Kelas 5 MI",
+      "folder_id": "9441630",
+      "title": "Fikih MI Kelas 5 Bab 6 - Haji dan Umrah",
+      "url": "https://wordwall.net/resource/125180144"
+    },
+    {
+      "id": "125180294",
+      "folder": "Fikih Kelas 6 MI",
+      "folder_id": "9441632",
+      "title": "Fikih MI Kelas 6 Bab 1 - Makanan Halal dan Haram",
+      "url": "https://wordwall.net/resource/125180294"
+    },
+    {
+      "id": "125180474",
+      "folder": "Fikih Kelas 6 MI",
+      "folder_id": "9441632",
+      "title": "Fikih MI Kelas 6 Bab 2 - Minuman Halal dan Haram",
+      "url": "https://wordwall.net/resource/125180474"
+    },
+    {
+      "id": "125180636",
+      "folder": "Fikih Kelas 6 MI",
+      "folder_id": "9441632",
+      "title": "Fikih MI Kelas 6 Bab 3 - Jual Beli",
+      "url": "https://wordwall.net/resource/125180636"
+    },
+    {
+      "id": "125180837",
+      "folder": "Fikih Kelas 6 MI",
+      "folder_id": "9441632",
+      "title": "Fikih MI Kelas 6 Bab 4 - Pinjam Meminjam (Ariyah)",
+      "url": "https://wordwall.net/resource/125180837"
+    },
+    {
+      "id": "125181031",
+      "folder": "Fikih Kelas 6 MI",
+      "folder_id": "9441632",
+      "title": "Fikih MI Kelas 6 Bab 5 - Hukum Gasab",
+      "url": "https://wordwall.net/resource/125181031"
+    },
+    {
+      "id": "125181169",
+      "folder": "Fikih Kelas 6 MI",
+      "folder_id": "9441632",
+      "title": "Fikih MI Kelas 6 Bab 6 - Barang Temuan (Luqathah)",
+      "url": "https://wordwall.net/resource/125181169"
     }
   ],
   "folder_ids": {
