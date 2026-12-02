@@ -2890,6 +2890,100 @@ def run_queue_pipeline():
             history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
             print(f"[REVERT SELESAI SESI] Dikembalikan ke MI/MTs/MA: {reverted_this_run} | Dilewati (sudah diubah manual pengguna): {skipped_manual}")
 
+    # 5C. Sesuai Instruksi Pengguna (2 Desember 2026):
+    #     Mengembalikan khusus judul video yang masih bertuliskan "PAI Kelas <X>" atau "PAIBP Kelas <X>"
+    #     langsung di YouTube Studio menjadi "PAIBP <X>" (contoh: `... I PAI Kelas 6 I Bab 9` -> `... I PAIBP 6 I Bab 9`).
+    #     - TIDAK menyentuh seri "PAI K13 Kelas <X>" (karena ada kata K13 di antara PAI dan Kelas).
+    #     - Selalu memeriksa judul aktif LIVE di YouTube Studio terlebih dahulu -> 100% melewati video yang sudah diubah manual oleh pengguna!
+    reverted_paibp_ids = set(history_data.get("reverted_paibp_video_ids", []))
+    paibp_candidates: List[Tuple[str, Optional[Dict[str, Any]]]] = []
+    seen_p_ids = set()
+    _re_pai_kelas = re.compile(r"\b(?:PAI|PAIBP)\s+Kelas\s+(\d{1,2})\b", flags=re.IGNORECASE)
+
+    for fid, info in uploaded_map.items():
+        vid_id = info.get("youtube_video_id")
+        if not vid_id or vid_id in reverted_paibp_ids or vid_id in seen_p_ids:
+            continue
+        yt_t = info.get("youtube_title", "")
+        if _re_pai_kelas.search(yt_t):
+            seen_p_ids.add(vid_id)
+            paibp_candidates.append((vid_id, info))
+
+    for cv in existing_yt_videos:
+        vid_id = cv.get("video_id")
+        if not vid_id or vid_id in reverted_paibp_ids or vid_id in seen_p_ids:
+            continue
+        yt_t = cv.get("title", "")
+        if _re_pai_kelas.search(yt_t):
+            seen_p_ids.add(vid_id)
+            paibp_candidates.append((vid_id, None))
+
+    if paibp_candidates:
+        batch_p = paibp_candidates[:85]
+        print(
+            f"[KEMBALIKAN PAIBP] Memeriksa judul aktif YouTube untuk {len(batch_p)} dari {len(paibp_candidates)} video..."
+        )
+        snippet_map_p: Dict[str, Dict[str, Any]] = {}
+        try:
+            youtube, drive = get_google_services()
+            p_ids = [vid_id for vid_id, _ in batch_p]
+            for i_ch in range(0, len(p_ids), 45):
+                ch_ids = p_ids[i_ch : i_ch + 45]
+                v_res = youtube.videos().list(part="snippet", id=",".join(ch_ids)).execute(num_retries=2)
+                for v_it in v_res.get("items", []):
+                    snippet_map_p[v_it["id"]] = v_it["snippet"]
+        except HttpError as list_he:
+            if "quotaExceeded" in str(list_he):
+                print("[INFO KUOTA] Kuota harian YouTube tercapai saat memeriksa daftar judul PAIBP, akan lanjut setelah reset 15.00 WIB.")
+                snippet_map_p = {}
+        except Exception as list_err:
+            print(f"[INFO LIST PAIBP] {str(list_err)[:90]}")
+
+        reverted_p_run = 0
+        skipped_p_manual = 0
+        for vid_id, info_ref in batch_p:
+            snip = snippet_map_p.get(vid_id)
+            if not snip:
+                continue
+            live_title = snip.get("title", "")
+            # Jika judul LIVE di YouTube sudah tidak mengandung "PAI Kelas <X>" / "PAIBP Kelas <X>" -> sudah diubah manual, lewati!
+            if not _re_pai_kelas.search(live_title):
+                reverted_paibp_ids.add(vid_id)
+                skipped_p_manual += 1
+                if info_ref is not None:
+                    info_ref["youtube_title"] = live_title
+                for cv in existing_yt_videos:
+                    if cv.get("video_id") == vid_id:
+                        cv["title"] = live_title
+                continue
+
+            new_paibp_title = _re_pai_kelas.sub(r"PAIBP \1", live_title)
+
+            try:
+                youtube, drive = get_google_services()
+                snip["title"] = new_paibp_title[:100]
+                youtube.videos().update(part="snippet", body={"id": vid_id, "snippet": snip}).execute(num_retries=2)
+                reverted_paibp_ids.add(vid_id)
+                reverted_p_run += 1
+                if info_ref is not None:
+                    info_ref["youtube_title"] = new_paibp_title[:100]
+                for cv in existing_yt_videos:
+                    if cv.get("video_id") == vid_id:
+                        cv["title"] = new_paibp_title[:100]
+                print(f"  [REVERT PAIBP #{reverted_p_run:02d}] {vid_id}: '{live_title}' -> '{new_paibp_title[:100]}'")
+            except HttpError as he:
+                if "quotaExceeded" in str(he):
+                    print("[INFO KUOTA] Kuota harian YouTube tercapai saat mengembalikan judul PAIBP, sisa akan otomatis lanjut setelah reset 15.00 WIB.")
+                    break
+                print(f"  [LEWATI REVERT PAIBP] {vid_id}: {str(he)[:80]}")
+            except Exception as e:
+                print(f"  [LEWATI REVERT PAIBP] {vid_id}: {str(e)[:80]}")
+
+        if reverted_p_run > 0 or skipped_p_manual > 0:
+            history_data["reverted_paibp_video_ids"] = list(reverted_paibp_ids)
+            history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
+            print(f"[REVERT PAIBP SELESAI SESI] Dikembalikan ke PAIBP: {reverted_p_run} | Dilewati (sudah diubah manual pengguna): {skipped_p_manual}")
+
     # 6. Perbarui bertahap seluruh video di channel Islamic K1 yang belum memiliki deskripsi lengkap / link Buku Mengaji Jilid 1-3
     try:
         youtube, drive = get_google_services()
