@@ -308,12 +308,16 @@ def analyze_video_with_gemini(
     trimmed_duration: float,
     original_filename: str,
     gemini_api_key: str,
+    shorts_general_mode: bool = False,
 ) -> Dict[str, Any]:
     """
     1. Transkripsi audio presisi tinggi dengan Faster-Whisper untuk subtitle Mala's Handwriting.
     2. Analisis teks transkrip dengan Gemini (menggunakan model-model yang aktif & cepat:
        gemini-3.6-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-flash-lite-latest)
-       untuk menghasilkan Judul, Deskripsi 3 Paragraf Islami, Timeline, Hashtag, Playlist, & Terjemahan 10 Bahasa.
+       untuk menghasilkan Judul, Deskripsi, Timeline, Hashtag, Playlist, & Terjemahan 10 Bahasa.
+       Jika `shorts_general_mode=True` (khusus folder `07_Antrian_Shorts_3_Menit`):
+       - Deskripsi disesuaikan dengan topik umum/hiburan (mainan, karakter pahlawan, review, dll.)
+       - TANPA Wordwall dan TANPA blok promosi Buku Mengaji Jilid 1-3.
     """
     temp_audio = video_path + ".temp_audio.mp3"
     extract_compressed_audio(video_path, temp_audio, trimmed_duration)
@@ -342,7 +346,61 @@ def analyze_video_with_gemini(
              "(6 hingga 9 titik waktu/chapter utama)."
     )
 
-    prompt = f"""
+    if shorts_general_mode:
+        clean_orig_title = os.path.splitext(original_filename)[0].strip()
+        clean_orig_title = re.sub(r"\s*\(\d+\)\s*$", "", clean_orig_title).strip()
+        prompt = f"""
+Anda adalah pakar strategi konten YouTube Shorts kreatif untuk channel **Islamic K1** (https://www.youtube.com/@islamick1832).
+Video Shorts ini membahas topik santai/hiburan/koleksi seperti **mainan, karakter pahlawan, action figure, cerita karakter, atau topik populer** sesuai isi video.
+Judul asli video (WAJIB dipertahankan apa adanya): "{clean_orig_title}"
+Durasi video: {trimmed_duration:.1f} detik.
+
+Berikut adalah transkrip ber-timestamp dari isi video tersebut:
+{transcript_summary_text}
+
+TUGAS ANDA (Kembalikan HANYA dalam format JSON valid sesuai skema):
+1. `title`: Kembalikan PERSIS judul asli "{clean_orig_title}" tanpa mengubahnya.
+2. `thumbnail_hook`: Teks singkat 3-5 kata yang seru sesuai topik video.
+3. `thumbnail_badge`: Kategori singkat 2-3 kata (contoh: "SHORTS • MAINAN & PAHLAWAN").
+4. `description_paragraphs`: Buat 2 hingga 3 paragraf deskripsi berbahasa Indonesia yang santai, seru, ramah keluarga, dan 100% relevan dengan topik video (mainan, karakter pahlawan, aksi, fakta menarik, dsb.):
+   - JANGAN masukkan link atau ajakan Kuis Wordwall.
+   - JANGAN masukkan promosi Buku Mengaji / pelajaran sekolah / donasi.
+   - JANGAN menjanjikan hadiah atau apresiasi khusus apa pun.
+   - Paragraf terakhir ajak penonton dengan ramah untuk Like, Subscribe, dan menuliskan karakter/mainan favorit atau request video berikutnya di kolom komentar.
+5. `chapters`: Buat 2 hingga 4 titik waktu singkat (dimulai dari `time_seconds`: 0) jika durasi > 45 detik, atau cukup 1 chapter di `time_seconds`: 0.
+6. `hashtags`: Buat 5 hingga 7 hashtag yang paling relevan dengan topik video (WAJIB sertakan `"#Shorts"` dan `"#IslamicK1"`, ditambah hashtag sesuai topik seperti `#Mainan`, `#KarakterPahlawan`, `#ActionFigure`, `#ReviewMainan`, dll.).
+7. `tags`: Buat 10 hingga 14 kata kunci pencarian YouTube yang relevan dengan topik mainan/karakter pahlawan di video ini (total di bawah 400 karakter).
+8. `playlist_name`: Nama playlist yang cocok dengan topik video (contoh: `"Shorts Mainan & Karakter Pahlawan"`).
+9. `recommended_publish_slot`: `"SIANG"`.
+10. `localizations`: Terjemahkan `title` dan ringkasan deskripsi yang seru & sesuai topik video (TANPA Wordwall & TANPA Buku Mengaji) ke 9 bahasa internasional berikut:
+   - `"en"`, `"ar"`, `"ms"`, `"tr"`, `"ur"`, `"fr"`, `"de"`, `"es"`, `"ru"`
+
+Kembalikan output dalam JSON murni dengan struktur persis:
+{{
+  "title": "{clean_orig_title}",
+  "thumbnail_hook": "...",
+  "thumbnail_badge": "...",
+  "description_paragraphs": ["Paragraf 1...", "Paragraf 2...", "Paragraf 3..."],
+  "chapters": [{{"time_seconds": 0, "title": "..."}}],
+  "hashtags": ["#Shorts", "#IslamicK1", "..."],
+  "tags": ["shorts", "..."],
+  "playlist_name": "Shorts Mainan & Karakter Pahlawan",
+  "recommended_publish_slot": "SIANG",
+  "localizations": {{
+    "en": {{"title": "...", "description": "..."}},
+    "ar": {{"title": "...", "description": "..."}},
+    "ms": {{"title": "...", "description": "..."}},
+    "tr": {{"title": "...", "description": "..."}},
+    "ur": {{"title": "...", "description": "..."}},
+    "fr": {{"title": "...", "description": "..."}},
+    "de": {{"title": "...", "description": "..."}},
+    "es": {{"title": "...", "description": "..."}},
+    "ru": {{"title": "...", "description": "..."}}
+  }}
+}}
+"""
+    else:
+        prompt = f"""
 Anda adalah pakar strategi konten dakwah & pendidikan Islam YouTube profesional untuk channel **Islamic K1** (https://www.youtube.com/@islamick1832) dengan target audiens **Keluarga Muslim & Pelajar Muslim**.
 Nama file asli dari NotebookLM: "{original_filename}"
 Durasi bersih video (setelah dipotong 4 detik terakhir): {trimmed_duration:.1f} detik ({trimmed_duration/60:.1f} menit).
@@ -477,47 +535,93 @@ Kembalikan output dalam JSON murni dengan struktur persis:
 
     if not data:
         print("[AI] Menggunakan generator metadata cadangan karena semua model sedang penuh...")
-        data = build_fallback_metadata(original_filename, trimmed_duration, transcript_segments)
+        if shorts_general_mode:
+            clean_orig_title = os.path.splitext(original_filename)[0].strip()
+            clean_orig_title = re.sub(r"\s*\(\d+\)\s*$", "", clean_orig_title).strip()
+            data = {
+                "title": clean_orig_title[:100],
+                "thumbnail_hook": clean_orig_title[:45].upper(),
+                "thumbnail_badge": "SHORTS • MAINAN & PAHLAWAN",
+                "description_paragraphs": [
+                    f"Yuk simak keseruan {clean_orig_title} di video Shorts kali ini! Kita bahas berbagai hal menarik seputar mainan, karakter pahlawan, dan cerita seru lainnya.",
+                    "Jangan lupa klik Like, Subscribe, dan tulis di kolom komentar karakter atau mainan apa lagi yang ingin kamu lihat di video berikutnya!",
+                ],
+                "chapters": [{"time_seconds": 0, "title": clean_orig_title[:50]}],
+                "hashtags": ["#Shorts", "#IslamicK1", "#Mainan", "#KarakterPahlawan"],
+                "tags": ["Shorts", "YouTubeShorts", "Mainan", "Karakter Pahlawan", "IslamicK1"],
+                "playlist_name": "Shorts Mainan & Karakter Pahlawan",
+                "recommended_publish_slot": "SIANG",
+                "localizations": {},
+            }
+        else:
+            data = build_fallback_metadata(original_filename, trimmed_duration, transcript_segments)
 
     data["transcript_segments"] = transcript_segments
 
-    paragraphs = data.get("description_paragraphs", [])
-    if len(paragraphs) < 3:
-        paragraphs = [
-            "Assalamu'alaikum Warahmatullahi Wabarakatuh.\nSelamat datang kembali di channel Islamic K1, ruang belajar dan inspirasi penuh berkah untuk keluarga Muslim.",
-            "Pada video kali ini, kita bersama-sama menyimak pembahasan penting yang insyaAllah sangat bermanfaat untuk menambah ilmu, keimanan, dan ketakwaan keluarga kita.",
-            "Semoga ilmu yang disampaikan membawa keberkahan dunia dan akhirat. Jangan lupa klik Subscribe dan bagikan kebaikan ini kepada keluarga tercinta. Wassalamu'alaikum Warahmatullahi Wabarakatuh.",
-        ]
+    if shorts_general_mode:
+        clean_orig_title = os.path.splitext(original_filename)[0].strip()
+        clean_orig_title = re.sub(r"\s*\(\d+\)\s*$", "", clean_orig_title).strip()
+        data["title"] = clean_orig_title[:100]
 
-    if "assalamu" not in paragraphs[0].lower():
-        paragraphs[0] = "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\n" + paragraphs[0]
-    if "wassalamu" not in paragraphs[-1].lower() and "assalamu" not in paragraphs[-1].lower():
-        paragraphs[-1] = paragraphs[-1] + "\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh."
+        paragraphs = data.get("description_paragraphs", [])
+        if not paragraphs or len(paragraphs) < 2:
+            paragraphs = [
+                f"Yuk simak keseruan {clean_orig_title} di video Shorts kali ini! Kita bahas hal-hal menarik seputar karakter, mainan, dan cerita seru yang bikin penasaran.",
+                "Jangan lupa klik Like, Subscribe, dan bagikan ke teman-temanmu kalau suka konten seperti ini!",
+            ]
 
-    timeline_str = validate_youtube_timeline(data.get("chapters", []), trimmed_duration)
-    hashtags = data.get("hashtags", ["#IslamicK1", "#KeluargaMuslim", "#KajianIslam"])[:8]
-    hashtags_str = " ".join(hashtags)
+        hashtags = data.get("hashtags", ["#Shorts", "#IslamicK1", "#Mainan", "#KarakterPahlawan"])[:7]
+        if not any(h.lower() == "#shorts" for h in hashtags):
+            hashtags.insert(0, "#Shorts")
+        if not any(h.lower() == "#islamick1" for h in hashtags):
+            hashtags.append("#IslamicK1")
+        hashtags_str = " ".join(hashtags[:8])
 
-    opening_and_body = "\n\n".join(paragraphs[:-1])
-    closing_paragraph = paragraphs[-1]
+        call_to_comment_top = (
+            f"💬 Menurutmu bagaimana tentang {clean_orig_title[:65]}? "
+            f"Tulis pendapatmu atau request karakter/mainan favoritmu di kolom komentar! 👇"
+        )
+        body_desc = "\n\n".join(paragraphs)
+        full_description = f"{call_to_comment_top}\n\n{body_desc}\n\n{hashtags_str}"
+        timeline_str = ""
+    else:
+        paragraphs = data.get("description_paragraphs", [])
+        if len(paragraphs) < 3:
+            paragraphs = [
+                "Assalamu'alaikum Warahmatullahi Wabarakatuh.\nSelamat datang kembali di channel Islamic K1, ruang belajar dan inspirasi penuh berkah untuk keluarga Muslim.",
+                "Pada video kali ini, kita bersama-sama menyimak pembahasan penting yang insyaAllah sangat bermanfaat untuk menambah ilmu, keimanan, dan ketakwaan keluarga kita.",
+                "Semoga ilmu yang disampaikan membawa keberkahan dunia dan akhirat. Jangan lupa klik Subscribe dan bagikan kebaikan ini kepada keluarga tercinta. Wassalamu'alaikum Warahmatullahi Wabarakatuh.",
+            ]
 
-    promo_block = get_islamic_k1_promo_and_donation_block(topic_title=data.get("title") or original_filename)
-    clean_topic_q = re.sub(r"\s*#shorts\b.*$", "", str(data.get("title") or original_filename), flags=re.IGNORECASE).strip()
-    call_to_comment_top = (
-        f"💬 PERTANYAAN & TANTANGAN HARI INI: Apa hikmah terbesar yang kamu dapatkan dari pembahasan {clean_topic_q[:65]} ini? "
-        f"Yuk tulis jawabanmu & skor Kuis Wordwall-mu di kolom komentar! 👇"
-    )
+        if "assalamu" not in paragraphs[0].lower():
+            paragraphs[0] = "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\n" + paragraphs[0]
+        if "wassalamu" not in paragraphs[-1].lower() and "assalamu" not in paragraphs[-1].lower():
+            paragraphs[-1] = paragraphs[-1] + "\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh."
 
-    full_description = (
-        f"{call_to_comment_top}\n\n"
-        f"{opening_and_body}\n\n"
-        f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-        f"📌 TIMELINE / CHAPTER PEMBAHASAN:\n"
-        f"{timeline_str}\n"
-        f"{promo_block}\n\n"
-        f"{closing_paragraph}\n\n"
-        f"{hashtags_str}"
-    )
+        timeline_str = validate_youtube_timeline(data.get("chapters", []), trimmed_duration)
+        hashtags = data.get("hashtags", ["#IslamicK1", "#KeluargaMuslim", "#KajianIslam"])[:8]
+        hashtags_str = " ".join(hashtags)
+
+        opening_and_body = "\n\n".join(paragraphs[:-1])
+        closing_paragraph = paragraphs[-1]
+
+        promo_block = get_islamic_k1_promo_and_donation_block(topic_title=data.get("title") or original_filename)
+        clean_topic_q = re.sub(r"\s*#shorts\b.*$", "", str(data.get("title") or original_filename), flags=re.IGNORECASE).strip()
+        call_to_comment_top = (
+            f"💬 PERTANYAAN & TANTANGAN HARI INI: Apa hikmah terbesar yang kamu dapatkan dari pembahasan {clean_topic_q[:65]} ini? "
+            f"Yuk tulis jawabanmu & skor Kuis Wordwall-mu di kolom komentar! 👇"
+        )
+
+        full_description = (
+            f"{call_to_comment_top}\n\n"
+            f"{opening_and_body}\n\n"
+            f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+            f"📌 TIMELINE / CHAPTER PEMBAHASAN:\n"
+            f"{timeline_str}\n"
+            f"{promo_block}\n\n"
+            f"{closing_paragraph}\n\n"
+            f"{hashtags_str}"
+        )
 
     data["full_description"] = full_description
     data["timeline_text"] = timeline_str
