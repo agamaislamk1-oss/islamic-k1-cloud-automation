@@ -114,7 +114,16 @@
     "6_3": "https://wordwall.net/resource/125180636",
     "6_4": "https://wordwall.net/resource/125180837",
     "6_5": "https://wordwall.net/resource/125181031",
-    "6_6": "https://wordwall.net/resource/125181169"
+    "6_6": "https://wordwall.net/resource/125181169",
+    "7_1": "https://wordwall.net/resource/125426164",
+    "7_2": "https://wordwall.net/resource/125426546",
+    "7_3": "https://wordwall.net/resource/125427229",
+    "7_4": "https://wordwall.net/resource/125427726",
+    "8_1": "https://wordwall.net/resource/125428909",
+    "8_2": "https://wordwall.net/resource/125429272",
+    "8_4": "https://wordwall.net/resource/125429562",
+    "8_5": "https://wordwall.net/resource/125430048",
+    "8_6": "https://wordwall.net/resource/125430323"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -889,7 +898,16 @@
     "fikihmikelas6bab3jualbeli": "https://wordwall.net/resource/125180636",
     "fikihmikelas6bab4pinjammeminjamariyah": "https://wordwall.net/resource/125180837",
     "fikihmikelas6bab5hukumgasab": "https://wordwall.net/resource/125181031",
-    "fikihmikelas6bab6barangtemuanluqathah": "https://wordwall.net/resource/125181169"
+    "fikihmikelas6bab6barangtemuanluqathah": "https://wordwall.net/resource/125181169",
+    "fikihmtskelas7bab1thaharahbersuci": "https://wordwall.net/resource/125426164",
+    "fikihmtskelas7bab2shalatfardu": "https://wordwall.net/resource/125426546",
+    "fikihmtskelas7bab3shalatberjemaah": "https://wordwall.net/resource/125427229",
+    "fikihmtskelas7bab4shalatjumat": "https://wordwall.net/resource/125427726",
+    "fikihmtskelas8bab1sujudsahwisyukurdantilawah": "https://wordwall.net/resource/125428909",
+    "fikihmtskelas8bab2zakat": "https://wordwall.net/resource/125429272",
+    "fikihmtskelas8bab4sedekahhibahdanhadiah": "https://wordwall.net/resource/125429562",
+    "fikihmtskelas8bab5ibadahhajidanumrah": "https://wordwall.net/resource/125430048",
+    "fikihmtskelas8bab6makanandanminumanhalalharam": "https://wordwall.net/resource/125430323"
   },
   "items": [
     {
@@ -3574,6 +3592,69 @@
       "folder_id": "9441632",
       "title": "Fikih MI Kelas 6 Bab 6 - Barang Temuan (Luqathah)",
       "url": "https://wordwall.net/resource/125181169"
+    },
+    {
+      "id": "125426164",
+      "folder": "Fikih Kelas 7 MTs",
+      "folder_id": "9441633",
+      "title": "Fikih MTs Kelas 7 Bab 1 - Thaharah (Bersuci)",
+      "url": "https://wordwall.net/resource/125426164"
+    },
+    {
+      "id": "125426546",
+      "folder": "Fikih Kelas 7 MTs",
+      "folder_id": "9441633",
+      "title": "Fikih MTs Kelas 7 Bab 2 - Shalat Fardu",
+      "url": "https://wordwall.net/resource/125426546"
+    },
+    {
+      "id": "125427229",
+      "folder": "Fikih Kelas 7 MTs",
+      "folder_id": "9441633",
+      "title": "Fikih MTs Kelas 7 Bab 3 - Shalat Berjemaah",
+      "url": "https://wordwall.net/resource/125427229"
+    },
+    {
+      "id": "125427726",
+      "folder": "Fikih Kelas 7 MTs",
+      "folder_id": "9441633",
+      "title": "Fikih MTs Kelas 7 Bab 4 - Shalat Jumat",
+      "url": "https://wordwall.net/resource/125427726"
+    },
+    {
+      "id": "125428909",
+      "folder": "Fikih Kelas 8 MTs",
+      "folder_id": "9441634",
+      "title": "Fikih MTs Kelas 8 Bab 1 - Sujud Sahwi, Syukur, dan Tilawah",
+      "url": "https://wordwall.net/resource/125428909"
+    },
+    {
+      "id": "125429272",
+      "folder": "Fikih Kelas 8 MTs",
+      "folder_id": "9441634",
+      "title": "Fikih MTs Kelas 8 Bab 2 - Zakat",
+      "url": "https://wordwall.net/resource/125429272"
+    },
+    {
+      "id": "125429562",
+      "folder": "Fikih Kelas 8 MTs",
+      "folder_id": "9441634",
+      "title": "Fikih MTs Kelas 8 Bab 4 - Sedekah, Hibah, dan Hadiah",
+      "url": "https://wordwall.net/resource/125429562"
+    },
+    {
+      "id": "125430048",
+      "folder": "Fikih Kelas 8 MTs",
+      "folder_id": "9441634",
+      "title": "Fikih MTs Kelas 8 Bab 5 - Ibadah Haji dan Umrah",
+      "url": "https://wordwall.net/resource/125430048"
+    },
+    {
+      "id": "125430323",
+      "folder": "Fikih Kelas 8 MTs",
+      "folder_id": "9441634",
+      "title": "Fikih MTs Kelas 8 Bab 6 - Makanan dan Minuman Halal Haram",
+      "url": "https://wordwall.net/resource/125430323"
     }
   ],
   "folder_ids": {
