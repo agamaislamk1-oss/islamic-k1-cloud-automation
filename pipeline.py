@@ -1260,7 +1260,7 @@ def process_google_form_explainer_queue(
                     }
                 )
                 history_data["cached_youtube_videos"] = existing_yt_videos
-                if not kitab_pub_iso:
+                if not kitab_pub_iso and publish_at_iso:
                     history_data["last_scheduled_iso"] = publish_at_iso
                 history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
                 sync_google_form_status_to_sheet(drive, root_id, form_queue_id, history_data)
@@ -1507,7 +1507,7 @@ def process_image_shorts_queue(
                 }
                 existing_yt_videos.append({"video_id": vid_id, "title": ai_data["title"], "description": full_description})
                 history_data["cached_youtube_videos"] = existing_yt_videos
-                if not kitab_pub_iso:
+                if not kitab_pub_iso and publish_at_iso:
                     history_data["last_scheduled_iso"] = publish_at_iso
                 history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
 
@@ -2127,7 +2127,7 @@ def process_image_and_audio_queue(
                 }
                 existing_yt_videos.append({"video_id": vid_id, "title": uniform_title, "description": full_description})
                 history_data["cached_youtube_videos"] = existing_yt_videos
-                if not kitab_pub_iso:
+                if not is_kitab_or_muawiyah and publish_at_iso:
                     history_data["last_scheduled_iso"] = publish_at_iso
                 history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
 
@@ -2430,19 +2430,19 @@ def run_queue_pipeline():
     history_data["cached_youtube_videos"] = existing_yt_videos
     history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
 
-    # 2A. PRIORITAS #0A: Proses antrian Gambar + Audio (.m4a) di `06_Antrian_Gambar_Dan_Audio`
-    img_aud_processed, history_file_id, ia_quota_hit = process_image_and_audio_queue(
+    # 2A. PRIORITAS #0A: Proses antrian Video Shorts di `07_Antrian_Shorts_3_Menit` lebih dulu (cepat & jadwal terpisah!)
+    s3m_processed, history_file_id, s3m_quota_hit = process_shorts_3min_queue(
         gemini_api_key=gemini_api_key,
         root_id=root_id,
         assets_id=assets_id,
-        img_audio_queue_id=image_audio_id,
+        shorts_3min_queue_id=shorts_3min_id,
         done_id=done_id,
         history_data=history_data,
         history_file_id=history_file_id,
         existing_yt_videos=existing_yt_videos,
     )
-    if ia_quota_hit:
-        print(f"[SELESAI SESI] Kuota harian YouTube tercapai. Total Gambar+Audio (.m4a) diproses: {img_aud_processed}")
+    if s3m_quota_hit:
+        print(f"[SELESAI SESI] Kuota harian YouTube tercapai. Total Shorts 3 Menit diproses: {s3m_processed}")
         return
 
     # 2B. PRIORITAS #0B: Proses antrian Gambar Shorts di `05_Antrian_Gambar_Shorts`
@@ -2460,26 +2460,11 @@ def run_queue_pipeline():
         print(f"[SELESAI SESI] Kuota harian YouTube tercapai. Total Gambar Shorts diproses: {img_processed}")
         return
 
-    # 2C. PRIORITAS #0C: Proses antrian Video Short 3 Menit di `07_Antrian_Shorts_3_Menit`
-    s3m_processed, history_file_id, s3m_quota_hit = process_shorts_3min_queue(
-        gemini_api_key=gemini_api_key,
-        root_id=root_id,
-        assets_id=assets_id,
-        shorts_3min_queue_id=shorts_3min_id,
-        done_id=done_id,
-        history_data=history_data,
-        history_file_id=history_file_id,
-        existing_yt_videos=existing_yt_videos,
-    )
-    if s3m_quota_hit:
-        print(f"[SELESAI SESI] Kuota harian YouTube tercapai. Total Shorts 3 Menit diproses: {s3m_processed}")
-        return
-
     # 3. NONAKTIFKAN PEMBUATAN VIDEO DARI GOOGLE FORM (Sesuai Instruksi Tegas Pengguna: Hentikan pembuatan/upload video dari Google Form)
     form_processed = 0
     print("[GOOGLE FORM] Pembuatan & upload video dari Google Form telah DIHENTIKAN PERMANEN sesuai instruksi pengguna.")
 
-    processed_count = img_aud_processed + img_processed + s3m_processed + form_processed
+    processed_count = img_processed + s3m_processed + form_processed
 
     # 4. PRIORITAS UTAMA #2: Proses antrian video baru di 01_Antrian_NotebookLM satu per satu
     while True:
@@ -2700,7 +2685,7 @@ def run_queue_pipeline():
                     }
                 )
                 history_data["cached_youtube_videos"] = existing_yt_videos
-                if not kitab_pub_iso:
+                if not is_kitab_or_muawiyah and publish_at_iso:
                     history_data["last_scheduled_iso"] = publish_at_iso
                 history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
                 sync_google_form_status_to_sheet(drive, root_id, form_queue_id, history_data)
@@ -2729,6 +2714,23 @@ def run_queue_pipeline():
         except Exception as file_err:
             print(f"[PERINGATAN] Gagal memproses file '{target_file['name']}': {file_err}")
             break
+
+    # 4B. PRIORITAS #3: Proses antrian Gambar + Audio (.m4a) di `06_Antrian_Gambar_Dan_Audio`
+    #     (dijalankan setelah Shorts 07 & NotebookLM 01 agar video cepat tidak tertahan antrian audio 30 menit!)
+    img_aud_processed, history_file_id, ia_quota_hit = process_image_and_audio_queue(
+        gemini_api_key=gemini_api_key,
+        root_id=root_id,
+        assets_id=assets_id,
+        img_audio_queue_id=image_audio_id,
+        done_id=done_id,
+        history_data=history_data,
+        history_file_id=history_file_id,
+        existing_yt_videos=existing_yt_videos,
+    )
+    processed_count += img_aud_processed
+    if ia_quota_hit:
+        print(f"[SELESAI SESI] Kuota harian YouTube tercapai. Total Gambar+Audio (.m4a) diproses: {img_aud_processed}")
+        return
 
     # 5A. Sesuai Instruksi Pengguna (30 Nov 2026):
     #     - Penentuan jadwal tayang otomatis untuk Seri Kitab & Seri Muawiyah DINONAKTIFKAN / DIHAPUS (biarkan pengguna mengatur manual).
