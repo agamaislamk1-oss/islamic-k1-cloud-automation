@@ -87,15 +87,6 @@ def get_matching_wordwall_quiz_url(topic_or_title: str) -> str:
                         best_url = it.get("url")
             if best_url:
                 return best_url
-
-            # 5. Jika belum ada kuis spesifiknya dan modul pembuat otomatis Wordwall aktif, buat otomatis!
-            try:
-                from wordwall_auto_creator import create_wordwall_gameshow_quiz_headless
-                auto_url = create_wordwall_gameshow_quiz_headless(raw)
-                if auto_url:
-                    return auto_url
-            except Exception:
-                pass
         except Exception:
             pass
     return WORDWALL_TEACHER_PROFILE_URL
