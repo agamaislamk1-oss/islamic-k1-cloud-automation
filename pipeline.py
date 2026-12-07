@@ -3019,6 +3019,78 @@ def run_queue_pipeline():
             history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
             print(f"[REVERT PAIBP SELESAI SESI] Dikembalikan ke PAIBP: {reverted_p_run} | Dilewati (sudah diubah manual pengguna): {skipped_p_manual}")
 
+    # 5D. Sesuai Instruksi Pengguna (7 Desember 2026):
+    #     Perbarui 14 video Shorts yang sempat memakai judul nama file mentah menjadi judul menarik buatan AI (+ #Shorts)
+    #     otomatis begitu kuota harian YouTube tersedia (setelah reset 15.00 WIB)!
+    shorts_title_targets = {
+        "c-OhhgHvM3s": "Rahasia Partikel Pym Ant-Man: Kok Bisa Mengecil Sekecil Semut?! #Shorts",
+        "_P1BVERkMXk": "Kisah T'Challa (Black Panther): Raja Wakanda yang Bijak & Tangguh! #Shorts",
+        "NPiKw6EKkco": "Infinity Gauntlet vs Nano Gauntlet: Mana Sarung Tangan Terkuat Marvel? #Shorts",
+        "Taa_TbrcjFk": "Dari Dokter Arogan Jadi Penyihir Terkuat! Kisah Doctor Strange #Shorts",
+        "cF1aBH_37S4": "Vibranium vs Adamantium vs Uru: Logam Mana Paling Kuat di Marvel? #Shorts",
+        "ZYLd6GndmyU": "Wanda Maximoff (Scarlet Witch): Pahlawan Terkuat Bermasa Lalu Pilu! #Shorts",
+        "go_QZerkr0o": "Kisah Peter Parker (Spider-Man): Pengorbanan Terbesar Remaja Mulia! #Shorts",
+        "qlP6aEplFkQ": "Jenius! Begini Cara Kerja Web Shooter Spider-Man Tembakkan Jaring Kuat #Shorts",
+        "7P-k6_fgfw8": "Teknologi Gila! Cara Kerja Armor Nanotech Iron Man Mark 50 #Shorts",
+        "8Y-3cI5UBTA": "Tanpa Kekuatan Super! Kenapa Hawkeye Jadi Kunci Penting Avengers? #Shorts",
+        "NHHDgM6e_Q8": "Kisah Black Widow: Dari Mata-Mata Red Room ke Keluarga Sejati #Shorts",
+        "gy3Jtp0yA0M": "Evolusi Perisai Captain America: Dari PD II ke Vibranium Wakanda! #Shorts",
+        "rt1NZZJBeJA": "Kapal Induk Bisa Terbang?! Begini Cara Kerja Helicarrier S.H.I.E.L.D. #Shorts",
+        "Wg1XSOnT1Ps": "Kisah Bruce Banner (Hulk): Perjuangan Jenius Mengendalikan Monster! #Shorts",
+    }
+    done_s_titles = set(history_data.get("upgraded_shorts_title_ids", []))
+    pending_s_titles = [(vid, ttl) for vid, ttl in shorts_title_targets.items() if vid not in done_s_titles]
+    if pending_s_titles:
+        print(f"[UPDATE JUDUL SHORTS 07] Memperbarui {len(pending_s_titles)} judul Shorts ke judul menarik AI...")
+        try:
+            youtube, drive = get_google_services()
+            v_res_s = youtube.videos().list(
+                part="snippet,localizations",
+                id=",".join(vid for vid, _ in pending_s_titles),
+            ).execute(num_retries=2)
+            s_by_id = {it["id"]: it for it in v_res_s.get("items", [])}
+            updated_s_run = 0
+            for vid_s, new_t_s in pending_s_titles:
+                v_obj_s = s_by_id.get(vid_s)
+                if not v_obj_s:
+                    continue
+                snip_s = v_obj_s["snippet"]
+                old_t_s = snip_s.get("title", "")
+                locs_s = v_obj_s.get("localizations") or {}
+                snip_s["title"] = new_t_s[:100]
+                if "id" in locs_s:
+                    locs_s["id"]["title"] = new_t_s[:100]
+                body_s = {"id": vid_s, "snippet": snip_s}
+                part_s = "snippet"
+                if locs_s:
+                    body_s["localizations"] = locs_s
+                    part_s = "snippet,localizations"
+                try:
+                    youtube.videos().update(part=part_s, body=body_s).execute(num_retries=2)
+                    done_s_titles.add(vid_s)
+                    updated_s_run += 1
+                    for rec in uploaded_map.values():
+                        if isinstance(rec, dict) and rec.get("youtube_video_id") == vid_s:
+                            rec["youtube_title"] = new_t_s[:100]
+                    for cv in existing_yt_videos:
+                        if cv.get("video_id") == vid_s:
+                            cv["title"] = new_t_s[:100]
+                    print(f"  [UPDATE SHORTS #{updated_s_run:02d}] {vid_s}: '{old_t_s}' -> '{new_t_s}'")
+                except HttpError as he_s:
+                    if "quotaExceeded" in str(he_s):
+                        print("[INFO KUOTA] Kuota harian YouTube tercapai saat update judul Shorts, akan lanjut otomatis setelah reset 15.00 WIB.")
+                        break
+                    print(f"  [LEWATI SHORTS] {vid_s}: {str(he_s)[:80]}")
+            if updated_s_run > 0:
+                history_data["upgraded_shorts_title_ids"] = list(done_s_titles)
+                history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
+                print(f"[UPDATE JUDUL SHORTS SELESAI] {updated_s_run} judul Shorts berhasil diperbarui!")
+        except HttpError as list_he_s:
+            if "quotaExceeded" in str(list_he_s):
+                print("[INFO KUOTA] Kuota harian YouTube tercapai, update judul Shorts lanjut setelah reset 15.00 WIB.")
+        except Exception as err_s:
+            print(f"[INFO UPDATE SHORTS] {str(err_s)[:90]}")
+
     # 6. Perbarui bertahap seluruh video di channel Islamic K1 yang belum memiliki deskripsi lengkap / link Buku Mengaji Jilid 1-3
     try:
         youtube, drive = get_google_services()
