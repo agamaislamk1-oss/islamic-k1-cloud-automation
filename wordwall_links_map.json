@@ -129,7 +129,13 @@
     "9_3": "https://wordwall.net/resource/125566381",
     "9_4": "https://wordwall.net/resource/125566424",
     "9_5": "https://wordwall.net/resource/125566490",
-    "9_6": "https://wordwall.net/resource/125566512"
+    "9_6": "https://wordwall.net/resource/125566512",
+    "10_1": "https://wordwall.net/resource/125566730",
+    "10_2": "https://wordwall.net/resource/125566762",
+    "10_3": "https://wordwall.net/resource/125566808",
+    "10_4": "https://wordwall.net/resource/125566850",
+    "10_5": "https://wordwall.net/resource/125566927",
+    "10_6": "https://wordwall.net/resource/125566971"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -919,7 +925,13 @@
     "fikihmtskelas9bab3ariyahdanwadiah": "https://wordwall.net/resource/125566381",
     "fikihmtskelas9bab4utangpiutanggadaidanhiwalah": "https://wordwall.net/resource/125566424",
     "fikihmtskelas9bab5ijarahsewadanupah": "https://wordwall.net/resource/125566490",
-    "fikihmtskelas9bab6pemulasaraanjenazahdanwaris": "https://wordwall.net/resource/125566512"
+    "fikihmtskelas9bab6pemulasaraanjenazahdanwaris": "https://wordwall.net/resource/125566512",
+    "fikihmakelas10bab1taharah": "https://wordwall.net/resource/125566730",
+    "fikihmakelas10bab2shalatjamakqashardansaatsakit": "https://wordwall.net/resource/125566762",
+    "fikihmakelas10bab3puasadankepekaansosial": "https://wordwall.net/resource/125566808",
+    "fikihmakelas10bab4zakatprofesidanwakaf": "https://wordwall.net/resource/125566850",
+    "fikihmakelas10bab5hajidanumrah": "https://wordwall.net/resource/125566927",
+    "fikihmakelas10bab6pemulasaraanjenazah": "https://wordwall.net/resource/125566971"
   },
   "items": [
     {
@@ -3709,6 +3721,48 @@
       "folder_id": "9441635",
       "title": "Fikih MTs Kelas 9 Bab 6 - Pemulasaraan Jenazah dan Waris",
       "url": "https://wordwall.net/resource/125566512"
+    },
+    {
+      "id": "125566730",
+      "folder": "Fikih Kelas 10 MA",
+      "folder_id": "9441636",
+      "title": "Fikih MA Kelas 10 Bab 1 - Taharah",
+      "url": "https://wordwall.net/resource/125566730"
+    },
+    {
+      "id": "125566762",
+      "folder": "Fikih Kelas 10 MA",
+      "folder_id": "9441636",
+      "title": "Fikih MA Kelas 10 Bab 2 - Shalat Jamak, Qashar, dan Saat Sakit",
+      "url": "https://wordwall.net/resource/125566762"
+    },
+    {
+      "id": "125566808",
+      "folder": "Fikih Kelas 10 MA",
+      "folder_id": "9441636",
+      "title": "Fikih MA Kelas 10 Bab 3 - Puasa dan Kepekaan Sosial",
+      "url": "https://wordwall.net/resource/125566808"
+    },
+    {
+      "id": "125566850",
+      "folder": "Fikih Kelas 10 MA",
+      "folder_id": "9441636",
+      "title": "Fikih MA Kelas 10 Bab 4 - Zakat Profesi dan Wakaf",
+      "url": "https://wordwall.net/resource/125566850"
+    },
+    {
+      "id": "125566927",
+      "folder": "Fikih Kelas 10 MA",
+      "folder_id": "9441636",
+      "title": "Fikih MA Kelas 10 Bab 5 - Haji dan Umrah",
+      "url": "https://wordwall.net/resource/125566927"
+    },
+    {
+      "id": "125566971",
+      "folder": "Fikih Kelas 10 MA",
+      "folder_id": "9441636",
+      "title": "Fikih MA Kelas 10 Bab 6 - Pemulasaraan Jenazah",
+      "url": "https://wordwall.net/resource/125566971"
     }
   ],
   "folder_ids": {
