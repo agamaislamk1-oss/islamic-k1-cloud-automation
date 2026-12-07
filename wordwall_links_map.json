@@ -135,7 +135,13 @@
     "10_3": "https://wordwall.net/resource/125566808",
     "10_4": "https://wordwall.net/resource/125566850",
     "10_5": "https://wordwall.net/resource/125566927",
-    "10_6": "https://wordwall.net/resource/125566971"
+    "10_6": "https://wordwall.net/resource/125566971",
+    "10_7": "https://wordwall.net/resource/125567236",
+    "10_8": "https://wordwall.net/resource/125567284",
+    "10_9": "https://wordwall.net/resource/125567330",
+    "10_10": "https://wordwall.net/resource/125567367",
+    "10_11": "https://wordwall.net/resource/125567668",
+    "10_12": "https://wordwall.net/resource/125567703"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -931,7 +937,13 @@
     "fikihmakelas10bab3puasadankepekaansosial": "https://wordwall.net/resource/125566808",
     "fikihmakelas10bab4zakatprofesidanwakaf": "https://wordwall.net/resource/125566850",
     "fikihmakelas10bab5hajidanumrah": "https://wordwall.net/resource/125566927",
-    "fikihmakelas10bab6pemulasaraanjenazah": "https://wordwall.net/resource/125566971"
+    "fikihmakelas10bab6pemulasaraanjenazah": "https://wordwall.net/resource/125566971",
+    "fikihmakelas10bab7makananhalaldanpenyembelihan": "https://wordwall.net/resource/125567236",
+    "fikihmakelas10bab8kepemilikandanakad": "https://wordwall.net/resource/125567284",
+    "fikihmakelas10bab9kerjasamadanpermodalanmuamalah": "https://wordwall.net/resource/125567330",
+    "fikihmakelas10bab10akadmuamalahwakalahrahnu": "https://wordwall.net/resource/125567367",
+    "fikihmakelas10bab11perbankandanasuransisyariah": "https://wordwall.net/resource/125567668",
+    "fikihmakelas10bab12hukumtransaksionlinedalamislam": "https://wordwall.net/resource/125567703"
   },
   "items": [
     {
@@ -3763,6 +3775,48 @@
       "folder_id": "9441636",
       "title": "Fikih MA Kelas 10 Bab 6 - Pemulasaraan Jenazah",
       "url": "https://wordwall.net/resource/125566971"
+    },
+    {
+      "id": "125567236",
+      "folder": "Fikih Kelas 10 MA",
+      "folder_id": "9441636",
+      "title": "Fikih MA Kelas 10 Bab 7 - Makanan Halal dan Penyembelihan",
+      "url": "https://wordwall.net/resource/125567236"
+    },
+    {
+      "id": "125567284",
+      "folder": "Fikih Kelas 10 MA",
+      "folder_id": "9441636",
+      "title": "Fikih MA Kelas 10 Bab 8 - Kepemilikan dan Akad",
+      "url": "https://wordwall.net/resource/125567284"
+    },
+    {
+      "id": "125567330",
+      "folder": "Fikih Kelas 10 MA",
+      "folder_id": "9441636",
+      "title": "Fikih MA Kelas 10 Bab 9 - Kerja Sama dan Permodalan Muamalah",
+      "url": "https://wordwall.net/resource/125567330"
+    },
+    {
+      "id": "125567367",
+      "folder": "Fikih Kelas 10 MA",
+      "folder_id": "9441636",
+      "title": "Fikih MA Kelas 10 Bab 10 - Akad Muamalah (Wakalah - Rahnu)",
+      "url": "https://wordwall.net/resource/125567367"
+    },
+    {
+      "id": "125567668",
+      "folder": "Fikih Kelas 10 MA",
+      "folder_id": "9441636",
+      "title": "Fikih MA Kelas 10 Bab 11 - Perbankan dan Asuransi Syariah",
+      "url": "https://wordwall.net/resource/125567668"
+    },
+    {
+      "id": "125567703",
+      "folder": "Fikih Kelas 10 MA",
+      "folder_id": "9441636",
+      "title": "Fikih MA Kelas 10 Bab 12 - Hukum Transaksi Online dalam Islam",
+      "url": "https://wordwall.net/resource/125567703"
     }
   ],
   "folder_ids": {
