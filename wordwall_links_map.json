@@ -123,7 +123,13 @@
     "8_2": "https://wordwall.net/resource/125429272",
     "8_4": "https://wordwall.net/resource/125429562",
     "8_5": "https://wordwall.net/resource/125430048",
-    "8_6": "https://wordwall.net/resource/125430323"
+    "8_6": "https://wordwall.net/resource/125430323",
+    "9_1": "https://wordwall.net/resource/125566280",
+    "9_2": "https://wordwall.net/resource/125566323",
+    "9_3": "https://wordwall.net/resource/125566381",
+    "9_4": "https://wordwall.net/resource/125566424",
+    "9_5": "https://wordwall.net/resource/125566490",
+    "9_6": "https://wordwall.net/resource/125566512"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -907,7 +913,13 @@
     "fikihmtskelas8bab2zakat": "https://wordwall.net/resource/125429272",
     "fikihmtskelas8bab4sedekahhibahdanhadiah": "https://wordwall.net/resource/125429562",
     "fikihmtskelas8bab5ibadahhajidanumrah": "https://wordwall.net/resource/125430048",
-    "fikihmtskelas8bab6makanandanminumanhalalharam": "https://wordwall.net/resource/125430323"
+    "fikihmtskelas8bab6makanandanminumanhalalharam": "https://wordwall.net/resource/125430323",
+    "fikihmtskelas9bab1kurbandanakikah": "https://wordwall.net/resource/125566280",
+    "fikihmtskelas9bab2jualbelikhiyarqiraddanriba": "https://wordwall.net/resource/125566323",
+    "fikihmtskelas9bab3ariyahdanwadiah": "https://wordwall.net/resource/125566381",
+    "fikihmtskelas9bab4utangpiutanggadaidanhiwalah": "https://wordwall.net/resource/125566424",
+    "fikihmtskelas9bab5ijarahsewadanupah": "https://wordwall.net/resource/125566490",
+    "fikihmtskelas9bab6pemulasaraanjenazahdanwaris": "https://wordwall.net/resource/125566512"
   },
   "items": [
     {
@@ -3655,6 +3667,48 @@
       "folder_id": "9441634",
       "title": "Fikih MTs Kelas 8 Bab 6 - Makanan dan Minuman Halal Haram",
       "url": "https://wordwall.net/resource/125430323"
+    },
+    {
+      "id": "125566280",
+      "folder": "Fikih Kelas 9 MTs",
+      "folder_id": "9441635",
+      "title": "Fikih MTs Kelas 9 Bab 1 - Kurban dan Akikah",
+      "url": "https://wordwall.net/resource/125566280"
+    },
+    {
+      "id": "125566323",
+      "folder": "Fikih Kelas 9 MTs",
+      "folder_id": "9441635",
+      "title": "Fikih MTs Kelas 9 Bab 2 - Jual Beli, Khiyar, Qirad, dan Riba",
+      "url": "https://wordwall.net/resource/125566323"
+    },
+    {
+      "id": "125566381",
+      "folder": "Fikih Kelas 9 MTs",
+      "folder_id": "9441635",
+      "title": "Fikih MTs Kelas 9 Bab 3 - Ariyah dan Wadi'ah",
+      "url": "https://wordwall.net/resource/125566381"
+    },
+    {
+      "id": "125566424",
+      "folder": "Fikih Kelas 9 MTs",
+      "folder_id": "9441635",
+      "title": "Fikih MTs Kelas 9 Bab 4 - Utang Piutang, Gadai, dan Hiwalah",
+      "url": "https://wordwall.net/resource/125566424"
+    },
+    {
+      "id": "125566490",
+      "folder": "Fikih Kelas 9 MTs",
+      "folder_id": "9441635",
+      "title": "Fikih MTs Kelas 9 Bab 5 - Ijarah (Sewa dan Upah)",
+      "url": "https://wordwall.net/resource/125566490"
+    },
+    {
+      "id": "125566512",
+      "folder": "Fikih Kelas 9 MTs",
+      "folder_id": "9441635",
+      "title": "Fikih MTs Kelas 9 Bab 6 - Pemulasaraan Jenazah dan Waris",
+      "url": "https://wordwall.net/resource/125566512"
     }
   ],
   "folder_ids": {
