@@ -340,17 +340,23 @@ def analyze_video_with_gemini(
     if shorts_general_mode:
         clean_orig_title = os.path.splitext(original_filename)[0].strip()
         clean_orig_title = re.sub(r"\s*\(\d+\)\s*$", "", clean_orig_title).strip()
+        readable_topic = re.sub(r"[-_;]+", " ", clean_orig_title)
+        readable_topic = re.sub(r"\s+", " ", readable_topic).strip()
         prompt = f"""
 Anda adalah pakar strategi konten YouTube Shorts kreatif untuk channel **Islamic K1** (https://www.youtube.com/@islamick1832).
-Video Shorts ini membahas topik santai/hiburan/koleksi seperti **mainan, karakter pahlawan, action figure, cerita karakter, atau topik populer** sesuai isi video.
-Judul asli video (WAJIB dipertahankan apa adanya): "{clean_orig_title}"
+Video Shorts ini membahas topik santai/hiburan/koleksi seperti **mainan, karakter pahlawan, superhero, action figure, teknologi keren, cerita karakter, atau topik populer** sesuai isi video.
+Nama file referensi topik: "{readable_topic}"
 Durasi video: {trimmed_duration:.1f} detik.
 
 Berikut adalah transkrip ber-timestamp dari isi video tersebut:
 {transcript_summary_text}
 
 TUGAS ANDA (Kembalikan HANYA dalam format JSON valid sesuai skema):
-1. `title`: Kembalikan PERSIS judul asli "{clean_orig_title}" tanpa mengubahnya.
+1. `title`: Buat judul YouTube Shorts bahasa Indonesia yang SANGAT MENARIK, seru, memancing rasa ingin tahu (CTR tinggi agar penonton menonton sampai habis), natural, jujur sesuai isi video, TANPA tanda hubung slug seperti `-` atau `;` dari nama file, maksimal 82 karakter, TANPA menulis `#Shorts` (sistem akan menambahkan `#Shorts` otomatis di akhir).
+   Contoh gaya judul yang bagus:
+   - "Rahasia Partikel Pym Ant-Man: Kok Bisa Mengecil Sekecil Semut?!"
+   - "Vibranium vs Adamantium vs Uru: Logam Mana yang Paling Kuat di Marvel?"
+   - "Jenius! Begini Cara Kerja Web Shooter Spider-Man Menembakkan Jaring Super Kuat"
 2. `thumbnail_hook`: Teks singkat 3-5 kata yang seru sesuai topik video.
 3. `thumbnail_badge`: Kategori singkat 2-3 kata (contoh: "SHORTS • MAINAN & PAHLAWAN").
 4. `description_paragraphs`: Buat 2 hingga 3 paragraf deskripsi berbahasa Indonesia yang santai, seru, ramah keluarga, dan 100% relevan dengan topik video (mainan, karakter pahlawan, aksi, fakta menarik, dsb.):
@@ -363,12 +369,12 @@ TUGAS ANDA (Kembalikan HANYA dalam format JSON valid sesuai skema):
 7. `tags`: Buat 10 hingga 14 kata kunci pencarian YouTube yang relevan dengan topik mainan/karakter pahlawan di video ini (total di bawah 400 karakter).
 8. `playlist_name`: Nama playlist yang cocok dengan topik video (contoh: `"Shorts Mainan & Karakter Pahlawan"`).
 9. `recommended_publish_slot`: `"SIANG"`.
-10. `localizations`: Terjemahkan `title` dan ringkasan deskripsi yang seru & sesuai topik video (TANPA Wordwall & TANPA Buku Mengaji) ke 9 bahasa internasional berikut:
+10. `localizations`: Terjemahkan `title` yang menarik tersebut dan ringkasan deskripsi yang seru & sesuai topik video (TANPA Wordwall & TANPA Buku Mengaji) ke 9 bahasa internasional berikut:
    - `"en"`, `"ar"`, `"ms"`, `"tr"`, `"ur"`, `"fr"`, `"de"`, `"es"`, `"ru"`
 
 Kembalikan output dalam JSON murni dengan struktur persis:
 {{
-  "title": "{clean_orig_title}",
+  "title": "...",
   "thumbnail_hook": "...",
   "thumbnail_badge": "...",
   "description_paragraphs": ["Paragraf 1...", "Paragraf 2...", "Paragraf 3..."],
@@ -552,12 +558,18 @@ Kembalikan output dalam JSON murni dengan struktur persis:
     if shorts_general_mode:
         clean_orig_title = os.path.splitext(original_filename)[0].strip()
         clean_orig_title = re.sub(r"\s*\(\d+\)\s*$", "", clean_orig_title).strip()
-        data["title"] = clean_orig_title[:100]
+        readable_topic = re.sub(r"[-_;]+", " ", clean_orig_title)
+        readable_topic = re.sub(r"\s+", " ", readable_topic).strip()
+        ai_gen_title = str(data.get("title") or "").strip()
+        ai_gen_title = re.sub(r"\s*#shorts\b.*$", "", ai_gen_title, flags=re.IGNORECASE).strip()
+        if not ai_gen_title or len(ai_gen_title) < 8 or "-" in ai_gen_title and " " not in ai_gen_title:
+            ai_gen_title = f"Fakta Seru {readable_topic.title()} yang Jarang Diketahui!"
+        data["title"] = ai_gen_title[:88]
 
         paragraphs = data.get("description_paragraphs", [])
         if not paragraphs or len(paragraphs) < 2:
             paragraphs = [
-                f"Yuk simak keseruan {clean_orig_title} di video Shorts kali ini! Kita bahas hal-hal menarik seputar karakter, mainan, dan cerita seru yang bikin penasaran.",
+                f"Yuk simak keseruan {readable_topic} di video Shorts kali ini! Kita bahas hal-hal menarik seputar karakter, mainan, dan cerita seru yang bikin penasaran.",
                 "Jangan lupa klik Like, Subscribe, dan bagikan ke teman-temanmu kalau suka konten seperti ini!",
             ]
 
@@ -569,7 +581,7 @@ Kembalikan output dalam JSON murni dengan struktur persis:
         hashtags_str = " ".join(hashtags[:8])
 
         call_to_comment_top = (
-            f"💬 Menurutmu bagaimana tentang {clean_orig_title[:65]}? "
+            f"💬 Menurutmu bagaimana tentang {ai_gen_title[:65]}? "
             f"Tulis pendapatmu atau request karakter/mainan favoritmu di kolom komentar! 👇"
         )
         body_desc = "\n\n".join(paragraphs)
