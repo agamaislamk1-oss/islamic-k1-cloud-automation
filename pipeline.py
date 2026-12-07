@@ -2201,9 +2201,9 @@ def process_shorts_3min_queue(
 ) -> Tuple[int, Optional[str], bool]:
     """
     Memproses antrian Video Shorts di folder `07_Antrian_Shorts_3_Menit` (di dalam `IslamicK1_Automation`):
-    Sesuai instruksi terbaru pengguna (3 Desember 2026):
+    Sesuai instruksi terbaru pengguna (7 Desember 2026):
     - Menambahkan Logo Islamic K1 di pojok kanan atas TANPA bumper/outro video (`include_outro=False`, `cut_last_seconds=0.0`)
-    - Judul dibiarkan PERSIS sesuai nama file asli yang diupload (tidak diubah oleh AI!)
+    - Judul dibuat menarik & memikat oleh AI (BUKAN judul mentah nama file) + `#Shorts` agar penonton betah menonton sampai habis
     - Deskripsi disesuaikan dengan topik video (mainan, karakter pahlawan, review, hiburan, dll.) + Terjemahan 10 Bahasa + Subtitle CC + Playlist relevan
     - TANPA link/blok Wordwall dan TANPA blok promosi Buku Mengaji Jilid 1-3 (baik di deskripsi maupun komentar resmi)
     - Jadwal tayang khusus Shorts di jam puncak 06:30, 15:30, dan 20:30 WIB (dibedakan dari jadwal video biasa 05:00/12:00/19:00 WIB).
@@ -2271,10 +2271,16 @@ def process_shorts_3min_queue(
                     include_outro=False,
                 )
 
-                # Sesuai instruksi (3 Des 2026): biarkan judul asli sesuai nama file yang diupload, JANGAN diubah AI!
-                orig_title_stem = os.path.splitext(candidate["name"])[0].strip()
-                orig_title_stem = re.sub(r"\s*\(\d+\)\s*$", "", orig_title_stem).strip()
-                uniform_title = orig_title_stem[:100]
+                # Sesuai instruksi terbaru pengguna (7 Des 2026): buat judul menarik buatan AI (bukan nama file mentah) + #Shorts!
+                ai_hook_title = str(ai_data.get("title") or "").strip()
+                ai_hook_title = re.sub(r"\s*#shorts\b.*$", "", ai_hook_title, flags=re.IGNORECASE).strip()
+                if not ai_hook_title or len(ai_hook_title) < 8 or ("-" in ai_hook_title and " " not in ai_hook_title):
+                    clean_stem = re.sub(r"[-_;]+", " ", os.path.splitext(candidate["name"])[0]).strip()
+                    clean_stem = re.sub(r"\s+", " ", clean_stem).title()
+                    ai_hook_title = f"Fakta Seru {clean_stem} yang Jarang Diketahui!"
+                if len(ai_hook_title) > 88:
+                    ai_hook_title = ai_hook_title[:88].rsplit(" ", 1)[0].rstrip(" ,-:(")
+                uniform_title = f"{ai_hook_title} #Shorts"
                 ai_data["title"] = uniform_title
 
                 # Jadwal tayang khusus Shorts (06:30, 15:30, 20:30 WIB) dibedakan dari jadwal video biasa
