@@ -1761,13 +1761,19 @@ def post_official_promo_comment_if_needed(
             )
         else:
             quiz_url = get_matching_wordwall_quiz_url(video_title)
+            if quiz_url and "/resource/" in quiz_url:
+                ww_block = (
+                    "2️⃣ Uji pemahamanmu dengan memainkan Gameshow Quiz Interaktif (25 Soal Pilihan Ganda) di Wordwall:\n"
+                    f"🎮 Klik Main Kuis Wordwall: {quiz_url}\n\n"
+                )
+            else:
+                ww_block = "\n"
             comment_text = (
                 "Assalamu'alaikum Warahmatullahi Wabarakatuh 🌟\n"
                 f"Terima kasih telah menyimak pembahasan '{clean_vt[:65]}' di channel resmi Islamic K1!\n\n"
-                "🧠 MARI BELAJAR & UJI PEMAHAMAN BERSAMA:\n"
+                "🧠 MARI BELAJAR & BERBAGI HIKMAH BERSAMA:\n"
                 "1️⃣ Apa hikmah atau pelajaran yang kamu dapatkan dari video ini? Yuk berbagi di kolom komentar!\n"
-                "2️⃣ Uji pemahamanmu dengan memainkan Gameshow Quiz Interaktif (25 Soal Pilihan Ganda) di Wordwall:\n"
-                f"🎮 Klik Main Kuis Wordwall: {quiz_url}\n\n"
+                f"{ww_block}"
                 "📖 MILIKI BUKU CATATAN MATERI & AKTIVITAS PERKEMBANGAN MENGAJI:\n"
                 "📗 Jilid 1 : https://id.shp.ee/oQa2tEh\n"
                 "📘 Jilid 2 : https://id.shp.ee/Cpwj7ZA\n"
@@ -3090,6 +3096,115 @@ def run_queue_pipeline():
                 print("[INFO KUOTA] Kuota harian YouTube tercapai, update judul Shorts lanjut setelah reset 15.00 WIB.")
         except Exception as err_s:
             print(f"[INFO UPDATE SHORTS] {str(err_s)[:90]}")
+
+    # 5E. Sesuai Instruksi Tegas Pengguna (10 Desember 2026):
+    #     Bersihkan link Wordwall generik `https://wordwall.net/teacher/35799213` di seluruh deskripsi video lama:
+    #     - Jika topik video SUDAH punya link kuis spesifik `/resource/<id>/<slug>` -> ganti langsung ke link spesifiknya!
+    #     - Jika topik video BELUM punya kuis spesifiknya -> hapus blok Wordwall generik tersebut (jangan pakai link profil guru umum)!
+    cleaned_ww_ids = set(history_data.get("cleaned_generic_wordwall_ids", []))
+    generic_ww_candidates = []
+    seen_gw = set()
+    for cv in existing_yt_videos:
+        vid_gw = cv.get("video_id")
+        if not vid_gw or vid_gw in cleaned_ww_ids or vid_gw in seen_gw:
+            continue
+        desc_gw = cv.get("description", "") or ""
+        if "wordwall.net/teacher/35799213" in desc_gw.lower():
+            seen_gw.add(vid_gw)
+            generic_ww_candidates.append(vid_gw)
+
+    if generic_ww_candidates:
+        from ai_metadata_generator import get_matching_wordwall_quiz_url, strip_generic_wordwall_from_description
+
+        batch_gw = generic_ww_candidates[:75]
+        print(
+            f"[BERSIHKAN WORDWALL GENERIK] Memeriksa {len(batch_gw)} dari {len(generic_ww_candidates)} video yang masih memakai link teacher/35799213..."
+        )
+        try:
+            youtube, drive = get_google_services()
+            gw_items_map: Dict[str, Dict[str, Any]] = {}
+            for i_gw in range(0, len(batch_gw), 45):
+                ch_gw = batch_gw[i_gw : i_gw + 45]
+                res_gw = youtube.videos().list(part="snippet,localizations", id=",".join(ch_gw)).execute(num_retries=2)
+                for it_gw in res_gw.get("items", []):
+                    gw_items_map[it_gw["id"]] = it_gw
+
+            replaced_spec = 0
+            removed_gen = 0
+            already_clean = 0
+            for vid_gw in batch_gw:
+                v_obj_gw = gw_items_map.get(vid_gw)
+                if not v_obj_gw:
+                    continue
+                snip_gw = v_obj_gw["snippet"]
+                live_t_gw = snip_gw.get("title", "")
+                live_d_gw = snip_gw.get("description", "") or ""
+                locs_gw = v_obj_gw.get("localizations") or {}
+
+                has_gen_main = "wordwall.net/teacher/35799213" in live_d_gw.lower()
+                has_gen_loc = any(
+                    "wordwall.net/teacher/35799213" in str((lv or {}).get("description", "")).lower()
+                    for lv in locs_gw.values()
+                )
+                if not has_gen_main and not has_gen_loc:
+                    cleaned_ww_ids.add(vid_gw)
+                    already_clean += 1
+                    continue
+
+                spec_url = get_matching_wordwall_quiz_url(live_t_gw)
+                new_d_gw = strip_generic_wordwall_from_description(live_d_gw, spec_url)
+                snip_gw["description"] = new_d_gw[:4900]
+
+                new_locs_gw = {}
+                for lg_code, lv in locs_gw.items():
+                    if isinstance(lv, dict):
+                        lv_d = strip_generic_wordwall_from_description(lv.get("description", ""), spec_url)
+                        new_locs_gw[lg_code] = {
+                            "title": lv.get("title", live_t_gw)[:100],
+                            "description": lv_d[:4900],
+                        }
+                if "id" in new_locs_gw:
+                    new_locs_gw["id"]["description"] = new_d_gw[:4900]
+
+                body_gw = {"id": vid_gw, "snippet": snip_gw}
+                part_gw = "snippet"
+                if new_locs_gw:
+                    body_gw["localizations"] = new_locs_gw
+                    part_gw = "snippet,localizations"
+
+                try:
+                    youtube.videos().update(part=part_gw, body=body_gw).execute(num_retries=2)
+                    cleaned_ww_ids.add(vid_gw)
+                    for cv in existing_yt_videos:
+                        if cv.get("video_id") == vid_gw:
+                            cv["description"] = new_d_gw[:4900]
+                    if spec_url:
+                        replaced_spec += 1
+                        print(f"  [GANTI SPESIFIK #{replaced_spec:02d}] {vid_gw}: '{live_t_gw[:50]}' -> {spec_url}")
+                    else:
+                        removed_gen += 1
+                        print(f"  [HAPUS GENERIK #{removed_gen:02d}] {vid_gw}: '{live_t_gw[:55]}' (belum ada kuis khususnya)")
+                except HttpError as he_gw:
+                    if "quotaExceeded" in str(he_gw):
+                        print("[INFO KUOTA] Kuota harian YouTube tercapai saat membersihkan link Wordwall generik, lanjut otomatis setelah reset 15.00 WIB.")
+                        break
+                    print(f"  [LEWATI CLEAN WW] {vid_gw}: {str(he_gw)[:80]}")
+                except Exception as e_gw:
+                    print(f"  [LEWATI CLEAN WW] {vid_gw}: {str(e_gw)[:80]}")
+
+            if replaced_spec > 0 or removed_gen > 0 or already_clean > 0:
+                history_data["cleaned_generic_wordwall_ids"] = list(cleaned_ww_ids)
+                history_data["cached_youtube_videos"] = existing_yt_videos
+                history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
+                print(
+                    f"[CLEAN WORDWALL SELESAI SESI] Diganti ke link spesifik: {replaced_spec} | "
+                    f"Link generik dihapus (menunggu kuis): {removed_gen} | Sudah bersih: {already_clean}"
+                )
+        except HttpError as list_he_gw:
+            if "quotaExceeded" in str(list_he_gw):
+                print("[INFO KUOTA] Kuota harian YouTube tercapai, pembersihan Wordwall lanjut setelah reset 15.00 WIB.")
+        except Exception as err_gw:
+            print(f"[INFO CLEAN WW] {str(err_gw)[:90]}")
 
     # 6. Perbarui bertahap seluruh video di channel Islamic K1 yang belum memiliki deskripsi lengkap / link Buku Mengaji Jilid 1-3
     try:
