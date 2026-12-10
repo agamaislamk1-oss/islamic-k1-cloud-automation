@@ -19,95 +19,188 @@ WORDWALL_TEACHER_PROFILE_URL = "https://wordwall.net/teacher/35799213"
 _WORDWALL_MAP_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wordwall_links_map.json")
 
 
+def _slugify_wordwall_title(title: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", (title or "").lower()).strip("-")
+    return s[:80]
+
+
+def _append_slug_if_available(url: str, wmap: Dict[str, Any]) -> str:
+    """
+    Memformat link Wordwall menjadi bentuk lengkap yang mudah dibaca penonton, contoh:
+    `https://wordwall.net/resource/125066107/fikih-mi-kelas-1-bab-1-rukun-islam`
+    """
+    if not url or "/resource/" not in url:
+        return ""
+    m = re.search(r"/resource/(\d+)", url)
+    if not m:
+        return ""
+    rid = m.group(1)
+    base = f"https://wordwall.net/resource/{rid}"
+    for it in wmap.get("items", []):
+        if str(it.get("id", "")) == rid and it.get("title"):
+            slug = _slugify_wordwall_title(it["title"])
+            if slug:
+                return f"{base}/{slug}"
+    return base
+
+
 def get_matching_wordwall_quiz_url(topic_or_title: str) -> str:
     """
-    Mencari link Gameshow Quiz Wordwall (25 soal) yang spesifik untuk topik/judul video ini
-    dari `wordwall_links_map.json` (mendukung pencocokan PAI Kelas 1-9 per Bab, Fikih, Kajian Kitab,
-    Surat Al-Qur'an, Iqro, Al-Barqy, Tajwid, dan Kata Kunci Topik).
-    Jika belum ada kuis spesifiknya, mengembalikan halaman pusat kuis Wordwall resmi guru Islamic K1
-    (`https://wordwall.net/teacher/35799213`).
+    Sesuai instruksi tegas pengguna (10 Desember 2026):
+    - HANYA mengembalikan link spesifik `https://wordwall.net/resource/<id>/<slug>` yang BENAR-BENAR
+      sesuai dengan pembahasan topik/kelas/bab video tersebut (contoh:
+      `https://wordwall.net/resource/125066107/fikih-mi-kelas-1-bab-1-rukun-islam`).
+    - TIDAK PERNAH mengembalikan link umum `https://wordwall.net/teacher/35799213`!
+    - TIDAK PERNAH mencocokkan sembarangan lintas mata pelajaran atau lintas bagian kitab!
+    - Jika topik video belum memiliki kuis Wordwall khususnya, mengembalikan string kosong `""`
+      sehingga blok link Wordwall tidak dipasang sementara waktu.
     """
-    if os.path.exists(_WORDWALL_MAP_FILE):
-        try:
-            with open(_WORDWALL_MAP_FILE, "r", encoding="utf-8") as f:
-                wmap = json.load(f)
-            raw = (topic_or_title or "").strip()
-            low = raw.lower()
+    if not os.path.exists(_WORDWALL_MAP_FILE):
+        return ""
+    try:
+        with open(_WORDWALL_MAP_FILE, "r", encoding="utf-8") as f:
+            wmap = json.load(f)
+        raw = (topic_or_title or "").strip()
+        if not raw:
+            return ""
+        low = raw.lower()
 
-            # 1. Cek pencocokan Mata Pelajaran Madrasah & PAI K13 per (Kelas, Bab)
-            subj_checks = [
-                ("fikih_kelas_bab", r"\bfi(?:k|q)ih\b"),
-                ("akidah_kelas_bab", r"\bakidah\s+akhlak\b"),
-                ("quran_hadis_kelas_bab", r"\bal[- ]?qur.?an\s+hadis\b"),
-                ("ski_kelas_bab", r"\b(?:ski|sejarah\s+kebudayaan\s+islam)\b"),
-                ("pai_k13_kelas_bab", r"\bpai\s*k13\b"),
-            ]
-            for map_key, s_rx in subj_checks:
-                if re.search(s_rx, low):
-                    m_k = re.search(r"(?:kelas\s*|fi[kq]ih\s*|akhlak\s*|hadis\s*|ski\s*|k13\s*|mi\s*|mts\s*|ma\s*)(\d{1,2})\b", low)
-                    m_b = re.search(r"\bbab\s*(\d{1,2})\b", low)
-                    if m_k and m_b:
-                        kb_key = f"{int(m_k.group(1))}_{int(m_b.group(1))}"
-                        if kb_key in wmap.get(map_key, {}):
-                            return wmap[map_key][kb_key]
+        # 1. Cek ketat Mata Pelajaran Madrasah & PAI K13 per (Kelas, Bab)
+        #    Jika teridentifikasi sebagai mapel ini, WAJIB cocok (kelas, bab) atau return "" (jangan salah cocok ke mapel lain!)
+        subj_checks = [
+            ("fikih_kelas_bab", r"\bfi(?:k|q)ih\b"),
+            ("akidah_kelas_bab", r"\bakidah\s+akhlak\b"),
+            ("quran_hadis_kelas_bab", r"\bal[- ]?qur.?an\s+hadis\b"),
+            ("ski_kelas_bab", r"\b(?:ski|sejarah\s+kebudayaan\s+islam)\b"),
+            ("pai_k13_kelas_bab", r"\bpai\s*k13\b"),
+        ]
+        for map_key, s_rx in subj_checks:
+            if re.search(s_rx, low) and "kitab " not in low:
+                m_k = re.search(
+                    r"(?:kelas\s*|fi[kq]ih\s*|akhlak\s*|hadis\s*|ski\s*|k13\s*|mi\s*|mts\s*|ma\s*)(\d{1,2})\b",
+                    low,
+                )
+                m_b = re.search(r"\bbab\s*(\d{1,2})\b", low)
+                if m_k and m_b:
+                    kb_key = f"{int(m_k.group(1))}_{int(m_b.group(1))}"
+                    found = wmap.get(map_key, {}).get(kb_key, "")
+                    return _append_slug_if_available(found, wmap) if found else ""
+                return ""
 
-            # 2. Cek pencocokan PAI / PAIBP Kelas X Bab Y
+        # 2. Cek ketat PAI / PAIBP Kelas X Bab Y
+        if re.search(r"\b(?:pai|paibp)\b", low) and "kitab " not in low:
             m_pai = re.search(r"\b(?:pai|paibp)\b.*?\b(?:kelas\s*|k13\s*)?(\d{1,2})\b.*?\bbab\s*(\d{1,2})\b", low)
             if m_pai:
                 pk_key = f"{int(m_pai.group(1))}_{int(m_pai.group(2))}"
-                if pk_key in wmap.get("pai_kelas_bab", {}):
-                    return wmap["pai_kelas_bab"][pk_key]
+                found = wmap.get("pai_kelas_bab", {}).get(pk_key, "")
+                return _append_slug_if_available(found, wmap) if found else ""
+            return ""
 
-            # 3. Cek pencocokan Kajian Kitab (Bidayatul Hidayah / Fathul Qarib)
-            m_bag = re.search(r"\bbagian\s*(?:ke[-\s]*)?(\d{1,2})\b", low)
+        # 3. Cek ketat Kajian Kitab — WAJIB cocok nama kitab + nomor bagian persis!
+        if "kitab " in low or any(
+            k in low
+            for k in (
+                "bidayatul hidayah",
+                "fathul qarib",
+                "fathul qorib",
+                "shafwah az-zubad",
+                "jawharatut tauhid",
+                "maulid al-barzanji",
+                "mukhtarul ahadits",
+                "tafsir al-munir",
+            )
+        ):
+            m_bag = re.search(r"\bbagian\s*(?:ke[-\s]*)?(\d{1,3})\b", low)
             if m_bag:
                 b_num = int(m_bag.group(1))
-                if "bidayatul hidayah" in low and f"bidayatulhidayah_{b_num}" in wmap.get("kitab_map", {}):
-                    return wmap["kitab_map"][f"bidayatulhidayah_{b_num}"]
-                if ("fathul qarib" in low or "fathul qorib" in low) and f"fathulqarib_{b_num}" in wmap.get("kitab_map", {}):
-                    return wmap["kitab_map"][f"fathulqarib_{b_num}"]
+                kmap = wmap.get("kitab_map", {})
+                if "bidayatul hidayah" in low and f"bidayatulhidayah_{b_num}" in kmap:
+                    return _append_slug_if_available(kmap[f"bidayatulhidayah_{b_num}"], wmap)
+                if ("fathul qarib" in low or "fathul qorib" in low) and f"fathulqarib_{b_num}" in kmap:
+                    return _append_slug_if_available(kmap[f"fathulqarib_{b_num}"], wmap)
+            return ""
 
-            # 4. Cek pencocokan berdasarkan kata kunci judul (Surat, Tajwid, Iqro, Al-Barqy, Topik Bab)
-            norm_t = re.sub(r"[^a-z0-9]+", "", low)
-            by_norm = wmap.get("by_norm_key", {})
-            if norm_t and norm_t in by_norm:
-                return by_norm[norm_t]
+        # 4. Cek pencocokan persis judul ternormalisasi (by_norm_key)
+        norm_t = re.sub(r"[^a-z0-9]+", "", low)
+        by_norm = wmap.get("by_norm_key", {})
+        if norm_t and norm_t in by_norm:
+            return _append_slug_if_available(by_norm[norm_t], wmap)
 
-            best_url = None
-            best_score = 0
-            words_q = [w for w in re.findall(r"[a-z0-9]{3,}", low) if w not in ("bab", "kelas", "islamic", "bagian", "kitab", "materi", "dan", "yang", "dalam", "untuk")]
-            if words_q:
+        # 5. Cek pencocokan persis Surat Al-Qur'an (misal "Tafsir Surat Al-Ikhlas" -> kuis Surat Al-Ikhlas di folder Al-Qur'an)
+        m_surah = re.search(r"\b(?:surat|surah|qs\.?)\s+([a-z][a-z'\-\s]{2,28})", low)
+        if m_surah:
+            s_name = re.sub(r"\s+(?:ayat|bagian|part|tafsir|asy|sya).*$", "", m_surah.group(1)).strip()
+            s_norm = re.sub(r"[^a-z0-9]+", "", s_name)
+            if len(s_norm) >= 4:
                 for it in wmap.get("items", []):
-                    it_low = f"{it.get('folder', '')} {it.get('title', '')}".lower()
-                    if "bab " in it_low and len(it.get("title", "")) <= 8:
+                    folder_low = str(it.get("folder", "")).lower()
+                    if "qur" not in folder_low:
                         continue
-                    score = sum(2 if w in it.get("title", "").lower() else 1 for w in words_q if w in it_low)
-                    if score > best_score and score >= 3:
-                        best_score = score
-                        best_url = it.get("url")
-            if best_url:
-                return best_url
-        except Exception:
-            pass
-    return WORDWALL_TEACHER_PROFILE_URL
+                    it_norm = re.sub(r"[^a-z0-9]+", "", str(it.get("title", "")).lower())
+                    if s_norm in it_norm and "ayat" not in low:
+                        return _append_slug_if_available(it.get("url", ""), wmap)
+    except Exception:
+        pass
+    return ""
+
+
+def strip_generic_wordwall_from_description(desc: str, specific_quiz_url: str = "") -> str:
+    """
+    Membersihkan link profil umum `https://wordwall.net/teacher/35799213` dari deskripsi video lama:
+    - Jika `specific_quiz_url` (/resource/<id>) tersedia -> ganti langsung URL umumnya ke URL spesifik!
+    - Jika `specific_quiz_url` kosong -> hapus blok Wordwall umum beserta ajakan 'skor Kuis Wordwall-mu'
+      tanpa merusak paragraf deskripsi, Buku Mengaji, maupun donasi.
+    """
+    if not desc or "wordwall.net/teacher/35799213" not in desc.lower():
+        return desc
+
+    if specific_quiz_url and "/resource/" in specific_quiz_url:
+        return re.sub(
+            r"https?://wordwall\.net/teacher/35799213/?",
+            specific_quiz_url,
+            desc,
+            flags=re.IGNORECASE,
+        )
+
+    # Hapus seluruh blok '🎮 UJI PEMAHAMANMU ... wordwall.net/teacher/35799213 ...' sampai garis pemisah berikutnya
+    cleaned = re.sub(
+        r"(?:━+\s*\n)?🎮\s*UJI PEMAHAMANMU[\s\S]*?wordwall\.net/teacher/35799213[\s\S]*?(?=\n━+\s*\n📖|\n📖|\n━+\s*\n🤝|\n\n|$)",
+        "",
+        desc,
+        flags=re.IGNORECASE,
+    )
+    # Bersihkan sisa baris tunggal jika format berbeda (misal terjemahan di localizations)
+    cleaned = re.sub(r"^.*wordwall\.net/teacher/35799213.*$\n?", "", cleaned, flags=re.IGNORECASE | re.MULTILINE)
+    # Bersihkan frasa '& skor Kuis Wordwall-mu' di kalimat pembuka jika tidak ada kuisnya
+    cleaned = re.sub(r"\s*&\s*skor\s+Kuis\s+Wordwall-mu", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+    return cleaned
 
 
 def get_islamic_k1_promo_and_donation_block(topic_title: str = "", wordwall_url: str = "") -> str:
     """
-    Blok Resmi Interaksi Penonton + Kuis Interaktif Wordwall (Gameshow Quiz 25 Soal & Leaderboard)
+    Blok Resmi Interaksi Penonton + Kuis Interaktif Wordwall (HANYA jika ada link kuis spesifik `/resource/<id>`,
+    TIDAK PERNAH menggunakan link umum `wordwall.net/teacher/35799213`)
     + Promosi Buku Catatan Materi & Aktivitas Perkembangan Mengaji (Jilid 1, 2, 3)
-    + Donasi Yayasan Bekal Kebaikan Anak Bangsa yang WAJIB tampil di semua video Islamic K1.
+    + Donasi Yayasan Bekal Kebaikan Anak Bangsa.
     """
-    quiz_url = wordwall_url or get_matching_wordwall_quiz_url(topic_title)
+    quiz_url = wordwall_url if (wordwall_url and "/resource/" in wordwall_url) else get_matching_wordwall_quiz_url(topic_title)
     clean_t = re.sub(r"\s*#shorts\b.*$", "", (topic_title or "materi video ini"), flags=re.IGNORECASE).strip()
+
+    wordwall_section = ""
+    if quiz_url and "/resource/" in quiz_url:
+        wordwall_section = (
+            "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+            "🎮 UJI PEMAHAMANMU — MAINKAN GAME KUIS INTERAKTIF (WORDWALL 25 SOAL):\n"
+            f"Sudah menyimak pembahasan {clean_t[:70]} sampai selesai? Yuk uji pemahamanmu lewat Gameshow Quiz (25 Soal Pilihan Ganda) di bawah ini:\n"
+            f"👉 Klik untuk Main Kuis Wordwall: {quiz_url}\n"
+            "📝 Yuk berlatih bersama:\n"
+            "1. Mainkan kuisnya sampai selesai untuk menguji pemahaman materi ini!\n"
+            "2. Bagikan skor hasil latihanmu atau hikmah yang kamu pelajari di kolom komentar agar kita bisa belajar bersama!\n"
+        )
+
     return (
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-        "🎮 UJI PEMAHAMANMU — MAINKAN GAME KUIS INTERAKTIF (WORDWALL 25 SOAL):\n"
-        f"Sudah menyimak pembahasan {clean_t[:70]} sampai selesai? Yuk uji pemahamanmu lewat Gameshow Quiz (25 Soal Pilihan Ganda) di bawah ini:\n"
-        f"👉 Klik untuk Main Kuis Wordwall: {quiz_url}\n"
-        "📝 Yuk berlatih bersama:\n"
-        "1. Mainkan kuisnya sampai selesai untuk menguji pemahaman materi ini!\n"
-        "2. Bagikan skor hasil latihanmu atau hikmah yang kamu pelajari di kolom komentar agar kita bisa belajar bersama!\n"
+        f"{wordwall_section}"
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
         "📖 MILIKI BUKU CATATAN MATERI & AKTIVITAS PERKEMBANGAN MENGAJI:\n"
         "Islamic Studies - Buku Catatan Materi & Aktivitas Perkembangan Mengaji\n"
@@ -608,12 +701,22 @@ Kembalikan output dalam JSON murni dengan struktur persis:
         opening_and_body = "\n\n".join(paragraphs[:-1])
         closing_paragraph = paragraphs[-1]
 
-        promo_block = get_islamic_k1_promo_and_donation_block(topic_title=data.get("title") or original_filename)
-        clean_topic_q = re.sub(r"\s*#shorts\b.*$", "", str(data.get("title") or original_filename), flags=re.IGNORECASE).strip()
-        call_to_comment_top = (
-            f"💬 PERTANYAAN & TANTANGAN HARI INI: Apa hikmah terbesar yang kamu dapatkan dari pembahasan {clean_topic_q[:65]} ini? "
-            f"Yuk tulis jawabanmu & skor Kuis Wordwall-mu di kolom komentar! 👇"
+        matched_ww = get_matching_wordwall_quiz_url(data.get("title") or original_filename)
+        promo_block = get_islamic_k1_promo_and_donation_block(
+            topic_title=data.get("title") or original_filename,
+            wordwall_url=matched_ww,
         )
+        clean_topic_q = re.sub(r"\s*#shorts\b.*$", "", str(data.get("title") or original_filename), flags=re.IGNORECASE).strip()
+        if matched_ww:
+            call_to_comment_top = (
+                f"💬 PERTANYAAN & TANTANGAN HARI INI: Apa hikmah terbesar yang kamu dapatkan dari pembahasan {clean_topic_q[:65]} ini? "
+                f"Yuk tulis jawabanmu & skor Kuis Wordwall-mu di kolom komentar! 👇"
+            )
+        else:
+            call_to_comment_top = (
+                f"💬 PERTANYAAN & DISKUSI HARI INI: Apa hikmah terbesar yang kamu dapatkan dari pembahasan {clean_topic_q[:65]} ini? "
+                f"Yuk tulis jawabanmu di kolom komentar! 👇"
+            )
 
         full_description = (
             f"{call_to_comment_top}\n\n"
@@ -755,12 +858,22 @@ Kembalikan HANYA JSON murni.
         hashtags.insert(0, "#Shorts")
     hashtags_str = " ".join([h if str(h).startswith("#") else f"#{h}" for h in hashtags[:8]])
 
-    promo_block = get_islamic_k1_promo_and_donation_block(topic_title=data.get("title") or clean_base)
-    clean_topic_q = re.sub(r"\s*#shorts\b.*$", "", str(data.get("title") or clean_base), flags=re.IGNORECASE).strip()
-    call_to_comment_top = (
-        f"💬 PERTANYAAN & TANTANGAN HARI INI: Apa pelajaran terpenting dari {clean_topic_q[:65]} yang sudah kamu amalkan? "
-        f"Yuk tulis jawabanmu & skor Kuis Wordwall-mu di kolom komentar! 👇"
+    matched_ww = get_matching_wordwall_quiz_url(data.get("title") or clean_base)
+    promo_block = get_islamic_k1_promo_and_donation_block(
+        topic_title=data.get("title") or clean_base,
+        wordwall_url=matched_ww,
     )
+    clean_topic_q = re.sub(r"\s*#shorts\b.*$", "", str(data.get("title") or clean_base), flags=re.IGNORECASE).strip()
+    if matched_ww:
+        call_to_comment_top = (
+            f"💬 PERTANYAAN & TANTANGAN HARI INI: Apa pelajaran terpenting dari {clean_topic_q[:65]} yang sudah kamu amalkan? "
+            f"Yuk tulis jawabanmu & skor Kuis Wordwall-mu di kolom komentar! 👇"
+        )
+    else:
+        call_to_comment_top = (
+            f"💬 PERTANYAAN & DISKUSI HARI INI: Apa pelajaran terpenting dari {clean_topic_q[:65]} yang sudah kamu amalkan? "
+            f"Yuk tulis jawabanmu di kolom komentar! 👇"
+        )
     full_description = (
         f"{call_to_comment_top}\n\n"
         f"{paragraphs[0]}\n\n"
