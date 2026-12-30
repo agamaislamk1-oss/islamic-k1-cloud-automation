@@ -75,6 +75,8 @@ from ai_metadata_generator import (
 from yt_agent_quality import (
     humanize_localizations_map,
     humanize_text_by_lang,
+    parse_iso8601_duration_seconds,
+    polish_existing_youtube_description,
     sanitize_and_check_youtube_title,
     sanitize_and_trim_youtube_tags,
     sanitize_youtube_description,
@@ -1570,11 +1572,13 @@ def upgrade_legacy_channel_videos_metadata(
         if not vid_id or vid_id in upgraded_set:
             continue
         desc = v.get("description", "") or ""
+        if "[ref:s3m_" in desc.lower():
+            upgraded_set.add(vid_id)
+            continue
         has_book_links = "id.shp.ee/oQa2tEh" in desc and "id.shp.ee/Cpwj7ZA" in desc and "id.shp.ee/xgWDkq5" in desc
-        has_wordwall = "wordwall.net" in desc.lower()
         has_timeline = "00:00" in desc or "0:00" in desc
         has_salam = "assalamu" in desc.lower() and len(desc.strip()) >= 420
-        if not (has_book_links and has_wordwall and has_timeline and has_salam):
+        if not (has_book_links and has_timeline and has_salam):
             candidates.append(v)
 
     if not candidates:
@@ -1598,13 +1602,9 @@ def upgrade_legacy_channel_videos_metadata(
             cur_title = snippet.get("title", "Kajian Islami Islamic K1")
             cur_desc = snippet.get("description", "") or ""
 
-            # Estimasi durasi dari ISO 8601 duration (misal PT4M15S)
+            # Estimasi durasi akurat dari ISO 8601 duration (termasuk video > 1 jam PT1H...)
             iso_dur = v_obj.get("contentDetails", {}).get("duration", "PT3M0S")
-            m_min = re.search(r"(\d+)M", iso_dur)
-            m_sec = re.search(r"(\d+)S", iso_dur)
-            est_dur = (int(m_min.group(1)) * 60 if m_min else 0) + (int(m_sec.group(1)) if m_sec else 0)
-            if est_dur <= 0:
-                est_dur = 180.0
+            est_dur = parse_iso8601_duration_seconds(iso_dur)
 
             is_short_vid = est_dur <= 62 or "#shorts" in cur_title.lower()
             ai_meta = generate_complete_metadata_from_title_or_image(
@@ -1665,6 +1665,182 @@ def upgrade_legacy_channel_videos_metadata(
             print(f"  [LEWATI] Gagal update {vid_id}: {he}")
         except Exception as e:
             print(f"  [LEWATI] Gagal update {vid_id}: {e}")
+
+    return history_file_id
+
+
+def audit_and_polish_existing_channel_videos(
+    youtube,
+    drive,
+    root_id: str,
+    history_data: Dict[str, Any],
+    history_file_id: Optional[str],
+    existing_yt_videos: List[Dict[str, str]],
+    max_inspect_per_run: int = 45,
+    max_updates_per_run: int = 20,
+) -> Optional[str]:
+    """
+    Step 6B — Pemeriksaan & pemolesan otomatis (`yt-seo`, `yt-human`, `yt-title` safety, & sinkronisasi Kuis Wordwall baru)
+    untuk SELURUH video yang SUDAH TAYANG maupun SUDAH DIUPLOAD/TERJADWAL di channel Islamic K1:
+    - 100% Offline & Gratis (tanpa memanggil AI eksternal, hanya 1 unit kuota `videos().list` per 45 video).
+    - TIDAK mengubah judul manual pengguna (`MI/MTs/MA`, `PAIBP`, `Kitab`, `Muawiyah`, maupun `Shorts`), hanya membersihkan
+      karakter ilegal `<`/`>` atau zero-width siluman jika ada.
+    - Memperbaiki otomatis chapter yang melanggar syarat `seocheck.py` (`>= 10` detik & margin akhir `>= 10` detik),
+      memangkas tags `> 500` karakter, menghaluskan paragraf narasi & 10 bahasa `localizations` dengan `yt-human`,
+      serta otomatis menyisipkan link Kuis Wordwall spesifik (`/resource/<id>/<slug>`) pada video pelajaran lama
+      yang kuisnya baru selesai dibuat!
+    """
+    from ai_metadata_generator import get_matching_wordwall_quiz_url, strip_generic_wordwall_from_description
+
+    audited_set = set(history_data.get("yt_agent_audited_video_ids", []))
+    shorts_general_vid_ids = {
+        info.get("youtube_video_id")
+        for info in (history_data.get("uploaded_files") or {}).values()
+        if isinstance(info, dict) and info.get("shorts_general_mode") and info.get("youtube_video_id")
+    }
+
+    candidates: List[str] = []
+    seen_c = set()
+    for v in existing_yt_videos:
+        vid_id = v.get("video_id", "")
+        if not vid_id or vid_id in seen_c:
+            continue
+        v_title = v.get("title", "") or ""
+        v_desc = v.get("description", "") or ""
+        is_s3m = vid_id in shorts_general_vid_ids or "[ref:s3m_" in v_desc.lower()
+        spec_ww = "" if is_s3m else get_matching_wordwall_quiz_url(v_title)
+        needs_new_ww = bool(spec_ww and "wordwall.net/resource/" not in v_desc.lower() and "id.shp.ee/oQa2tEh" in v_desc)
+
+        if (vid_id not in audited_set) or needs_new_ww:
+            seen_c.add(vid_id)
+            candidates.append(vid_id)
+
+    if not candidates:
+        return history_file_id
+
+    batch_ids = candidates[:max_inspect_per_run]
+    print(
+        f"[AUDIT YT-AGENT SELURUH VIDEO] Memeriksa {len(batch_ids)} dari {len(candidates)} video yang sudah tayang/terjadwal..."
+    )
+
+    try:
+        v_res = youtube.videos().list(
+            part="snippet,contentDetails,localizations",
+            id=",".join(batch_ids),
+        ).execute(num_retries=3)
+    except HttpError as list_he:
+        if "quotaExceeded" in str(list_he):
+            print("[INFO KUOTA] Kuota harian YouTube tercapai saat memeriksa audit yt-agent, lanjut otomatis siklus berikutnya.")
+        return history_file_id
+    except Exception as list_err:
+        print(f"[INFO AUDIT YT-AGENT] {str(list_err)[:90]}")
+        return history_file_id
+
+    items_by_id = {it["id"]: it for it in v_res.get("items", [])}
+    updates_done = 0
+    already_clean_count = 0
+    state_changed = False
+
+    for vid_id in batch_ids:
+        v_obj = items_by_id.get(vid_id)
+        if not v_obj:
+            audited_set.add(vid_id)
+            state_changed = True
+            continue
+
+        snip = v_obj.get("snippet", {})
+        live_title = snip.get("title", "") or ""
+        live_desc = snip.get("description", "") or ""
+        if len(live_desc.strip()) < 120:
+            # Biarkan Step 6 membuatkan deskripsi 3 paragraf penuh lebih dulu untuk video dengan deskripsi kosong/sangat pendek
+            continue
+
+        dur_sec = parse_iso8601_duration_seconds(v_obj.get("contentDetails", {}).get("duration", "PT3M0S"))
+        is_gen_short = (
+            vid_id in shorts_general_vid_ids
+            or "[ref:s3m_" in live_desc.lower()
+            or str(snip.get("categoryId", "")) == "24"
+        )
+        spec_ww = "" if is_gen_short else get_matching_wordwall_quiz_url(live_title)
+
+        new_title = sanitize_and_check_youtube_title(live_title, is_ai_shorts=False)
+        new_desc = polish_existing_youtube_description(
+            live_desc=live_desc,
+            live_title=new_title,
+            duration_sec=dur_sec,
+            specific_wordwall_url=spec_ww,
+            is_general_short=is_gen_short,
+        )
+
+        old_tags = list(snip.get("tags") or [])
+        new_tags = sanitize_and_trim_youtube_tags(old_tags) if old_tags else []
+
+        old_locs = v_obj.get("localizations") or {}
+        cleaned_raw_locs: Dict[str, Dict[str, str]] = {}
+        for lg_code, lv in old_locs.items():
+            if isinstance(lv, dict):
+                cleaned_raw_locs[lg_code] = {
+                    "title": str(lv.get("title") or new_title),
+                    "description": strip_generic_wordwall_from_description(str(lv.get("description") or ""), spec_ww),
+                }
+        new_locs = humanize_localizations_map(cleaned_raw_locs, is_ai_shorts=False) if cleaned_raw_locs else {}
+        if "id" in new_locs:
+            new_locs["id"] = {"title": new_title, "description": new_desc}
+
+        needs_update = (
+            new_title != live_title
+            or new_desc != live_desc
+            or (old_tags and new_tags != old_tags)
+            or (old_locs and new_locs != old_locs)
+        )
+
+        if not needs_update:
+            audited_set.add(vid_id)
+            already_clean_count += 1
+            state_changed = True
+            continue
+
+        if updates_done >= max_updates_per_run:
+            # Sisa video yang butuh update dilanjutkan pada siklus 4 jam berikutnya agar hemat kuota
+            continue
+
+        snip["title"] = new_title
+        snip["description"] = new_desc
+        if new_tags:
+            snip["tags"] = new_tags
+
+        upd_body: Dict[str, Any] = {"id": vid_id, "snippet": snip}
+        upd_part = "snippet"
+        if new_locs:
+            upd_body["localizations"] = new_locs
+            upd_part = "snippet,localizations"
+
+        try:
+            youtube.videos().update(part=upd_part, body=upd_body).execute(num_retries=2)
+            updates_done += 1
+            audited_set.add(vid_id)
+            state_changed = True
+            for cv in existing_yt_videos:
+                if cv.get("video_id") == vid_id:
+                    cv["title"] = new_title
+                    cv["description"] = new_desc
+            print(f"  [POLISH YT-AGENT #{updates_done:02d}] '{new_title[:58]}' ({vid_id}) -> SEO/Chapters/Humanizer/Wordwall diperbarui!")
+        except HttpError as he:
+            if "quotaExceeded" in str(he):
+                print("[INFO KUOTA] Kuota harian YouTube tercapai saat memoles video lama, otomatis lanjut setelah reset kuota.")
+                break
+            print(f"  [LEWATI POLISH] {vid_id}: {str(he)[:80]}")
+        except Exception as e:
+            print(f"  [LEWATI POLISH] {vid_id}: {str(e)[:80]}")
+
+    if state_changed:
+        history_data["yt_agent_audited_video_ids"] = list(audited_set)
+        history_data["cached_youtube_videos"] = existing_yt_videos
+        history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
+        print(
+            f"[AUDIT YT-AGENT SELESAI SESI] Diperbarui: {updates_done} | Sudah bersih sempurna: {already_clean_count} | "
+            f"Total terverifikasi: {len(audited_set)}/{len(existing_yt_videos)}"
+        )
 
     return history_file_id
 
@@ -3254,6 +3430,22 @@ def run_queue_pipeline():
         )
     except Exception as up_desc_err:
         print(f"[INFO UPGRADE DESKRIPSI] Dilewati sementara ({up_desc_err}).")
+
+    # 6B. Poles & audit otomatis (`yt-seo`, `yt-human`, & sinkronisasi Kuis Wordwall baru) untuk SELURUH video yang sudah tayang maupun sedang terjadwal
+    try:
+        youtube, drive = get_google_services()
+        history_file_id = audit_and_polish_existing_channel_videos(
+            youtube=youtube,
+            drive=drive,
+            root_id=root_id,
+            history_data=history_data,
+            history_file_id=history_file_id,
+            existing_yt_videos=existing_yt_videos,
+            max_inspect_per_run=45,
+            max_updates_per_run=20,
+        )
+    except Exception as audit_err:
+        print(f"[INFO AUDIT YT-AGENT] Dilewati sementara ({audit_err}).")
 
     # 7. Moderasi Komentar Buruk/Kasar & Balas Otomatis Semua Komentar Baik secara Sopan & Islami
     try:
