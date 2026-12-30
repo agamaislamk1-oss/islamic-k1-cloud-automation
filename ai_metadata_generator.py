@@ -14,6 +14,16 @@ import json
 import subprocess
 from typing import Dict, Any, List, Optional
 
+from yt_agent_quality import (
+    get_yt_title_formulas_prompt_hint,
+    humanize_localizations_map,
+    humanize_narrative_paragraphs,
+    sanitize_and_check_youtube_title,
+    sanitize_and_trim_youtube_tags,
+    sanitize_youtube_description,
+    validate_and_fix_seo_chapters,
+)
+
 
 WORDWALL_TEACHER_PROFILE_URL = "https://wordwall.net/teacher/35799213"
 _WORDWALL_MAP_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wordwall_links_map.json")
@@ -280,47 +290,12 @@ def transcribe_audio_with_whisper(audio_path: str, max_duration: float) -> List[
 
 def validate_youtube_timeline(chapters: List[Dict[str, Any]], total_duration: float) -> str:
     """
-    Memastikan format Timeline/Chapters 100% mematuhi syarat resmi YouTube:
+    Memastikan format Timeline/Chapters 100% mematuhi syarat resmi YouTube (`yt-seo` / `seocheck.py`):
     1. Chapter pertama WAJIB 00:00.
-    2. Minimal ada 3 chapter.
-    3. Jarak antar chapter minimal 10 detik dan berurutan naik.
+    2. Minimal ada 3 chapter (untuk durasi >= 30 detik).
+    3. Jarak antar chapter minimal 10 detik, berurutan naik, dan chapter terakhir >= 10 detik sebelum akhir video.
     """
-    valid_chapters = []
-    last_sec = -15
-
-    for ch in chapters:
-        try:
-            sec = int(float(ch.get("time_seconds", 0)))
-        except Exception:
-            sec = 0
-        title = str(ch.get("title", "Pembahasan Utama")).strip()
-        if not valid_chapters:
-            sec = 0
-        if sec >= total_duration - 5:
-            continue
-        if sec - last_sec >= 10:
-            valid_chapters.append((sec, title))
-            last_sec = sec
-
-    if len(valid_chapters) < 3:
-        valid_chapters = [
-            (0, "Pembukaan & Pengantar Materi"),
-            (int(total_duration * 0.35), "Pembahasan Inti & Hikmah Utama"),
-            (int(total_duration * 0.75), "Kesimpulan, Pesan Keluarga Muslim & Penutup"),
-        ]
-
-    lines = []
-    for sec, title in valid_chapters:
-        hours = sec // 3600
-        minutes = (sec % 3600) // 60
-        secs = sec % 60
-        if total_duration >= 3600 or hours > 0:
-            ts = f"{hours:02d}:{minutes:02d}:{secs:02d}"
-        else:
-            ts = f"{minutes:02d}:{secs:02d}"
-        lines.append(f"{ts} {title}")
-
-    return "\n".join(lines)
+    return validate_and_fix_seo_chapters(chapters, total_duration)
 
 
 def build_fallback_metadata(
@@ -435,6 +410,7 @@ def analyze_video_with_gemini(
         clean_orig_title = re.sub(r"\s*\(\d+\)\s*$", "", clean_orig_title).strip()
         readable_topic = re.sub(r"[-_;]+", " ", clean_orig_title)
         readable_topic = re.sub(r"\s+", " ", readable_topic).strip()
+        yt_title_hint = get_yt_title_formulas_prompt_hint()
         prompt = f"""
 Anda adalah pakar strategi konten YouTube Shorts kreatif untuk channel **Islamic K1** (https://www.youtube.com/@islamick1832).
 Video Shorts ini membahas topik santai/hiburan/koleksi seperti **mainan, karakter pahlawan, superhero, action figure, teknologi keren, cerita karakter, atau topik populer** sesuai isi video.
@@ -444,10 +420,12 @@ Durasi video: {trimmed_duration:.1f} detik.
 Berikut adalah transkrip ber-timestamp dari isi video tersebut:
 {transcript_summary_text}
 
+{yt_title_hint}
+
 TUGAS ANDA (Kembalikan HANYA dalam format JSON valid sesuai skema):
 1. `title`: Buat judul YouTube Shorts bahasa Indonesia yang SANGAT MENARIK, seru, memancing rasa ingin tahu (CTR tinggi agar penonton menonton sampai habis), natural, jujur sesuai isi video, TANPA tanda hubung slug seperti `-` atau `;` dari nama file, maksimal 82 karakter, TANPA menulis `#Shorts` (sistem akan menambahkan `#Shorts` otomatis di akhir).
    Contoh gaya judul yang bagus:
-   - "Rahasia Partikel Pym Ant-Man: Kok Bisa Mengecil Sekecil Semut?!"
+   - "Rahasia Partikel Pym Ant-Man: Kok Bisa Mengecil Sekecil Semut?"
    - "Vibranium vs Adamantium vs Uru: Logam Mana yang Paling Kuat di Marvel?"
    - "Jenius! Begini Cara Kerja Web Shooter Spider-Man Menembakkan Jaring Super Kuat"
 2. `thumbnail_hook`: Teks singkat 3-5 kata yang seru sesuai topik video.
@@ -502,13 +480,13 @@ TUGAS ANDA (Kembalikan HANYA dalam format JSON valid sesuai skema):
 1. `title`: Judul YouTube bahasa Indonesia (maksimal 75 karakter, TANPA menulis kode kelas/bab di akhir karena sistem akan otomatis menambahkan akhiran seragam seperti `I PAIBP 5 I Bab 1` atau `I Fikih 5 I Bab 1`) yang sesuai dengan topik "{original_filename}", menarik perhatian keluarga & pelajar Muslim, memancing rasa ingin tahu secara positif (CTR tinggi), jujur sesuai isi materi, Islami, dan 100% mematuhi aturan YouTube.
 2. `thumbnail_hook`: Teks singkat 3-6 kata yang kuat untuk dipasang di gambar Thumbnail (contoh: "PANDUAN PUASA SUNAH & HIKMAHNYA").
 3. `thumbnail_badge`: Kategori singkat 2-4 kata untuk label atas Thumbnail (contoh: "PAI KELAS 6 • ISLAMIC K1").
-4. `description_paragraphs`: Buat minimal 3 paragraf deskripsi yang rapi, hangat, menginspirasi keluarga Muslim, dan tertata dengan baik:
-   - Paragraf 1 WAJIB diawali dengan salam lengkap: "Assalamu'alaikum Warahmatullahi Wabarakatuh." lalu memperkenalkan topik video dengan hangat kepada keluarga Muslim.
+4. `description_paragraphs`: Buat minimal 3 paragraf deskripsi yang rapi, hangat, alami seperti tulisan manusia (`yt-human`), menginspirasi keluarga Muslim, dan tertata dengan baik:
+   - Paragraf 1 WAJIB diawali dengan salam lengkap: "Assalamu'alaikum Warahmatullahi Wabarakatuh." lalu LANGSUNG sebutkan inti topik & kata kunci utama di kalimat pertama (150 karakter pertama sebelum batas `...more` YouTube, tanpa klise AI seperti "Di era modern ini" atau "Selamat datang di alur cerita").
    - Paragraf 2 berisi ulasan mendalam mengenai materi, manfaat, dan poin-poin hikmah penting yang dibahas di dalam video.
    - Paragraf 3 berisi ajakan mengamalkan ilmu dalam kehidupan sehari-hari, ajakan ramah untuk Subscribe & membagikan video channel Islamic K1, serta WAJIB diakhiri dengan doa dan salam penutup: "Wassalamu'alaikum Warahmatullahi Wabarakatuh."
 5. `chapters`: {timeline_instruction}
    - Chapter pertama WAJIB dimulai pada `time_seconds`: 0.
-   - Urutkan `time_seconds` secara kronologis berdasarkan transkrip di atas dan pastikan tidak melebihi {int(trimmed_duration - 5)} detik.
+   - Urutkan `time_seconds` secara kronologis dengan jarak minimal 10 detik antar-chapter dan pastikan tidak melebihi {max(0, int(trimmed_duration - 10))} detik.
 6. `hashtags`: Buat 6 hingga 8 hashtag Islami yang paling relevan (diawali `#`, tanpa spasi, contoh: `["#IslamicK1", "#KeluargaMuslim", "#PendidikanAgamaIslam"]`). Jangan lebih dari 8 hashtag agar 100% aman dari kebijakan anti-spam YouTube.
 7. `tags`: Buat 10 hingga 14 kata kunci pencarian YouTube yang relevan (total di bawah 400 karakter).
 8. `playlist_name`: Jika nama file menyebutkan kelas (misal "PAI 6", "PAI 7", "PAI 8", "PAI 9"), tulis kelasnya (contoh: "PAI SD Kelas 6 (K13 & Merdeka)", "PAI SMP Kelas 7 (K13 & Merdeka)", "PAI SMP Kelas 8 (K13 & Merdeka)").
@@ -657,9 +635,10 @@ Kembalikan output dalam JSON murni dengan struktur persis:
         ai_gen_title = re.sub(r"\s*#shorts\b.*$", "", ai_gen_title, flags=re.IGNORECASE).strip()
         if not ai_gen_title or len(ai_gen_title) < 8 or "-" in ai_gen_title and " " not in ai_gen_title:
             ai_gen_title = f"Fakta Seru {readable_topic.title()} yang Jarang Diketahui!"
+        ai_gen_title = sanitize_and_check_youtube_title(ai_gen_title, is_ai_shorts=True)
         data["title"] = ai_gen_title[:88]
 
-        paragraphs = data.get("description_paragraphs", [])
+        paragraphs = humanize_narrative_paragraphs(data.get("description_paragraphs", []), lang="id")
         if not paragraphs or len(paragraphs) < 2:
             paragraphs = [
                 f"Yuk simak keseruan {readable_topic} di video Shorts kali ini! Kita bahas hal-hal menarik seputar karakter, mainan, dan cerita seru yang bikin penasaran.",
@@ -678,10 +657,16 @@ Kembalikan output dalam JSON murni dengan struktur persis:
             f"Tulis pendapatmu atau request karakter/mainan favoritmu di kolom komentar! 👇"
         )
         body_desc = "\n\n".join(paragraphs)
-        full_description = f"{call_to_comment_top}\n\n{body_desc}\n\n{hashtags_str}"
+        full_description = sanitize_youtube_description(
+            f"{call_to_comment_top}\n\n{body_desc}\n\n{hashtags_str}",
+            max_len=4900,
+        )
         timeline_str = ""
+        data["tags"] = sanitize_and_trim_youtube_tags(
+            data.get("tags", ["Shorts", "YouTubeShorts", "Mainan", "Karakter Pahlawan", "IslamicK1"])
+        )
     else:
-        paragraphs = data.get("description_paragraphs", [])
+        paragraphs = humanize_narrative_paragraphs(data.get("description_paragraphs", []), lang="id")
         if len(paragraphs) < 3:
             paragraphs = [
                 "Assalamu'alaikum Warahmatullahi Wabarakatuh.\nSelamat datang kembali di channel Islamic K1, ruang belajar dan inspirasi penuh berkah untuk keluarga Muslim.",
@@ -718,15 +703,24 @@ Kembalikan output dalam JSON murni dengan struktur persis:
                 f"Yuk tulis jawabanmu di kolom komentar! 👇"
             )
 
-        full_description = (
-            f"{call_to_comment_top}\n\n"
-            f"{opening_and_body}\n\n"
+        timeline_section = (
             f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
             f"📌 TIMELINE / CHAPTER PEMBAHASAN:\n"
             f"{timeline_str}\n"
+            if timeline_str
+            else ""
+        )
+        full_description = sanitize_youtube_description(
+            f"{call_to_comment_top}\n\n"
+            f"{opening_and_body}\n\n"
+            f"{timeline_section}"
             f"{promo_block}\n\n"
             f"{closing_paragraph}\n\n"
-            f"{hashtags_str}"
+            f"{hashtags_str}",
+            max_len=4900,
+        )
+        data["tags"] = sanitize_and_trim_youtube_tags(
+            data.get("tags", ["Islamic K1", "Keluarga Muslim", "Pendidikan Agama Islam", "Kajian Islam"])
         )
 
     data["full_description"] = full_description
@@ -749,7 +743,7 @@ Kembalikan output dalam JSON murni dengan struktur persis:
                     pass
         except Exception:
             pass
-    data["localizations"] = locs
+    data["localizations"] = humanize_localizations_map(locs, is_ai_shorts=shorts_general_mode)
     return data
 
 
@@ -769,16 +763,17 @@ def generate_complete_metadata_from_title_or_image(
     clean_base = os.path.splitext(title_or_filename)[0]
     clean_base = re.sub(r"[_\-]+", " ", clean_base).strip()
 
+    shorts_hint_block = f"\n{get_yt_title_formulas_prompt_hint()}\n" if is_shorts else ""
     prompt = f"""
 Anda adalah pakar konten dakwah & edukasi Islami untuk channel YouTube resmi **Islamic K1** (@islamick1832).
 Sumber konten: "{clean_base}" (Durasi: {duration:.1f} detik, Mode Shorts: {is_shorts}).
 Jika ada gambar terlampir, baca teks/pesan Islami di dalam gambar tersebut secara akurat.
-
+{shorts_hint_block}
 TUGAS ANDA:
 Susun JSON murni berisi:
 1. `title`: Judul YouTube Islami yang menarik (maks 85 karakter{', akhiri dengan #Shorts' if is_shorts else ''}).
-2. `description_paragraphs`: Array berisi tepat 3 paragraf:
-   - Paragraf 1 WAJIB diawali "Assalamu'alaikum Warahmatullahi Wabarakatuh." dan memperkenalkan isi materi dengan hangat untuk keluarga Muslim.
+2. `description_paragraphs`: Array berisi tepat 3 paragraf (gaya bahasa alami manusia, tanpa klise AI):
+   - Paragraf 1 WAJIB diawali "Assalamu'alaikum Warahmatullahi Wabarakatuh." dan langsung memperkenalkan inti materi & kata kunci utama untuk keluarga Muslim.
    - Paragraf 2 mengulas hikmah, pelajaran penting, atau kandungan materi secara mendalam.
    - Paragraf 3 berisi kesimpulan, doa kebaikan, ajakan Subscribe channel Islamic K1, dan WAJIB diakhiri "Wassalamu'alaikum Warahmatullahi Wabarakatuh."
 3. `chapters`: Array minimal 3 titik waktu `[{{"time_seconds": 0, "title": "..."}}, ...]` yang proporsional dengan durasi {duration:.1f} detik.
@@ -838,9 +833,9 @@ Kembalikan HANYA JSON murni.
             title_final = f"{title_final[:82]} #Shorts"
     if is_shorts and "#shorts" not in title_final.lower():
         title_final = f"{title_final[:88]} #Shorts"
-    data["title"] = title_final[:100]
+    data["title"] = sanitize_and_check_youtube_title(title_final, is_ai_shorts=is_shorts)
 
-    paragraphs = data.get("description_paragraphs", [])
+    paragraphs = humanize_narrative_paragraphs(data.get("description_paragraphs", []), lang="id")
     if len(paragraphs) < 3:
         paragraphs = [
             f"Assalamu'alaikum Warahmatullahi Wabarakatuh.\nSelamat datang di channel resmi Islamic K1. Pada kesempatan penuh berkah ini, mari kita simak bersama pembahasan dan inspirasi Islami mengenai {clean_base}.",
@@ -852,7 +847,7 @@ Kembalikan HANYA JSON murni.
     if "wassalamu" not in paragraphs[-1].lower():
         paragraphs[-1] = paragraphs[-1] + "\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh."
 
-    timeline_str = validate_youtube_timeline(data.get("chapters", []), max(15.0, duration))
+    timeline_str = validate_youtube_timeline(data.get("chapters", []), duration)
     hashtags = data.get("hashtags", ["#IslamicK1", "#KeluargaMuslim", "#EdukasiIslami", "#BelajarMengaji"])
     if is_shorts and "#Shorts" not in hashtags:
         hashtags.insert(0, "#Shorts")
@@ -874,19 +869,28 @@ Kembalikan HANYA JSON murni.
             f"💬 PERTANYAAN & DISKUSI HARI INI: Apa pelajaran terpenting dari {clean_topic_q[:65]} yang sudah kamu amalkan? "
             f"Yuk tulis jawabanmu di kolom komentar! 👇"
         )
-    full_description = (
-        f"{call_to_comment_top}\n\n"
-        f"{paragraphs[0]}\n\n"
-        f"{paragraphs[1]}\n\n"
+    timeline_section = (
         f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
         f"📌 TIMELINE / CHAPTER PEMBAHASAN:\n"
         f"{timeline_str}\n"
+        if timeline_str
+        else ""
+    )
+    full_description = sanitize_youtube_description(
+        f"{call_to_comment_top}\n\n"
+        f"{paragraphs[0]}\n\n"
+        f"{paragraphs[1]}\n\n"
+        f"{timeline_section}"
         f"{promo_block}\n\n"
         f"{paragraphs[-1]}\n\n"
-        f"{hashtags_str}"
+        f"{hashtags_str}",
+        max_len=4900,
     )
     data["full_description"] = full_description
     data["timeline_text"] = timeline_str
+    data["tags"] = sanitize_and_trim_youtube_tags(
+        data.get("tags", ["IslamicK1", "Keluarga Muslim", "Edukasi Islami", "Belajar Mengaji"])
+    )
 
     locs = data.get("localizations") or {}
     target_langs = ["en", "ar", "ms", "tr", "ur", "fr", "de", "es", "ru"]
@@ -903,5 +907,5 @@ Kembalikan HANYA JSON murni.
                     pass
         except Exception:
             pass
-    data["localizations"] = locs
+    data["localizations"] = humanize_localizations_map(locs, is_ai_shorts=is_shorts)
     return data
