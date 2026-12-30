@@ -72,6 +72,13 @@ from ai_metadata_generator import (
     generate_complete_metadata_from_title_or_image,
     get_islamic_k1_promo_and_donation_block,
 )
+from yt_agent_quality import (
+    humanize_localizations_map,
+    humanize_text_by_lang,
+    sanitize_and_check_youtube_title,
+    sanitize_and_trim_youtube_tags,
+    sanitize_youtube_description,
+)
 from book_cover_helper import (
     parse_textbook_metadata,
     format_uniform_youtube_title,
@@ -1431,14 +1438,15 @@ def process_image_shorts_queue(
                     is_shorts=True,
                 )
 
-                kitab_pub_iso = compute_kitab_weekly_publish_time_utc(
-                    filename=img_f["name"],
-                    raw_title=ai_data["title"],
-                    history_data=history_data,
-                    is_shorts=True,
+                clean_img_short_title = sanitize_and_check_youtube_title(ai_data["title"], is_ai_shorts=True)
+                ai_data["title"] = clean_img_short_title
+
+                is_kitab_or_muawiyah = (
+                    determine_kitab_schedule_weekday(img_f["name"], clean_img_short_title) is not None
+                    or parse_muawiyah_episode(img_f["name"], clean_img_short_title) is not None
                 )
-                if kitab_pub_iso:
-                    publish_at_iso = kitab_pub_iso
+                if is_kitab_or_muawiyah:
+                    publish_at_iso = None
                 else:
                     publish_at_iso = compute_next_prime_time_utc(
                         recommended_slot="SIANG",
@@ -1446,28 +1454,38 @@ def process_image_shorts_queue(
                         history_data=history_data,
                     )
                 md5_ref = (img_f.get("md5Checksum") or img_f["id"])[:10]
-                full_description = f"{ai_data['full_description']}\n\n[Ref:IMG_{md5_ref}]"
+                full_description = sanitize_youtube_description(
+                    f"{ai_data['full_description']}\n\n[Ref:IMG_{md5_ref}]",
+                    max_len=4900,
+                )
 
-                locs = ai_data.get("localizations", {})
-                locs["id"] = {"title": ai_data["title"][:100], "description": full_description[:4900]}
+                locs = humanize_localizations_map(ai_data.get("localizations", {}), is_ai_shorts=True)
+                locs["id"] = {"title": clean_img_short_title, "description": full_description}
+                tags_img = sanitize_and_trim_youtube_tags(
+                    ai_data.get("tags", ["IslamicK1", "Shorts", "BelajarMengaji"])[:12]
+                    + ["Shorts", "YouTubeShorts", "IslamicK1"]
+                )
+
+                img_status_dict: Dict[str, Any] = {
+                    "privacyStatus": "private",
+                    "selfDeclaredMadeForKids": False,
+                    "containsSyntheticMedia": True,
+                    "embeddable": True,
+                    "publicStatsViewable": True,
+                }
+                if publish_at_iso:
+                    img_status_dict["publishAt"] = publish_at_iso
 
                 video_body = {
                     "snippet": {
-                        "title": ai_data["title"][:100],
-                        "description": full_description[:4900],
-                        "tags": (ai_data.get("tags", ["IslamicK1", "Shorts", "BelajarMengaji"])[:12] + ["Shorts", "YouTubeShorts", "IslamicK1"]),
+                        "title": clean_img_short_title,
+                        "description": full_description,
+                        "tags": tags_img,
                         "categoryId": "27",
                         "defaultLanguage": "id",
                         "defaultAudioLanguage": "id",
                     },
-                    "status": {
-                        "privacyStatus": "private",
-                        "publishAt": publish_at_iso,
-                        "selfDeclaredMadeForKids": False,
-                        "containsSyntheticMedia": True,
-                        "embeddable": True,
-                        "publicStatsViewable": True,
-                    },
+                    "status": img_status_dict,
                     "localizations": locs,
                 }
 
@@ -1507,7 +1525,7 @@ def process_image_shorts_queue(
                 }
                 existing_yt_videos.append({"video_id": vid_id, "title": ai_data["title"], "description": full_description})
                 history_data["cached_youtube_videos"] = existing_yt_videos
-                if not kitab_pub_iso and publish_at_iso:
+                if not is_kitab_or_muawiyah and publish_at_iso:
                     history_data["last_scheduled_iso"] = publish_at_iso
                 history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
 
@@ -1602,16 +1620,21 @@ def upgrade_legacy_channel_videos_metadata(
             if ref_match and ref_match.group(0) not in new_desc:
                 new_desc = f"{new_desc}\n\n{ref_match.group(0)}"
 
-            snippet["description"] = new_desc[:4900]
+            snippet["title"] = sanitize_and_check_youtube_title(snippet.get("title", cur_title), is_ai_shorts=False)
+            snippet["description"] = sanitize_youtube_description(new_desc, max_len=4900)
             if not snippet.get("tags") or len(snippet.get("tags", [])) < 5:
-                snippet["tags"] = ai_meta.get("tags", ["IslamicK1", "BelajarMengaji", "KeluargaMuslim", "EdukasiIslami"])[:15]
+                raw_up_tags = ai_meta.get("tags", ["IslamicK1", "BelajarMengaji", "KeluargaMuslim", "EdukasiIslami"])
+            else:
+                raw_up_tags = snippet.get("tags", [])
+            snippet["tags"] = sanitize_and_trim_youtube_tags(raw_up_tags)
             snippet["defaultLanguage"] = "id"
             snippet["defaultAudioLanguage"] = "id"
 
             locs = v_obj.get("localizations") or {}
             for lg, lval in (ai_meta.get("localizations") or {}).items():
                 locs[lg] = lval
-            locs["id"] = {"title": snippet["title"][:100], "description": snippet["description"][:4900]}
+            locs = humanize_localizations_map(locs, is_ai_shorts=False)
+            locs["id"] = {"title": snippet["title"], "description": snippet["description"]}
 
             youtube.videos().update(
                 part="snippet,localizations",
@@ -1703,7 +1726,7 @@ def _generate_polite_islamic_comment_reply(author_name: str, comment_text: str, 
             contents=prompt,
             config=types.GenerateContentConfig(temperature=0.35),
         )
-        reply = (resp.text or "").strip().strip('"')
+        reply = humanize_text_by_lang((resp.text or "").strip().strip('"'), lang="id")
         if len(reply) >= 25:
             return reply[:480]
     except Exception:
@@ -2038,6 +2061,7 @@ def process_image_and_audio_queue(
                 uniform_title = format_uniform_youtube_title(ai_data["title"], aud_f["name"])
                 if is_vert_short and "#shorts" not in uniform_title.lower():
                     uniform_title = f"{uniform_title[:88]} #Shorts"
+                uniform_title = sanitize_and_check_youtube_title(uniform_title, is_ai_shorts=False)
                 ai_data["title"] = uniform_title
 
                 is_kitab_or_muawiyah = (
@@ -2053,13 +2077,17 @@ def process_image_and_audio_queue(
                         history_data=history_data,
                     )
                 md5_ref = (aud_f.get("md5Checksum") or aud_f["id"])[:10]
-                full_description = f"{ai_data['full_description']}\n\n[Ref:M4A_{md5_ref}]"
+                full_description = sanitize_youtube_description(
+                    f"{ai_data['full_description']}\n\n[Ref:M4A_{md5_ref}]",
+                    max_len=4900,
+                )
 
-                locs = ai_data.get("localizations", {})
-                locs["id"] = {"title": uniform_title[:100], "description": full_description[:4900]}
-                tags_list = ai_data.get("tags", ["IslamicK1", "Keluarga Muslim", "Kajian Islam"])[:13]
+                locs = humanize_localizations_map(ai_data.get("localizations", {}), is_ai_shorts=False)
+                locs["id"] = {"title": uniform_title, "description": full_description}
+                tags_list = list(ai_data.get("tags", ["IslamicK1", "Keluarga Muslim", "Kajian Islam"]))
                 if is_vert_short and "Shorts" not in tags_list:
                     tags_list.extend(["Shorts", "YouTubeShorts"])
+                tags_list = sanitize_and_trim_youtube_tags(tags_list)
 
                 status_dict: Dict[str, Any] = {
                     "privacyStatus": "private",
@@ -2073,9 +2101,9 @@ def process_image_and_audio_queue(
 
                 video_body = {
                     "snippet": {
-                        "title": uniform_title[:100],
-                        "description": full_description[:4900],
-                        "tags": tags_list[:15],
+                        "title": uniform_title,
+                        "description": full_description,
+                        "tags": tags_list,
                         "categoryId": "27",
                         "defaultLanguage": "id",
                         "defaultAudioLanguage": "id",
@@ -2286,7 +2314,7 @@ def process_shorts_3min_queue(
                     ai_hook_title = f"Fakta Seru {clean_stem} yang Jarang Diketahui!"
                 if len(ai_hook_title) > 88:
                     ai_hook_title = ai_hook_title[:88].rsplit(" ", 1)[0].rstrip(" ,-:(")
-                uniform_title = f"{ai_hook_title} #Shorts"
+                uniform_title = sanitize_and_check_youtube_title(f"{ai_hook_title} #Shorts", is_ai_shorts=True)
                 ai_data["title"] = uniform_title
 
                 # Jadwal tayang khusus Shorts (06:30, 15:30, 20:30 WIB) dibedakan dari jadwal video biasa
@@ -2296,15 +2324,17 @@ def process_shorts_3min_queue(
                 full_description = f"{ai_data['full_description']}\n\n[Ref:S3M_{md5_ref}]"
                 if "#shorts" not in full_description.lower():
                     full_description = f"{full_description}\n#Shorts #IslamicK1"
+                full_description = sanitize_youtube_description(full_description, max_len=4900)
 
-                localizations_map = ai_data.get("localizations", {})
+                localizations_map = humanize_localizations_map(ai_data.get("localizations", {}), is_ai_shorts=True)
                 localizations_map["id"] = {
-                    "title": uniform_title[:100],
-                    "description": full_description[:4900],
+                    "title": uniform_title,
+                    "description": full_description,
                 }
-                tags_list = ai_data.get("tags", ["IslamicK1", "Shorts", "Mainan", "KarakterPahlawan"])[:13]
+                tags_list = list(ai_data.get("tags", ["IslamicK1", "Shorts", "Mainan", "KarakterPahlawan"]))
                 if "Shorts" not in tags_list:
                     tags_list.extend(["Shorts", "YouTubeShorts"])
+                tags_list = sanitize_and_trim_youtube_tags(tags_list)
 
                 status_dict: Dict[str, Any] = {
                     "privacyStatus": "private",
@@ -2318,9 +2348,9 @@ def process_shorts_3min_queue(
 
                 video_body = {
                     "snippet": {
-                        "title": uniform_title[:100],
-                        "description": full_description[:4900],
-                        "tags": tags_list[:15],
+                        "title": uniform_title,
+                        "description": full_description,
+                        "tags": tags_list,
                         "categoryId": "24",
                         "defaultLanguage": "id",
                         "defaultAudioLanguage": "id",
@@ -2569,6 +2599,7 @@ def run_queue_pipeline():
                 uniform_title = format_uniform_youtube_title(ai_data["title"], target_file["name"])
                 if is_vert_nlm and "#shorts" not in uniform_title.lower():
                     uniform_title = f"{uniform_title[:88]} #Shorts"
+                uniform_title = sanitize_and_check_youtube_title(uniform_title, is_ai_shorts=False)
                 ai_data["title"] = uniform_title
 
                 is_kitab_or_muawiyah = (
@@ -2587,16 +2618,18 @@ def run_queue_pipeline():
                 full_description = f"{ai_data['full_description']}\n\n[Ref:{md5_ref}]"
                 if is_vert_nlm and "#shorts" not in full_description.lower():
                     full_description = f"{full_description}\n#Shorts #IslamicK1"
+                full_description = sanitize_youtube_description(full_description, max_len=4900)
 
-                localizations_map = ai_data.get("localizations", {})
+                localizations_map = humanize_localizations_map(ai_data.get("localizations", {}), is_ai_shorts=False)
                 localizations_map["id"] = {
-                    "title": uniform_title[:100],
-                    "description": full_description[:4900],
+                    "title": uniform_title,
+                    "description": full_description,
                 }
 
-                tags_list = ai_data.get("tags", ["IslamicK1", "Keluarga Muslim", "Kajian Islam"])[:13]
+                tags_list = list(ai_data.get("tags", ["IslamicK1", "Keluarga Muslim", "Kajian Islam"]))
                 if is_vert_nlm and "Shorts" not in tags_list:
                     tags_list.extend(["Shorts", "YouTubeShorts"])
+                tags_list = sanitize_and_trim_youtube_tags(tags_list)
 
                 status_dict_nlm: Dict[str, Any] = {
                     "privacyStatus": "private",
@@ -2610,9 +2643,9 @@ def run_queue_pipeline():
 
                 video_body = {
                     "snippet": {
-                        "title": uniform_title[:100],
-                        "description": full_description[:4900],
-                        "tags": tags_list[:15],
+                        "title": uniform_title,
+                        "description": full_description,
+                        "tags": tags_list,
                         "categoryId": "27",
                         "defaultLanguage": "id",
                         "defaultAudioLanguage": "id",
