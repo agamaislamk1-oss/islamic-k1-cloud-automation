@@ -401,6 +401,149 @@ def sanitize_and_trim_youtube_tags(tags: List[str], max_chars: int = 480) -> Lis
     return cleaned
 
 
+def parse_iso8601_duration_seconds(iso_dur: str) -> float:
+    """Mengubah durasi ISO-8601 YouTube (misal `PT1H22M15S`, `PT4M5S`, `PT45S`) menjadi total detik akurat."""
+    if not iso_dur:
+        return 180.0
+    m_hr = re.search(r"(\d+)H", iso_dur)
+    m_min = re.search(r"(\d+)M", iso_dur)
+    m_sec = re.search(r"(\d+)S", iso_dur)
+    total = (
+        (int(m_hr.group(1)) * 3600 if m_hr else 0)
+        + (int(m_min.group(1)) * 60 if m_min else 0)
+        + (int(m_sec.group(1)) if m_sec else 0)
+    )
+    return float(total) if total > 0 else 180.0
+
+
+_STRUCTURED_LINE_PREFIXES = (
+    "━", "📌", "🎮", "👉", "📝", "1.", "2.", "3.",
+    "📖", "📗", "📘", "📙", "🤝", "Silahkan klik",
+    "Tim Islamic K1", "Instagram :", "YouTube :",
+    "Islamic Studies - Buku Catatan", "Bantu anak & santri",
+    "[Ref:", "#", "💬",
+)
+
+
+def polish_existing_youtube_description(
+    live_desc: str,
+    live_title: str,
+    duration_sec: float,
+    specific_wordwall_url: str = "",
+    is_general_short: bool = False,
+) -> str:
+    """
+    Memoles otomatis deskripsi video yang SUDAH TAYANG / SUDAH TERJADWAL di YouTube (`Step 6B`):
+    1. Menghapus kalimat lama yang menjanjikan hadiah/apresiasi spesial (jika masih ada di video lama).
+    2. Mengganti/menghapus link umum `wordwall.net/teacher/35799213`, DAN menyisipkan otomatis blok
+       Kuis Wordwall spesifik (`/resource/<id>/<slug>`) pada video pelajaran/kajian lama yang kuisnya baru tersedia!
+       (TIDAK menyentuh video Shorts hiburan/mainan `is_general_short=True`).
+    3. Memeriksa & memperbaiki otomatis blok Timeline/Chapters dengan `seocheck.chapters()` (misal chapter terakhir
+       `< 10` detik dari akhir video atau jarak `< 10` detik yang membuat chapter bar YouTube gagal muncul).
+    4. Menghaluskan paragraf narasi dengan `yt-human` TANPA merusak garis `━━━`, link Buku Mengaji, salam, atau `[Ref:...]`.
+    """
+    if not live_desc or not live_desc.strip():
+        return ""
+
+    desc = live_desc
+
+    # 1. Hapus janji hadiah/apresiasi lama jika ada pada video lama sebelum aturan 1 Des 2026
+    desc = re.sub(
+        r"[ \t]*Komentar dan skor terbaik akan mendapatkan apresiasi spesial dari Tim Islamic K1!?\s*",
+        " ",
+        desc,
+        flags=re.IGNORECASE,
+    )
+
+    # 2. Bersihkan link Wordwall generik teacher/35799213
+    if "wordwall.net/teacher/35799213" in desc.lower():
+        if (not is_general_short) and specific_wordwall_url and "/resource/" in specific_wordwall_url:
+            desc = re.sub(
+                r"https?://wordwall\.net/teacher/35799213/?",
+                specific_wordwall_url,
+                desc,
+                flags=re.IGNORECASE,
+            )
+        else:
+            desc = re.sub(
+                r"(?:━+\s*\n)?🎮\s*UJI PEMAHAMANMU[\s\S]*?wordwall\.net/teacher/35799213[\s\S]*?(?=\n━+\s*\n📖|\n📖|\n━+\s*\n🤝|\n\n|$)",
+                "",
+                desc,
+                flags=re.IGNORECASE,
+            )
+            desc = re.sub(r"^.*wordwall\.net/teacher/35799213.*$\n?", "", desc, flags=re.IGNORECASE | re.MULTILINE)
+            desc = re.sub(r"\s*&\s*skor\s+Kuis\s+Wordwall-mu", "", desc, flags=re.IGNORECASE)
+
+    # 3. Sisipkan kuis spesifik Wordwall baru jika video reguler belum punya link `/resource/` tetapi kuisnya sekarang sudah ada!
+    if (
+        not is_general_short
+        and specific_wordwall_url
+        and "/resource/" in specific_wordwall_url
+        and "wordwall.net/resource/" not in desc.lower()
+        and "📖 MILIKI BUKU CATATAN" in desc
+    ):
+        clean_t = re.sub(r"\s*#shorts\b.*$", "", (live_title or "materi video ini"), flags=re.IGNORECASE).strip()
+        ww_insert = (
+            "🎮 UJI PEMAHAMANMU — MAINKAN GAME KUIS INTERAKTIF (WORDWALL 25 SOAL):\n"
+            f"Sudah menyimak pembahasan {clean_t[:70]} sampai selesai? Yuk uji pemahamanmu lewat Gameshow Quiz (25 Soal Pilihan Ganda) di bawah ini:\n"
+            f"👉 Klik untuk Main Kuis Wordwall: {specific_wordwall_url}\n"
+            "📝 Yuk berlatih bersama:\n"
+            "1. Mainkan kuisnya sampai selesai untuk menguji pemahaman materi ini!\n"
+            "2. Bagikan skor hasil latihanmu atau hikmah yang kamu pelajari di kolom komentar agar kita bisa belajar bersama!\n"
+            "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+        )
+        desc = desc.replace("📖 MILIKI BUKU CATATAN", ww_insert + "📖 MILIKI BUKU CATATAN", 1)
+
+    # 4. Periksa & perbaiki otomatis blok Chapters dengan `seocheck.chapters()` jika bermasalah
+    dur_int = int(float(duration_sec or 180.0))
+    found_ch, probs_ch = seocheck.chapters(desc, length=dur_int)
+    if found_ch and probs_ch:
+        fixed_tl = validate_and_fix_seo_chapters(
+            [{"time_seconds": sec, "title": name} for sec, name in found_ch],
+            float(dur_int),
+        )
+        out_lines = []
+        replaced_block = False
+        i_ln = 0
+        raw_lines = desc.splitlines()
+        while i_ln < len(raw_lines):
+            ln = raw_lines[i_ln]
+            if seocheck.STAMP.match(ln):
+                if not replaced_block:
+                    if fixed_tl:
+                        out_lines.extend(fixed_tl.splitlines())
+                    elif out_lines and "📌 TIMELINE" in out_lines[-1]:
+                        out_lines.pop()
+                        if out_lines and out_lines[-1].strip().startswith("━"):
+                            out_lines.pop()
+                    replaced_block = True
+                i_ln += 1
+                continue
+            out_lines.append(ln)
+            i_ln += 1
+        desc = "\n".join(out_lines)
+
+    # 5. Haluskan baris paragraf narasi dengan `yt-human` tanpa menyentuh baris terstruktur/link/divider
+    polished_lines = []
+    for ln in desc.splitlines():
+        stripped = ln.strip()
+        if not stripped:
+            polished_lines.append("")
+            continue
+        if (
+            stripped.startswith(_STRUCTURED_LINE_PREFIXES)
+            or seocheck.STAMP.match(stripped)
+            or "https://" in stripped
+            or "http://" in stripped
+        ):
+            clean_struct = "".join(ch for ch in ln if ch not in _UNIVERSAL_INVISIBLE_AI_CHARS)
+            polished_lines.append(_replace_angle_brackets(clean_struct))
+        else:
+            polished_lines.append(humanize_text_by_lang(stripped, lang="id"))
+
+    return sanitize_youtube_description("\n".join(polished_lines), max_len=4900)
+
+
 def sanitize_youtube_description(desc: str, max_len: int = 4900) -> str:
     """
     Memeriksa & mengamankan deskripsi YouTube sesuai `yt-seo` (`seocheck.py`) & aturan Islamic K1:
