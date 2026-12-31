@@ -560,25 +560,46 @@ def add_video_to_matching_playlists(youtube, video_id: str, original_filename: s
             print(f"[PERINGATAN] Gagal menambahkan ke playlist '{pl_title}': {e}")
 
 
+def is_bkab_website_material(filename: str, title: str = "") -> bool:
+    """
+    Mendeteksi apakah video merupakan materi pembelajaran website `bkab-game-edukasi`
+    (Fikih, Akidah Akhlak, Al-Qur'an Hadis, SKI, PAI/PAIBP, IPAS, Pendidikan Pancasila, atau Tafsir Surat).
+    Digunakan untuk mengaktifkan jadwal Opsi A (6 slot/hari: 05:00, 06:30, 12:00, 15:30, 19:00, 20:30 WIB).
+    """
+    comb = f"{filename or ''} {title or ''}".lower()
+    if determine_kitab_schedule_weekday(filename or "", title or "") is not None:
+        return False
+    if parse_muawiyah_episode(filename or "", title or "") is not None:
+        return False
+    return bool(
+        re.search(
+            r"\b(?:fi[kq]ih|akidah\s+akhlak|al[- ]?qur.?an\s+hadis|ski|sejarah\s+kebudayaan\s+islam|"
+            r"pai\s*k13|paibp|ipas|pancasila|tafsir\s+surat|tafsir\s+surah)\b",
+            comb,
+        )
+    )
+
+
 def compute_next_prime_time_utc(
     recommended_slot: str,
     last_scheduled_iso: Optional[str],
     history_data: Optional[Dict[str, Any]] = None,
+    use_opsi_a_6slots: bool = False,
 ) -> str:
     """
     Menentukan waktu tayang terjadwal (Scheduled Publish) pada jam Prime Time Keluarga Muslim (WIB / UTC+7):
-    - SUBUH: 05:00 WIB (22:00 UTC hari sebelumnya)
-    - SIANG: 12:00 WIB (05:00 UTC)
-    - MALAM: 19:00 WIB (12:00 UTC)
+    - Standar (3 slot/hari): 05:00, 12:00, 19:00 WIB
+    - Opsi A Website `bkab-game-edukasi` (6 slot/hari, `use_opsi_a_6slots=True`):
+      05:00, 06:30, 12:00, 15:30, 19:00, 20:30 WIB (memanfaatkan slot Shorts yang kosong tanpa spam notifikasi!)
     PENTING (Sesuai Instruksi Poin 4):
-    - Jadwal video selain Seri Kitab TIDAK terpengaruh oleh jadwal Seri Kitab (18.30 WIB).
-    - Otomatis mengisi slot 05:00, 12:00, 19:00 WIB yang masih kosong secara berurutan tanpa ada tanggal/jam yang terlewati!
+    - Jadwal video selain Seri Kitab TIDAK terpengaruh oleh jadwal Seri Kitab (18.30 WIB) maupun Muawiyah (05.30 WIB).
+    - Otomatis mengisi slot kosong paling awal secara berurutan tanpa ada tanggal/jam yang terlewati!
     """
     now_wib = datetime.now(TZ_WIB)
     prime_hours = [5, 12, 19]
+    slot_hm_list = [(5, 0), (6, 30), (12, 0), (15, 30), (19, 0), (20, 30)] if use_opsi_a_6slots else [(5, 0), (12, 0), (19, 0)]
 
     if history_data is not None:
-        # Kumpulkan seluruh slot 05:00, 12:00, 19:00 WIB yang sudah terisi oleh video NON-KITAB yang masih aktif
         occupied_wib_slots = set()
         for _, info in history_data.get("uploaded_files", {}).items():
             if not info.get("youtube_video_id"):
@@ -610,14 +631,13 @@ def compute_next_prime_time_utc(
                 except Exception:
                     pass
 
-        # Mulai pengecekan langsung dari hari ini (now_wib) agar apabila di satu hari belum ada video
-        # pada jam 05:00, 12:00, atau 19:00 WIB, slot kosong tersebut langsung terisi lebih dulu!
+        # Mulai pengecekan langsung dari hari ini (now_wib) agar slot kosong paling awal langsung terisi!
         start_day = now_wib.replace(hour=0, minute=0, second=0, microsecond=0)
 
         for d_offset in range(0, 400):
             day_dt = start_day + timedelta(days=d_offset)
-            for h in prime_hours:
-                cand_wib = day_dt.replace(hour=h, minute=0, second=0, microsecond=0)
+            for hr, mn in slot_hm_list:
+                cand_wib = day_dt.replace(hour=hr, minute=mn, second=0, microsecond=0)
                 if cand_wib <= now_wib + timedelta(minutes=30):
                     continue
                 slot_key = cand_wib.strftime("%Y-%m-%d %H:%M")
@@ -2251,6 +2271,7 @@ def process_image_and_audio_queue(
                         recommended_slot=ai_data.get("recommended_publish_slot", "MALAM"),
                         last_scheduled_iso=history_data.get("last_scheduled_iso"),
                         history_data=history_data,
+                        use_opsi_a_6slots=is_bkab_website_material(aud_f["name"], uniform_title),
                     )
                 md5_ref = (aud_f.get("md5Checksum") or aud_f["id"])[:10]
                 full_description = sanitize_youtube_description(
@@ -2789,6 +2810,7 @@ def run_queue_pipeline():
                         recommended_slot=ai_data.get("recommended_publish_slot", "MALAM"),
                         last_scheduled_iso=history_data.get("last_scheduled_iso"),
                         history_data=history_data,
+                        use_opsi_a_6slots=is_bkab_website_material(target_file["name"], uniform_title),
                     )
                 md5_ref = (target_file.get("md5Checksum") or target_file["id"])[:10]
                 full_description = f"{ai_data['full_description']}\n\n[Ref:{md5_ref}]"
