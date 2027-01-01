@@ -151,7 +151,8 @@
     "11_7": "https://wordwall.net/resource/126830356/fikih-ma-kelas-11-bab-7-ilmu-mawaris-wasiat-dalam-islam",
     "12_1": "https://wordwall.net/resource/126830407/fikih-ma-kelas-12-bab-1-konsep-usul-mendasari-hukum-islam-di",
     "12_2": "https://wordwall.net/resource/126830448/fikih-ma-kelas-12-bab-2-pahami-4-sumber-hukum-islam-yang",
-    "12_3": "https://wordwall.net/resource/126830494/fikih-ma-kelas-12-bab-3-memahami-hukum-mukhtalaf-fih-dan"
+    "12_3": "https://wordwall.net/resource/126830494/fikih-ma-kelas-12-bab-3-memahami-hukum-mukhtalaf-fih-dan",
+    "12_4": "https://wordwall.net/resource/126830537/fikih-ma-kelas-12-bab-4-memahami-aspek-aspek-hukum-syarak"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -3886,6 +3887,12 @@
       "id": "126830494",
       "title": "Fikih MA Kelas 12 Bab 3 - Memahami Hukum Mukhtalaf Fih dan Contoh",
       "url": "https://wordwall.net/resource/126830494/fikih-ma-kelas-12-bab-3-memahami-hukum-mukhtalaf-fih-dan",
+      "folder": "Fikih Kelas 12 MA"
+    },
+    {
+      "id": "126830537",
+      "title": "Fikih MA Kelas 12 Bab 4 - Memahami Aspek-Aspek Hukum Syarak",
+      "url": "https://wordwall.net/resource/126830537/fikih-ma-kelas-12-bab-4-memahami-aspek-aspek-hukum-syarak",
       "folder": "Fikih Kelas 12 MA"
     }
   ],
