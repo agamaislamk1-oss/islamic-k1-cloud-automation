@@ -143,7 +143,8 @@
     "10_11": "https://wordwall.net/resource/125567668",
     "10_12": "https://wordwall.net/resource/125567703",
     "11_1": "https://wordwall.net/resource/126830101/fikih-ma-kelas-11-bab-1-memahami-hukum-jinayah-keadilan-dalam",
-    "11_2": "https://wordwall.net/resource/126830163/fikih-ma-kelas-11-bab-2-memahami-makna-implikasi-hukum-hudud"
+    "11_2": "https://wordwall.net/resource/126830163/fikih-ma-kelas-11-bab-2-memahami-makna-implikasi-hukum-hudud",
+    "11_3": "https://wordwall.net/resource/126830213/fikih-ma-kelas-11-bab-3-pahami-hukum-bugat-ridah-untuk"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -3830,6 +3831,12 @@
       "id": "126830163",
       "title": "Fikih MA Kelas 11 Bab 2 - Memahami Makna & Implikasi Hukum Hudud dalam Islam",
       "url": "https://wordwall.net/resource/126830163/fikih-ma-kelas-11-bab-2-memahami-makna-implikasi-hukum-hudud",
+      "folder": "Fikih Kelas 11 MA"
+    },
+    {
+      "id": "126830213",
+      "title": "Fikih MA Kelas 11 Bab 3 - Pahami Hukum Bugat & Ridah untuk Menjaga Keimanan",
+      "url": "https://wordwall.net/resource/126830213/fikih-ma-kelas-11-bab-3-pahami-hukum-bugat-ridah-untuk",
       "folder": "Fikih Kelas 11 MA"
     }
   ],
