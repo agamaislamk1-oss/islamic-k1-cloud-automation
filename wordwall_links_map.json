@@ -144,7 +144,8 @@
     "10_12": "https://wordwall.net/resource/125567703",
     "11_1": "https://wordwall.net/resource/126830101/fikih-ma-kelas-11-bab-1-memahami-hukum-jinayah-keadilan-dalam",
     "11_2": "https://wordwall.net/resource/126830163/fikih-ma-kelas-11-bab-2-memahami-makna-implikasi-hukum-hudud",
-    "11_3": "https://wordwall.net/resource/126830213/fikih-ma-kelas-11-bab-3-pahami-hukum-bugat-ridah-untuk"
+    "11_3": "https://wordwall.net/resource/126830213/fikih-ma-kelas-11-bab-3-pahami-hukum-bugat-ridah-untuk",
+    "11_4": "https://wordwall.net/resource/126830252/fikih-ma-kelas-11-bab-4-konsep-peradilan-islam-syariat"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -3837,6 +3838,12 @@
       "id": "126830213",
       "title": "Fikih MA Kelas 11 Bab 3 - Pahami Hukum Bugat & Ridah untuk Menjaga Keimanan",
       "url": "https://wordwall.net/resource/126830213/fikih-ma-kelas-11-bab-3-pahami-hukum-bugat-ridah-untuk",
+      "folder": "Fikih Kelas 11 MA"
+    },
+    {
+      "id": "126830252",
+      "title": "Fikih MA Kelas 11 Bab 4 - Konsep Peradilan Islam: Syariat & Praktik Hukum",
+      "url": "https://wordwall.net/resource/126830252/fikih-ma-kelas-11-bab-4-konsep-peradilan-islam-syariat",
       "folder": "Fikih Kelas 11 MA"
     }
   ],
