@@ -147,7 +147,8 @@
     "11_3": "https://wordwall.net/resource/126830213/fikih-ma-kelas-11-bab-3-pahami-hukum-bugat-ridah-untuk",
     "11_4": "https://wordwall.net/resource/126830252/fikih-ma-kelas-11-bab-4-konsep-peradilan-islam-syariat",
     "11_5": "https://wordwall.net/resource/126830283/fikih-ma-kelas-11-bab-5-panduan-munakahat-fondasi-keluarga",
-    "11_6": "https://wordwall.net/resource/126830323/fikih-ma-kelas-11-bab-6-hukum-perceraian-dalam-islam-talak"
+    "11_6": "https://wordwall.net/resource/126830323/fikih-ma-kelas-11-bab-6-hukum-perceraian-dalam-islam-talak",
+    "11_7": "https://wordwall.net/resource/126830356/fikih-ma-kelas-11-bab-7-ilmu-mawaris-wasiat-dalam-islam"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -3858,6 +3859,12 @@
       "id": "126830323",
       "title": "Fikih MA Kelas 11 Bab 6 - Hukum Perceraian dalam Islam: Talak, Faskh, Khuluk",
       "url": "https://wordwall.net/resource/126830323/fikih-ma-kelas-11-bab-6-hukum-perceraian-dalam-islam-talak",
+      "folder": "Fikih Kelas 11 MA"
+    },
+    {
+      "id": "126830356",
+      "title": "Fikih MA Kelas 11 Bab 7 - Ilmu Mawaris & Wasiat dalam Islam: Panduan Keadilan",
+      "url": "https://wordwall.net/resource/126830356/fikih-ma-kelas-11-bab-7-ilmu-mawaris-wasiat-dalam-islam",
       "folder": "Fikih Kelas 11 MA"
     }
   ],
