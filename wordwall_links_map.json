@@ -149,7 +149,8 @@
     "11_5": "https://wordwall.net/resource/126830283/fikih-ma-kelas-11-bab-5-panduan-munakahat-fondasi-keluarga",
     "11_6": "https://wordwall.net/resource/126830323/fikih-ma-kelas-11-bab-6-hukum-perceraian-dalam-islam-talak",
     "11_7": "https://wordwall.net/resource/126830356/fikih-ma-kelas-11-bab-7-ilmu-mawaris-wasiat-dalam-islam",
-    "12_1": "https://wordwall.net/resource/126830407/fikih-ma-kelas-12-bab-1-konsep-usul-mendasari-hukum-islam-di"
+    "12_1": "https://wordwall.net/resource/126830407/fikih-ma-kelas-12-bab-1-konsep-usul-mendasari-hukum-islam-di",
+    "12_2": "https://wordwall.net/resource/126830448/fikih-ma-kelas-12-bab-2-pahami-4-sumber-hukum-islam-yang"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -3872,6 +3873,12 @@
       "id": "126830407",
       "title": "Fikih MA Kelas 12 Bab 1 - Konsep & Usul Mendasari Hukum Islam di Era Digital",
       "url": "https://wordwall.net/resource/126830407/fikih-ma-kelas-12-bab-1-konsep-usul-mendasari-hukum-islam-di",
+      "folder": "Fikih Kelas 12 MA"
+    },
+    {
+      "id": "126830448",
+      "title": "Fikih MA Kelas 12 Bab 2 - Pahami 4 Sumber Hukum Islam yang Disepakati!",
+      "url": "https://wordwall.net/resource/126830448/fikih-ma-kelas-12-bab-2-pahami-4-sumber-hukum-islam-yang",
       "folder": "Fikih Kelas 12 MA"
     }
   ],
