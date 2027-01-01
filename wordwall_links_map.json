@@ -154,7 +154,8 @@
     "12_3": "https://wordwall.net/resource/126830494/fikih-ma-kelas-12-bab-3-memahami-hukum-mukhtalaf-fih-dan",
     "12_4": "https://wordwall.net/resource/126830537/fikih-ma-kelas-12-bab-4-memahami-aspek-aspek-hukum-syarak",
     "12_5": "https://wordwall.net/resource/126830561/fikih-ma-kelas-12-bab-5-memahami-ijtihad-bermazhab",
-    "12_6": "https://wordwall.net/resource/126830626/fikih-ma-kelas-12-bab-6-kawaid-fikihiah-solusi-hukum-islam"
+    "12_6": "https://wordwall.net/resource/126830626/fikih-ma-kelas-12-bab-6-kawaid-fikihiah-solusi-hukum-islam",
+    "12_7": "https://wordwall.net/resource/126830665/fikih-ma-kelas-12-bab-7-rahasia-ulama-memahami-al-quran"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -3907,6 +3908,12 @@
       "id": "126830626",
       "title": "Fikih MA Kelas 12 Bab 6 - Kawaid Fikihiah: Solusi Hukum Islam Modern!",
       "url": "https://wordwall.net/resource/126830626/fikih-ma-kelas-12-bab-6-kawaid-fikihiah-solusi-hukum-islam",
+      "folder": "Fikih Kelas 12 MA"
+    },
+    {
+      "id": "126830665",
+      "title": "Fikih MA Kelas 12 Bab 7 - Rahasia Ulama Memahami Al-Qur'an! Kawaid Usuliah",
+      "url": "https://wordwall.net/resource/126830665/fikih-ma-kelas-12-bab-7-rahasia-ulama-memahami-al-quran",
       "folder": "Fikih Kelas 12 MA"
     }
   ],
