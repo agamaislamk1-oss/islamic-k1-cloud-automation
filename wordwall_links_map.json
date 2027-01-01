@@ -142,7 +142,8 @@
     "10_10": "https://wordwall.net/resource/125567367",
     "10_11": "https://wordwall.net/resource/125567668",
     "10_12": "https://wordwall.net/resource/125567703",
-    "11_1": "https://wordwall.net/resource/126830101/fikih-ma-kelas-11-bab-1-memahami-hukum-jinayah-keadilan-dalam"
+    "11_1": "https://wordwall.net/resource/126830101/fikih-ma-kelas-11-bab-1-memahami-hukum-jinayah-keadilan-dalam",
+    "11_2": "https://wordwall.net/resource/126830163/fikih-ma-kelas-11-bab-2-memahami-makna-implikasi-hukum-hudud"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -3823,6 +3824,12 @@
       "id": "126830101",
       "title": "Fikih MA Kelas 11 Bab 1 - Memahami Hukum Jinayah & Keadilan Dalam Islam",
       "url": "https://wordwall.net/resource/126830101/fikih-ma-kelas-11-bab-1-memahami-hukum-jinayah-keadilan-dalam",
+      "folder": "Fikih Kelas 11 MA"
+    },
+    {
+      "id": "126830163",
+      "title": "Fikih MA Kelas 11 Bab 2 - Memahami Makna & Implikasi Hukum Hudud dalam Islam",
+      "url": "https://wordwall.net/resource/126830163/fikih-ma-kelas-11-bab-2-memahami-makna-implikasi-hukum-hudud",
       "folder": "Fikih Kelas 11 MA"
     }
   ],
