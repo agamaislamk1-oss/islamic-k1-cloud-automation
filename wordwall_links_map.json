@@ -153,7 +153,8 @@
     "12_2": "https://wordwall.net/resource/126830448/fikih-ma-kelas-12-bab-2-pahami-4-sumber-hukum-islam-yang",
     "12_3": "https://wordwall.net/resource/126830494/fikih-ma-kelas-12-bab-3-memahami-hukum-mukhtalaf-fih-dan",
     "12_4": "https://wordwall.net/resource/126830537/fikih-ma-kelas-12-bab-4-memahami-aspek-aspek-hukum-syarak",
-    "12_5": "https://wordwall.net/resource/126830561/fikih-ma-kelas-12-bab-5-memahami-ijtihad-bermazhab"
+    "12_5": "https://wordwall.net/resource/126830561/fikih-ma-kelas-12-bab-5-memahami-ijtihad-bermazhab",
+    "12_6": "https://wordwall.net/resource/126830626/fikih-ma-kelas-12-bab-6-kawaid-fikihiah-solusi-hukum-islam"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -3900,6 +3901,12 @@
       "id": "126830561",
       "title": "Fikih MA Kelas 12 Bab 5 - Memahami Ijtihad & Bermazhab",
       "url": "https://wordwall.net/resource/126830561/fikih-ma-kelas-12-bab-5-memahami-ijtihad-bermazhab",
+      "folder": "Fikih Kelas 12 MA"
+    },
+    {
+      "id": "126830626",
+      "title": "Fikih MA Kelas 12 Bab 6 - Kawaid Fikihiah: Solusi Hukum Islam Modern!",
+      "url": "https://wordwall.net/resource/126830626/fikih-ma-kelas-12-bab-6-kawaid-fikihiah-solusi-hukum-islam",
       "folder": "Fikih Kelas 12 MA"
     }
   ],
