@@ -94,6 +94,78 @@ def _load_wordwall_stats() -> Dict[str, Any]:
     }
 
 
+def _audit_duplicates_and_policy_risks(hist: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Mendeteksi otomatis setiap pagi:
+    1. Video duplikat / dibuat berulang (judul kembar persis atau Kitab + Bagian kembar).
+    2. Potensi pelanggaran kebijakan / batas YouTube:
+       - Judul > 100 karakter atau mengandung `<` / `>`
+       - Deskripsi > 5000 karakter atau mengandung `<` / `>`
+       - Lebih dari 15 hashtag (dianggap spam oleh YouTube)
+       - Masih ada link Wordwall profil umum `wordwall.net/teacher/35799213`
+       - Masih ada kalimat janji hadiah/apresiasi spesial
+    """
+    cached = hist.get("cached_youtube_videos", [])
+    by_norm: Dict[str, List[Tuple[str, str]]] = {}
+    policy_risks: List[Dict[str, str]] = []
+    seen = set()
+
+    for v in cached:
+        vid = str(v.get("video_id") or "").strip()
+        title = str(v.get("title") or "").strip()
+        desc = str(v.get("description") or "")
+        if not vid or vid in seen:
+            continue
+        seen.add(vid)
+
+        if title:
+            nt = re.sub(r"[^a-z0-9]+", "", title.lower())
+            if len(nt) >= 12:
+                by_norm.setdefault(nt, []).append((vid, title))
+
+        issues = []
+        if len(title) > 100:
+            issues.append(f"Judul {len(title)} char (>100)")
+        if "<" in title or ">" in title:
+            issues.append("Judul mengandung < atau >")
+        if len(desc) > 5000:
+            issues.append(f"Deskripsi {len(desc)} char (>5000)")
+        if "<" in desc or ">" in desc:
+            issues.append("Deskripsi mengandung < atau >")
+        if len(re.findall(r"(?<![\w#])#\w+", desc)) > 15:
+            issues.append("Hashtag > 15 (risiko spam)")
+        if "wordwall.net/teacher/35799213" in desc.lower():
+            issues.append("Link Wordwall generik masih ada")
+        if "apresiasi spesial" in desc.lower():
+            issues.append("Kalimat janji apresiasi lama masih ada")
+
+        if issues:
+            policy_risks.append({
+                "id": vid,
+                "title": title[:65],
+                "issues": ", ".join(issues),
+            })
+
+    dup_groups = []
+    for nt, vs in by_norm.items():
+        uniq = list({x[0]: x for x in vs}.values())
+        if len(uniq) > 1:
+            dup_groups.append({
+                "title": uniq[0][1][:70],
+                "count": len(uniq),
+                "ids": [x[0] for x in uniq],
+            })
+    dup_groups.sort(key=lambda x: -x["count"])
+
+    return {
+        "dup_groups_count": len(dup_groups),
+        "dup_extra_total": sum(g["count"] - 1 for g in dup_groups),
+        "dup_groups": dup_groups[:20],
+        "policy_risks_count": len(policy_risks),
+        "policy_risks": policy_risks[:15],
+    }
+
+
 def _collect_channel_and_drive_data() -> Dict[str, Any]:
     from pipeline import (
         DRIVE_IMAGE_AUDIO_FOLDER,
@@ -230,6 +302,7 @@ def _collect_channel_and_drive_data() -> Dict[str, Any]:
             "reverted_paibp": rev_p,
         },
         "wordwall": _load_wordwall_stats(),
+        "safety_audit": _audit_duplicates_and_policy_risks(hist),
     }
 
 
@@ -309,6 +382,26 @@ def build_email_html(data: Dict[str, Any], tips: List[str]) -> str:
     ch = data["channel"]
     m = data["metrics"]
     ww = data["wordwall"]
+    sa = data.get("safety_audit", {"dup_groups_count": 0, "dup_extra_total": 0, "dup_groups": [], "policy_risks_count": 0, "policy_risks": []})
+
+    if sa["dup_groups_count"] > 0:
+        dup_html = "".join(
+            f"<li style='margin:3px 0'><b>x{g['count']}</b> — {g['title']} "
+            f"<span style='color:#6b7280;font-size:11px'>({', '.join(g['ids'][:4])}{'...' if len(g['ids']) > 4 else ''})</span></li>"
+            for g in sa["dup_groups"][:10]
+        )
+        if sa["dup_groups_count"] > 10:
+            dup_html += f"<li style='color:#6b7280'>...dan {sa['dup_groups_count'] - 10} grup duplikat lainnya.</li>"
+    else:
+        dup_html = "<li style='color:#0f766e'>✅ Tidak ada video duplikat yang terdeteksi!</li>"
+
+    if sa["policy_risks_count"] > 0:
+        pol_html = "".join(
+            f"<li style='margin:3px 0'><b>{r['id']}</b> ({r['title']}): {r['issues']}</li>"
+            for r in sa["policy_risks"][:8]
+        )
+    else:
+        pol_html = "<li style='color:#0f766e'>✅ Tidak ada potensi pelanggaran kebijakan YouTube yang terdeteksi!</li>"
 
     # Recent 24h rows
     if data["recent_24h"]:
@@ -410,7 +503,15 @@ def build_email_html(data: Dict[str, Any], tips: List[str]) -> str:
         🎮 <b>Wordwall:</b> <b>{ww['total_mapped']}</b> aktivitas terpetakan ({ww['fikih_mapped']} bab Fikih) • Sisa antrian kuis: <b>{ww['pending_queue']}</b> (berikutnya: {next_ww}).
       </p>
 
-      <h3 style="margin:16px 0 8px 0;color:#065f46;font-size:16px">5. Saran &amp; Masukan Strategis (youtube-agent)</h3>
+      <h3 style="margin:16px 0 8px 0;color:#065f46;font-size:16px">5. Deteksi Duplikat &amp; Risiko Pelanggaran YouTube</h3>
+      <div style="background:{'#fef2f2' if (sa['dup_groups_count'] or sa['policy_risks_count']) else '#ecfdf5'};border:1px solid {'#fca5a5' if (sa['dup_groups_count'] or sa['policy_risks_count']) else '#6ee7b7'};border-radius:8px;padding:12px 14px;font-size:12.5px;margin-bottom:16px">
+        <b>Video Duplikat:</b> {sa['dup_groups_count']} grup ({sa['dup_extra_total']} salinan berlebih)
+        <ul style="margin:4px 0 8px 18px;padding:0">{dup_html}</ul>
+        <b>Risiko Kebijakan / Batas YouTube:</b> {sa['policy_risks_count']} video
+        <ul style="margin:4px 0 0 18px;padding:0">{pol_html}</ul>
+      </div>
+
+      <h3 style="margin:16px 0 8px 0;color:#065f46;font-size:16px">6. Saran &amp; Masukan Strategis (youtube-agent)</h3>
       <ul style="font-size:13px;margin:4px 0 18px 18px;padding:0">{tips_html}</ul>
 
       <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.55">
