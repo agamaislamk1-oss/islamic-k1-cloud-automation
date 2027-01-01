@@ -141,7 +141,8 @@
     "10_9": "https://wordwall.net/resource/125567330",
     "10_10": "https://wordwall.net/resource/125567367",
     "10_11": "https://wordwall.net/resource/125567668",
-    "10_12": "https://wordwall.net/resource/125567703"
+    "10_12": "https://wordwall.net/resource/125567703",
+    "11_1": "https://wordwall.net/resource/126830101/fikih-ma-kelas-11-bab-1-memahami-hukum-jinayah-keadilan-dalam"
   },
   "kitab_map": {
     "bidayatulhidayah_1": "https://wordwall.net/resource/124676265",
@@ -3817,6 +3818,12 @@
       "folder_id": "9441636",
       "title": "Fikih MA Kelas 10 Bab 12 - Hukum Transaksi Online dalam Islam",
       "url": "https://wordwall.net/resource/125567703"
+    },
+    {
+      "id": "126830101",
+      "title": "Fikih MA Kelas 11 Bab 1 - Memahami Hukum Jinayah & Keadilan Dalam Islam",
+      "url": "https://wordwall.net/resource/126830101/fikih-ma-kelas-11-bab-1-memahami-hukum-jinayah-keadilan-dalam",
+      "folder": "Fikih Kelas 11 MA"
     }
   ],
   "folder_ids": {
