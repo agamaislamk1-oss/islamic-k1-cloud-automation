@@ -1,9 +1,9 @@
 name: IslamicK1 Daily Morning Email Report (06:00 WIB)
 
 on:
-  # Setiap hari jam 06:00 WIB = 23:00 UTC hari sebelumnya
+  # Dijadwalkan jam 05:45 WIB (22:45 UTC) agar tiba sekitar 06:00 WIB setelah antrian normal GitHub Actions
   schedule:
-    - cron: "0 23 * * *"
+    - cron: "45 22 * * *"
   # Bisa dijalankan manual kapan saja dengan 1 klik ("Run workflow")
   workflow_dispatch:
 
