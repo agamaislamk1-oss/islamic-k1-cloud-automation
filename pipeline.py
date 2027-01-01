@@ -423,9 +423,30 @@ def is_already_uploaded(
         if len(norm_name) >= 6 and (norm_name == yt_norm_title or norm_name in yt_norm_title):
             matched_yt = True
             reason_yt = f"Sudah ada di channel YouTube dengan judul '{yt_vid['title']}' ({yt_vid['video_id']})."
-        elif md5_checksum and f"[Ref:{md5_checksum[:10]}]" in yt_vid.get("description", ""):
+        elif md5_checksum and any(
+            tag in yt_vid.get("description", "")
+            for tag in (
+                f"[Ref:{md5_checksum[:10]}]",
+                f"[Ref:M4A_{md5_checksum[:10]}]",
+                f"[Ref:S3M_{md5_checksum[:10]}]",
+                f"[Ref:IMG_{md5_checksum[:10]}]",
+            )
+        ):
             matched_yt = True
-            reason_yt = f"Checksum referensi ditemukan di video YouTube {yt_vid['video_id']}."
+            reason_yt = f"Checksum referensi (Video/M4A/Shorts/IMG) ditemukan di video YouTube {yt_vid['video_id']}."
+        elif "kitab" in file_name.lower() and "kitab" in yt_vid.get("title", "").lower():
+            fn_sp = re.sub(r"[_\-]+", " ", file_name.lower())
+            yt_sp = re.sub(r"[_\-]+", " ", yt_vid.get("title", "").lower())
+            m_bf = re.search(r"\bbagian\s*(?:ke\s*)?(\d{1,3})\b", fn_sp)
+            m_by = re.search(r"\bbagian\s*(?:ke\s*)?(\d{1,3})\b", yt_sp)
+            m_kf = re.search(r"\bkitab\s+([a-z]+(?:\s+[a-z]+){0,2})", fn_sp)
+            m_ky = re.search(r"\bkitab\s+([a-z]+(?:\s+[a-z]+){0,2})", yt_sp)
+            if m_bf and m_by and m_kf and m_ky and int(m_bf.group(1)) == int(m_by.group(1)):
+                kf_toks = [t for t in m_kf.group(1).split() if t not in ("bab", "fashal", "bagian", "kitab", "new", "copy", "mp4", "m4a")]
+                ky_toks = [t for t in m_ky.group(1).split() if t not in ("bab", "fashal", "bagian", "kitab", "new", "copy")]
+                if len(kf_toks) >= 2 and len(ky_toks) >= 2 and kf_toks[:2] == ky_toks[:2]:
+                    matched_yt = True
+                    reason_yt = f"Seri Kitab & nomor bagian identik dengan video YouTube '{yt_vid['title']}' ({yt_vid['video_id']})."
 
         if matched_yt:
             vid_id = yt_vid.get("video_id", "")
@@ -2321,6 +2342,22 @@ def process_image_and_audio_queue(
 
                 vid_id = resp_yt["id"]
                 print(f"[YOUTUBE GAMBAR+AUDIO] Berhasil diunggah! Link: https://youtu.be/{vid_id}")
+                # KUNCI ANTI-DUPLIKAT INSTAN: simpan ke riwayat Drive SEBELUM komentar/playlist/CC agar aman 100% jika ada error sesudahnya!
+                history_data.setdefault("uploaded_files", {})[aud_f["id"]] = {
+                    "original_name": aud_f["name"],
+                    "paired_image_name": matched_img["name"],
+                    "md5Checksum": aud_f.get("md5Checksum", ""),
+                    "youtube_video_id": vid_id,
+                    "youtube_title": uniform_title,
+                    "scheduled_publish_at": publish_at_iso,
+                    "processed_at": datetime.now(TZ_UTC).isoformat(),
+                    "upgraded_v3_cover_title_playlist": True,
+                }
+                existing_yt_videos.append({"video_id": vid_id, "title": uniform_title, "description": full_description})
+                history_data["cached_youtube_videos"] = existing_yt_videos
+                if not is_kitab_or_muawiyah and publish_at_iso:
+                    history_data["last_scheduled_iso"] = publish_at_iso
+                history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
                 post_official_promo_comment_if_needed(youtube, vid_id)
 
                 try:
