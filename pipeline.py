@@ -1734,6 +1734,7 @@ def audit_and_polish_existing_channel_videos(
     from ai_metadata_generator import get_matching_wordwall_quiz_url, strip_generic_wordwall_from_description
 
     audited_set = set(history_data.get("yt_agent_audited_video_ids", []))
+    lynk_done_set = set(history_data.get("lynk_id_added_video_ids", []))
     shorts_general_vid_ids = {
         info.get("youtube_video_id")
         for info in (history_data.get("uploaded_files") or {}).values()
@@ -1751,8 +1752,11 @@ def audit_and_polish_existing_channel_videos(
         is_s3m = vid_id in shorts_general_vid_ids or "[ref:s3m_" in v_desc.lower()
         spec_ww = "" if is_s3m else get_matching_wordwall_quiz_url(v_title)
         needs_new_ww = bool(spec_ww and "wordwall.net/resource/" not in v_desc.lower() and "id.shp.ee/oQa2tEh" in v_desc)
+        needs_lynk = ("lynk.id/islamick1" not in v_desc.lower()) and (vid_id not in lynk_done_set)
+        if "lynk.id/islamick1" in v_desc.lower():
+            lynk_done_set.add(vid_id)
 
-        if (vid_id not in audited_set) or needs_new_ww:
+        if (vid_id not in audited_set) or needs_new_ww or needs_lynk:
             seen_c.add(vid_id)
             candidates.append(vid_id)
 
@@ -1837,6 +1841,8 @@ def audit_and_polish_existing_channel_videos(
 
         if not needs_update:
             audited_set.add(vid_id)
+            if "lynk.id/islamick1" in new_desc.lower():
+                lynk_done_set.add(vid_id)
             already_clean_count += 1
             state_changed = True
             continue
@@ -1860,6 +1866,8 @@ def audit_and_polish_existing_channel_videos(
             youtube.videos().update(part=upd_part, body=upd_body).execute(num_retries=2)
             updates_done += 1
             audited_set.add(vid_id)
+            if "lynk.id/islamick1" in new_desc.lower():
+                lynk_done_set.add(vid_id)
             state_changed = True
             for cv in existing_yt_videos:
                 if cv.get("video_id") == vid_id:
@@ -1876,10 +1884,12 @@ def audit_and_polish_existing_channel_videos(
 
     if state_changed:
         history_data["yt_agent_audited_video_ids"] = list(audited_set)
+        history_data["lynk_id_added_video_ids"] = list(lynk_done_set)
         history_data["cached_youtube_videos"] = existing_yt_videos
         history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
         print(
             f"[AUDIT YT-AGENT SELESAI SESI] Diperbarui: {updates_done} | Sudah bersih sempurna: {already_clean_count} | "
+            f"Link lynk.id terpasang: {len(lynk_done_set)}/{len(existing_yt_videos)} | "
             f"Total terverifikasi: {len(audited_set)}/{len(existing_yt_videos)}"
         )
 
