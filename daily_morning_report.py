@@ -273,8 +273,18 @@ def _collect_channel_and_drive_data() -> Dict[str, Any]:
             queue_counts[label] = -1
 
     # 5. Automation counters from history
-    total_cached = len(hist.get("cached_youtube_videos", []))
+    cached_vids = hist.get("cached_youtube_videos", [])
+    total_cached = len(cached_vids)
     audited_6b = len(hist.get("yt_agent_audited_video_ids", []))
+    lynk_ids = set(hist.get("lynk_id_added_video_ids", []))
+    for cv in cached_vids:
+        if "lynk.id/islamick1" in str(cv.get("description") or "").lower():
+            vid = str(cv.get("video_id") or "").strip()
+            if vid:
+                lynk_ids.add(vid)
+    lynk_done = len(lynk_ids)
+    lynk_remaining = max(0, total_cached - lynk_done)
+    lynk_pct = (lynk_done / total_cached * 100.0) if total_cached > 0 else 0.0
     cleaned_ww = len(hist.get("cleaned_generic_wordwall_ids", []))
     upgraded_desc = len(hist.get("upgraded_full_desc_video_ids", []))
     replied_c = len(hist.get("replied_comment_ids", []))
@@ -294,6 +304,9 @@ def _collect_channel_and_drive_data() -> Dict[str, Any]:
         "metrics": {
             "total_cached": total_cached,
             "audited_6b": audited_6b,
+            "lynk_done": lynk_done,
+            "lynk_remaining": lynk_remaining,
+            "lynk_pct": lynk_pct,
             "cleaned_ww": cleaned_ww,
             "upgraded_desc": upgraded_desc,
             "replied_comments": replied_c,
@@ -433,7 +446,7 @@ def build_email_html(data: Dict[str, Any], tips: List[str]) -> str:
 
     tips_html = "".join(f"<li style='margin:7px 0;line-height:1.5'>{t}</li>" for t in tips)
 
-    next_ww = ", ".join(ww["next_items"]) if ww["next_items"] else "Fikih Kelas 11 MA & Kelas 12 MA"
+    next_ww = ", ".join(ww["next_items"]) if ww["next_items"] else "Akidah Akhlak Kelas 2 MI"
 
     return f"""<!DOCTYPE html>
 <html lang="id">
@@ -486,6 +499,7 @@ def build_email_html(data: Dict[str, Any], tips: List[str]) -> str:
       <p style="font-size:13px;color:#374151;line-height:1.6;margin:10px 0 18px 0">
         <b>Progres Sistem Otomatis Keseluruhan:</b><br>
         • Audit &amp; Poles `Step 6B` (SEO/Chapters/Humanizer): <b>{m['audited_6b']}</b> video terverifikasi<br>
+        • Link Game Edukasi <code>lynk.id/islamick1</code>: <b>{m['lynk_done']} / {m['total_cached']}</b> video ({m['lynk_pct']:.1f}%) — sisa <b>{m['lynk_remaining']}</b> video diproses otomatis bertahap<br>
         • Deskripsi lengkap &amp; Buku Mengaji: <b>{m['upgraded_desc']}</b> video<br>
         • Pembersihan link Wordwall generik (`teacher/35799213`): <b>{m['cleaned_ww']}</b> video<br>
         • Komentar dibalas otomatis: <b>{m['replied_comments']}</b> | Komentar buruk ditolak: <b>{m['moderated_bad']}</b><br>
