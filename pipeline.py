@@ -1752,8 +1752,8 @@ def audit_and_polish_existing_channel_videos(
         is_s3m = vid_id in shorts_general_vid_ids or "[ref:s3m_" in v_desc.lower()
         spec_ww = "" if is_s3m else get_matching_wordwall_quiz_url(v_title)
         needs_new_ww = bool(spec_ww and "wordwall.net/resource/" not in v_desc.lower() and "id.shp.ee/oQa2tEh" in v_desc)
-        needs_lynk = ("lynk.id/islamick1" not in v_desc.lower()) and (vid_id not in lynk_done_set)
-        if "lynk.id/islamick1" in v_desc.lower():
+        needs_lynk = ("bkab-game-edukasi.pages.dev" not in v_desc.lower()) and (vid_id not in lynk_done_set)
+        if "bkab-game-edukasi.pages.dev" in v_desc.lower():
             lynk_done_set.add(vid_id)
 
         if (vid_id not in audited_set) or needs_new_ww or needs_lynk:
@@ -1841,7 +1841,7 @@ def audit_and_polish_existing_channel_videos(
 
         if not needs_update:
             audited_set.add(vid_id)
-            if "lynk.id/islamick1" in new_desc.lower():
+            if "bkab-game-edukasi.pages.dev" in new_desc.lower():
                 lynk_done_set.add(vid_id)
             already_clean_count += 1
             state_changed = True
@@ -1866,7 +1866,7 @@ def audit_and_polish_existing_channel_videos(
             youtube.videos().update(part=upd_part, body=upd_body).execute(num_retries=2)
             updates_done += 1
             audited_set.add(vid_id)
-            if "lynk.id/islamick1" in new_desc.lower():
+            if "bkab-game-edukasi.pages.dev" in new_desc.lower():
                 lynk_done_set.add(vid_id)
             state_changed = True
             for cv in existing_yt_videos:
@@ -1889,7 +1889,7 @@ def audit_and_polish_existing_channel_videos(
         history_file_id = save_upload_history(drive, root_id, history_data, history_file_id)
         print(
             f"[AUDIT YT-AGENT SELESAI SESI] Diperbarui: {updates_done} | Sudah bersih sempurna: {already_clean_count} | "
-            f"Link lynk.id terpasang: {len(lynk_done_set)}/{len(existing_yt_videos)} | "
+            f"Link Game Edukasi terpasang: {len(lynk_done_set)}/{len(existing_yt_videos)} | "
             f"Total terverifikasi: {len(audited_set)}/{len(existing_yt_videos)}"
         )
 
