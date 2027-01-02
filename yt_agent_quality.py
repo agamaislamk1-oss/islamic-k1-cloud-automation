@@ -494,6 +494,35 @@ def polish_existing_youtube_description(
         )
         desc = desc.replace("📖 MILIKI BUKU CATATAN", ww_insert + "📖 MILIKI BUKU CATATAN", 1)
 
+    # 3B. Pastikan link Website Game Edukasi Islamic K1 (https://lynk.id/islamick1) terpasang di SELURUH video
+    lynk_url = "https://lynk.id/islamick1"
+    if "lynk.id/islamick1" not in desc.lower():
+        if is_general_short:
+            lynk_short = f"\n\n🌐 Website Game Edukasi Islamic K1: {lynk_url}\n"
+            ht_match = re.search(r"(\n\s*#[A-Za-z0-9_]+)", desc)
+            if ht_match:
+                desc = desc[: ht_match.start()] + lynk_short + desc[ht_match.start() :]
+            else:
+                desc = desc.rstrip() + lynk_short
+        else:
+            lynk_block = (
+                "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+                "🌐 WEBSITE GAME EDUKASI ISLAMIC K1:\n"
+                f"Akses lengkap game edukasi & latihan interaktif Islamic K1 di: {lynk_url}\n"
+            )
+            if "📖 MILIKI BUKU CATATAN" in desc:
+                desc = desc.replace("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📖 MILIKI BUKU CATATAN", lynk_block + "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📖 MILIKI BUKU CATATAN", 1)
+                if "lynk.id/islamick1" not in desc.lower():
+                    desc = desc.replace("📖 MILIKI BUKU CATATAN", lynk_block + "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📖 MILIKI BUKU CATATAN", 1)
+            elif "🤝 DUKUNG DAKWAH" in desc:
+                desc = desc.replace("🤝 DUKUNG DAKWAH", lynk_block + "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🤝 DUKUNG DAKWAH", 1)
+            else:
+                ht_match = re.search(r"(\n\s*#[A-Za-z0-9_]+)", desc)
+                if ht_match:
+                    desc = desc[: ht_match.start()] + "\n" + lynk_block + desc[ht_match.start() :]
+                else:
+                    desc = desc.rstrip() + "\n\n" + lynk_block
+
     # 4. Periksa & perbaiki otomatis blok Chapters dengan `seocheck.chapters()` jika bermasalah
     dur_int = int(float(duration_sec or 180.0))
     found_ch, probs_ch = seocheck.chapters(desc, length=dur_int)
