@@ -187,6 +187,7 @@ def strip_generic_wordwall_from_description(desc: str, specific_quiz_url: str = 
     return cleaned
 
 
+GAME_EDUKASI_WEB_URL = "https://bkab-game-edukasi.pages.dev/"
 GAME_EDUKASI_LYNK_URL = "https://lynk.id/islamick1"
 
 
@@ -194,7 +195,7 @@ def get_islamic_k1_promo_and_donation_block(topic_title: str = "", wordwall_url:
     """
     Blok Resmi Interaksi Penonton + Kuis Interaktif Wordwall (HANYA jika ada link kuis spesifik `/resource/<id>`,
     TIDAK PERNAH menggunakan link umum `wordwall.net/teacher/35799213`)
-    + Website Game Edukasi Islamic K1 (https://lynk.id/islamick1)
+    + Website Game Edukasi Islamic K1 (utama: https://bkab-game-edukasi.pages.dev/ | akses paket: https://lynk.id/islamick1)
     + Promosi Buku Catatan Materi & Aktivitas Perkembangan Mengaji (Jilid 1, 2, 3)
     + Donasi Yayasan Bekal Kebaikan Anak Bangsa.
     """
@@ -215,8 +216,10 @@ def get_islamic_k1_promo_and_donation_block(topic_title: str = "", wordwall_url:
 
     game_edukasi_section = (
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-        "🌐 WEBSITE GAME EDUKASI ISLAMIC K1:\n"
-        f"Akses lengkap game edukasi & latihan interaktif Islamic K1 di: {GAME_EDUKASI_LYNK_URL}\n"
+        "🕹️ COBA GAME EDUKASI ISLAMIC K1:\n"
+        "Yuk uji pemahaman & belajar sambil bermain di Website Game Edukasi Islamic K1!\n"
+        f"🌐 Mainkan langsung: {GAME_EDUKASI_WEB_URL}\n"
+        f"🛒 Info & akses paket lengkap: {GAME_EDUKASI_LYNK_URL}\n"
     )
 
     return (
@@ -669,7 +672,11 @@ Kembalikan output dalam JSON murni dengan struktur persis:
         )
         body_desc = "\n\n".join(paragraphs)
         full_description = sanitize_youtube_description(
-            f"{call_to_comment_top}\n\n{body_desc}\n\n🌐 Website Game Edukasi Islamic K1: {GAME_EDUKASI_LYNK_URL}\n\n{hashtags_str}",
+            f"{call_to_comment_top}\n\n{body_desc}\n\n"
+            f"🕹️ Yuk coba Game Edukasi Islamic K1!\n"
+            f"🌐 Mainkan langsung: {GAME_EDUKASI_WEB_URL}\n"
+            f"🛒 Info & akses lengkap: {GAME_EDUKASI_LYNK_URL}\n\n"
+            f"{hashtags_str}",
             max_len=4900,
         )
         timeline_str = ""
