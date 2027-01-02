@@ -278,7 +278,7 @@ def _collect_channel_and_drive_data() -> Dict[str, Any]:
     audited_6b = len(hist.get("yt_agent_audited_video_ids", []))
     lynk_ids = set(hist.get("lynk_id_added_video_ids", []))
     for cv in cached_vids:
-        if "lynk.id/islamick1" in str(cv.get("description") or "").lower():
+        if "bkab-game-edukasi.pages.dev" in str(cv.get("description") or "").lower():
             vid = str(cv.get("video_id") or "").strip()
             if vid:
                 lynk_ids.add(vid)
@@ -499,7 +499,7 @@ def build_email_html(data: Dict[str, Any], tips: List[str]) -> str:
       <p style="font-size:13px;color:#374151;line-height:1.6;margin:10px 0 18px 0">
         <b>Progres Sistem Otomatis Keseluruhan:</b><br>
         • Audit &amp; Poles `Step 6B` (SEO/Chapters/Humanizer): <b>{m['audited_6b']}</b> video terverifikasi<br>
-        • Link Game Edukasi <code>lynk.id/islamick1</code>: <b>{m['lynk_done']} / {m['total_cached']}</b> video ({m['lynk_pct']:.1f}%) — sisa <b>{m['lynk_remaining']}</b> video diproses otomatis bertahap<br>
+        • Link Game Edukasi (<code>bkab-game-edukasi.pages.dev</code> + <code>lynk.id/islamick1</code>): <b>{m['lynk_done']} / {m['total_cached']}</b> video ({m['lynk_pct']:.1f}%) — sisa <b>{m['lynk_remaining']}</b> video diproses otomatis bertahap<br>
         • Deskripsi lengkap &amp; Buku Mengaji: <b>{m['upgraded_desc']}</b> video<br>
         • Pembersihan link Wordwall generik (`teacher/35799213`): <b>{m['cleaned_ww']}</b> video<br>
         • Komentar dibalas otomatis: <b>{m['replied_comments']}</b> | Komentar buruk ditolak: <b>{m['moderated_bad']}</b><br>
