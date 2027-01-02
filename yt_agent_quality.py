@@ -494,34 +494,57 @@ def polish_existing_youtube_description(
         )
         desc = desc.replace("📖 MILIKI BUKU CATATAN", ww_insert + "📖 MILIKI BUKU CATATAN", 1)
 
-    # 3B. Pastikan link Website Game Edukasi Islamic K1 (https://lynk.id/islamick1) terpasang di SELURUH video
+    # 3B. Pastikan link utama Website Game Edukasi Islamic K1 (https://bkab-game-edukasi.pages.dev/)
+    #     beserta akses paket https://lynk.id/islamick1 terpasang di SELURUH video
+    game_web_url = "https://bkab-game-edukasi.pages.dev/"
     lynk_url = "https://lynk.id/islamick1"
-    if "lynk.id/islamick1" not in desc.lower():
+    if "bkab-game-edukasi.pages.dev" not in desc.lower():
         if is_general_short:
-            lynk_short = f"\n\n🌐 Website Game Edukasi Islamic K1: {lynk_url}\n"
-            ht_match = re.search(r"(\n\s*#[A-Za-z0-9_]+)", desc)
-            if ht_match:
-                desc = desc[: ht_match.start()] + lynk_short + desc[ht_match.start() :]
-            else:
-                desc = desc.rstrip() + lynk_short
-        else:
-            lynk_block = (
-                "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                "🌐 WEBSITE GAME EDUKASI ISLAMIC K1:\n"
-                f"Akses lengkap game edukasi & latihan interaktif Islamic K1 di: {lynk_url}\n"
+            short_block = (
+                f"\n\n🕹️ Yuk coba Game Edukasi Islamic K1!\n"
+                f"🌐 Mainkan langsung: {game_web_url}\n"
+                f"🛒 Info & akses lengkap: {lynk_url}\n"
             )
-            if "📖 MILIKI BUKU CATATAN" in desc:
-                desc = desc.replace("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📖 MILIKI BUKU CATATAN", lynk_block + "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📖 MILIKI BUKU CATATAN", 1)
-                if "lynk.id/islamick1" not in desc.lower():
-                    desc = desc.replace("📖 MILIKI BUKU CATATAN", lynk_block + "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📖 MILIKI BUKU CATATAN", 1)
-            elif "🤝 DUKUNG DAKWAH" in desc:
-                desc = desc.replace("🤝 DUKUNG DAKWAH", lynk_block + "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🤝 DUKUNG DAKWAH", 1)
+            if "🌐 Website Game Edukasi Islamic K1:" in desc:
+                desc = re.sub(
+                    r"\n*🌐\s*Website Game Edukasi Islamic K1:.*lynk\.id/islamick1.*\n?",
+                    short_block,
+                    desc,
+                    flags=re.IGNORECASE,
+                )
             else:
                 ht_match = re.search(r"(\n\s*#[A-Za-z0-9_]+)", desc)
                 if ht_match:
-                    desc = desc[: ht_match.start()] + "\n" + lynk_block + desc[ht_match.start() :]
+                    desc = desc[: ht_match.start()] + short_block + desc[ht_match.start() :]
                 else:
-                    desc = desc.rstrip() + "\n\n" + lynk_block
+                    desc = desc.rstrip() + short_block
+        else:
+            game_block = (
+                "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+                "🕹️ COBA GAME EDUKASI ISLAMIC K1:\n"
+                "Yuk uji pemahaman & belajar sambil bermain di Website Game Edukasi Islamic K1!\n"
+                f"🌐 Mainkan langsung: {game_web_url}\n"
+                f"🛒 Info & akses paket lengkap: {lynk_url}\n"
+            )
+            if "🌐 WEBSITE GAME EDUKASI ISLAMIC K1:" in desc:
+                desc = re.sub(
+                    r"(?:━+\s*\n)?🌐\s*WEBSITE GAME EDUKASI ISLAMIC K1:\s*\n.*lynk\.id/islamick1.*\n?",
+                    game_block,
+                    desc,
+                    flags=re.IGNORECASE,
+                )
+            elif "📖 MILIKI BUKU CATATAN" in desc:
+                desc = desc.replace("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📖 MILIKI BUKU CATATAN", game_block + "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📖 MILIKI BUKU CATATAN", 1)
+                if "bkab-game-edukasi.pages.dev" not in desc.lower():
+                    desc = desc.replace("📖 MILIKI BUKU CATATAN", game_block + "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📖 MILIKI BUKU CATATAN", 1)
+            elif "🤝 DUKUNG DAKWAH" in desc:
+                desc = desc.replace("🤝 DUKUNG DAKWAH", game_block + "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🤝 DUKUNG DAKWAH", 1)
+            else:
+                ht_match = re.search(r"(\n\s*#[A-Za-z0-9_]+)", desc)
+                if ht_match:
+                    desc = desc[: ht_match.start()] + "\n" + game_block + desc[ht_match.start() :]
+                else:
+                    desc = desc.rstrip() + "\n\n" + game_block
 
     # 4. Periksa & perbaiki otomatis blok Chapters dengan `seocheck.chapters()` jika bermasalah
     dur_int = int(float(duration_sec or 180.0))
