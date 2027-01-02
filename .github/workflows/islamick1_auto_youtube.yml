@@ -1,9 +1,9 @@
 name: IslamicK1 Auto Video Editor & YouTube Uploader (24/7 Cloud)
 
 on:
-  # Mengecek Google Sheet Form Motion Grafis & Folder Google Drive otomatis setiap 4 jam sekali
+  # Menjalankan otomatis segera setelah reset kuota YouTube API (15:00 WIB / 08:00 UTC) + interval cadangan 24/7
   schedule:
-    - cron: "15 */4 * * *"
+    - cron: "5 8,10,12,16,20,23 * * *"
   # Bisa dipicu otomatis saat Google Form di-submit atau 1-klik manual (Run workflow)
   workflow_dispatch:
     inputs:
