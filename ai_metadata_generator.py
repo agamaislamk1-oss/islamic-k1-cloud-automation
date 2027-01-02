@@ -187,10 +187,14 @@ def strip_generic_wordwall_from_description(desc: str, specific_quiz_url: str = 
     return cleaned
 
 
+GAME_EDUKASI_LYNK_URL = "https://lynk.id/islamick1"
+
+
 def get_islamic_k1_promo_and_donation_block(topic_title: str = "", wordwall_url: str = "") -> str:
     """
     Blok Resmi Interaksi Penonton + Kuis Interaktif Wordwall (HANYA jika ada link kuis spesifik `/resource/<id>`,
     TIDAK PERNAH menggunakan link umum `wordwall.net/teacher/35799213`)
+    + Website Game Edukasi Islamic K1 (https://lynk.id/islamick1)
     + Promosi Buku Catatan Materi & Aktivitas Perkembangan Mengaji (Jilid 1, 2, 3)
     + Donasi Yayasan Bekal Kebaikan Anak Bangsa.
     """
@@ -209,8 +213,15 @@ def get_islamic_k1_promo_and_donation_block(topic_title: str = "", wordwall_url:
             "2. Bagikan skor hasil latihanmu atau hikmah yang kamu pelajari di kolom komentar agar kita bisa belajar bersama!\n"
         )
 
+    game_edukasi_section = (
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+        "🌐 WEBSITE GAME EDUKASI ISLAMIC K1:\n"
+        f"Akses lengkap game edukasi & latihan interaktif Islamic K1 di: {GAME_EDUKASI_LYNK_URL}\n"
+    )
+
     return (
         f"{wordwall_section}"
+        f"{game_edukasi_section}"
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
         "📖 MILIKI BUKU CATATAN MATERI & AKTIVITAS PERKEMBANGAN MENGAJI:\n"
         "Islamic Studies - Buku Catatan Materi & Aktivitas Perkembangan Mengaji\n"
@@ -658,7 +669,7 @@ Kembalikan output dalam JSON murni dengan struktur persis:
         )
         body_desc = "\n\n".join(paragraphs)
         full_description = sanitize_youtube_description(
-            f"{call_to_comment_top}\n\n{body_desc}\n\n{hashtags_str}",
+            f"{call_to_comment_top}\n\n{body_desc}\n\n🌐 Website Game Edukasi Islamic K1: {GAME_EDUKASI_LYNK_URL}\n\n{hashtags_str}",
             max_len=4900,
         )
         timeline_str = ""
